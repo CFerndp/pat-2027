@@ -1,0 +1,335 @@
+<!DOCTYPE HTML>
+<html lang="es" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Relaciones - Programación de aplicaciones telemáticas</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Ejercicios y prácticas">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon.svg">
+        <link rel="shortcut icon" href="../../favicon.png">
+        <link rel="stylesheet" href="../../css/variables.css">
+        <link rel="stylesheet" href="../../css/general.css">
+        <link rel="stylesheet" href="../../css/chrome.css">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../theme/theme.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Programación de aplicaciones telemáticas</h1>
+
+                    <div class="right-buttons">
+                        <a href="https://github.com/CFerndp/pat-2027" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+                        <a href="https://github.com/CFerndp/pat-2027/edit/main/src/tema8/persistencia/spring-data-relaciones.md" title="Suggest an edit" aria-label="Suggest an edit" rel="edit">
+                            <i id="git-edit-button" class="fa fa-edit"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="persistencia"><a class="header" href="#persistencia">Persistencia</a></h1>
+<h2 id="spring-data"><a class="header" href="#spring-data">Spring Data</a></h2>
+<h3 id="relaciones"><a class="header" href="#relaciones">Relaciones</a></h3>
+<p>La capacidad de <strong>asociar datos entre tablas</strong> es una de las características de las BD relacionales. Por ejemplo, nuestro <a href="relacionales.html">modelo</a> define una relación N a 1 de las operaciones con sus usuarios y contadores. Sin embargo, dichas relaciones todavía no se han especificado en nuestras <a href="spring-data-entidades.html">entidades JPA</a>. Para verlo, vamos a implementar un nuevo endpoint que devuelva todas las operaciones que se han realizado sobre un contador.</p>
+<blockquote>
+<p><strong>❓ Ejercicio 1:</strong> <em>Implementa en el API un recurso <code>GET /api/counters/{name}/operations</code> que devuelva la lista de <code>Operation</code> cuyo <code>counterId</code> sea igual al del contador indicado en la petición. Prueba el nuevo endpoint, e indica el inconveniente de la respuesta JSON generada.</em></p>
+</blockquote>
+<p>Antes de anotarlas, conviene distinguir los tipos de relación según <strong>cuántas filas</strong> de una tabla se asocian con cuántas de la otra:</p>
+<div class="table-wrapper"><table><thead><tr><th>Tipo</th><th>Significado</th><th>Ejemplo en el modelo</th><th>Cómo se guarda en la BD</th></tr></thead><tbody>
+<tr><td><strong>1-1</strong></td><td>Cada fila se asocia con, como mucho, una fila de la otra tabla.</td><td>Un usuario y su perfil (foto, biografía…).</td><td>Una clave ajena <strong>única</strong> en una de las dos tablas.</td></tr>
+<tr><td><strong>N-1</strong></td><td>Muchas filas se asocian con la misma fila de la otra tabla.</td><td>Muchas operaciones son de <strong>un</strong> usuario.</td><td>Una clave ajena en la tabla del lado "muchos" (<code>operation.user_id</code>).</td></tr>
+<tr><td><strong>1-N</strong></td><td>La misma relación vista desde el otro lado.</td><td><strong>Un</strong> usuario tiene muchas operaciones.</td><td>Nada nuevo: es la misma clave ajena de N-1, recorrida al revés.</td></tr>
+<tr><td><strong>N-N</strong></td><td>Muchas filas de cada lado se asocian con muchas del otro.</td><td>Un usuario marca muchos contadores como favoritos, y un contador es favorito de muchos usuarios.</td><td>Una <strong>tabla intermedia</strong> con dos claves ajenas (<code>favorite(user_id, counter_id)</code>).</td></tr>
+</tbody></table>
+</div>
+<blockquote>
+<p><strong>💡 Concepto:</strong> N-1 y 1-N <strong>no son dos relaciones distintas</strong>, sino la misma vista desde cada extremo. En la BD solo existe una clave ajena, siempre en la tabla del lado "muchos". Un N-N, en cambio, no cabe en una columna, y por eso necesita su propia tabla.</p>
+</blockquote>
+<p>Para definir las relaciones entre las entidades se utilizan anotaciones que siguen esos mismos tipos: <code>@OneToOne</code>, <code>@ManyToOne</code>, <code>@OneToMany</code> y <code>@ManyToMany</code>. Por ejemplo, para las relaciones N-1 de nuestro modelo:</p>
+<pre><code class="language-java">@Entity public class Operation {
+  @Id @GeneratedValue(strategy = GenerationType.IDENTITY) public Long id;
+  @ManyToOne(optional = false) public User user;
+  @ManyToOne(optional = false) public Counter counter;
+  @Column(nullable = false) public String type;
+  @Column(nullable = false) public Timestamp date;
+}
+</code></pre>
+<blockquote>
+<p><strong>❓ Ejercicio 2:</strong> <em>Cambia la entidad <code>Operation</code> del proyecto JPA para que tenga las relaciones anteriores, y arregla el resto del código del API para que siga funcionando. Vuelve a probar el endpoint de operaciones del ejercicio 1, y observa los cambios en la respuesta JSON.</em></p>
+</blockquote>
+<p>La BD, además de relacionar filas en diferentes tablas, evita<sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">1</a></sup> que dichas referencias se rompan al actualizar o borrar. A continuación, vemos cómo las anotaciones JPA han incluido automáticamente dichas referencias y restricciones en la BD.</p>
+<blockquote>
+<p><strong>❓ Ejercicio 3:</strong> <em>Intenta borrar un contador con el API REST. Explica porqué ahora falla mirando los logs del servidor. Añade esta anotación <code>@OnDelete(action = OnDeleteAction.CASCADE)</code> al campo <code>counter</code> de la entidad <code>Operation</code>. Vuelve a intentar borrar el contador anterior, y explica el resultado mirando los contenidos de la tabla <code>Operation</code> en la <a href="http://localhost:8080/h2-console">consola de BD</a>.</em></p>
+</blockquote>
+<h4 id="1-n-recorrer-la-relación-desde-el-otro-lado"><a class="header" href="#1-n-recorrer-la-relación-desde-el-otro-lado">1-N: recorrer la relación desde el otro lado</a></h4>
+<p>La relación N-1 de <code>Operation</code> con <code>User</code> también se puede recorrer al revés: desde un usuario, obtener sus operaciones. Para ello se añade a <code>User</code> una lista anotada con <code>@OneToMany</code>, indicando con <code>mappedBy</code> el atributo de <code>Operation</code> que ya guarda la relación:</p>
+<pre><code class="language-java">@Entity @Table(name = "users") public class User {
+  // ... id, email, credentials, role
+  @OneToMany(mappedBy = "user") @JsonIgnore
+  public List&lt;Operation&gt; operations;
+}
+</code></pre>
+<p>Esta lista <strong>no crea ninguna columna nueva</strong>: Hibernate rellena <code>user.operations</code> consultando la misma clave ajena <code>operation.user_id</code>. Se marca con <code>@JsonIgnore</code> para que el JSON de un usuario no incluya sus operaciones, cada una de ellas con su usuario, y así indefinidamente<sup class="footnote-reference" id="fr-2-1"><a href="#footnote-2">2</a></sup>.</p>
+<h4 id="n-n-tabla-intermedia"><a class="header" href="#n-n-tabla-intermedia">N-N: tabla intermedia</a></h4>
+<p>Para que cada usuario pueda marcar contadores como favoritos se usa <code>@ManyToMany</code>. Con <code>@JoinTable</code> se elige el nombre de la tabla intermedia y de sus columnas:</p>
+<pre><code class="language-java">@Entity @Table(name = "users") public class User {
+  // ...
+  @ManyToMany
+  @JoinTable(name = "favorite",
+      joinColumns = @JoinColumn(name = "user_id"),
+      inverseJoinColumns = @JoinColumn(name = "counter_id"))
+  public Set&lt;Counter&gt; favorites;
+}
+</code></pre>
+<p>Al arrancar, Hibernate crea esta tabla, cuya clave primaria es la pareja de claves ajenas, de modo que un mismo contador no puede ser favorito dos veces del mismo usuario:</p>
+<pre><code class="language-sql">create table favorite (
+  counter_id bigint not null references counter,
+  user_id  bigint not null references users,
+  primary key (counter_id, user_id)
+)
+</code></pre>
+<p>Para marcar un favorito basta con añadir el contador al conjunto y guardar el usuario: <code>user.favorites.add(counter); userRepository.save(user);</code>. Hibernate inserta la fila en <code>favorite</code>.</p>
+<blockquote>
+<p>🔍 <strong>Nota:</strong> <em>Si la relación N-N necesita datos propios (por ejemplo, <strong>cuándo</strong> se marcó el favorito), la tabla intermedia se convierte en una entidad más, <code>Favorite</code>, con dos relaciones N-1. Es lo que ya ocurre con <code>Operation</code>: relaciona usuarios y contadores, y además guarda el tipo y la fecha.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>🧠 Autoevaluación:</strong> En la BD, ¿dónde se guarda la relación "un usuario tiene muchas operaciones"?</p>
+<ul>
+<li><input disabled="" type="checkbox"/>
+En una columna de <code>user</code> con la lista de identificadores de sus operaciones.</li>
+<li><input disabled="" type="checkbox" checked=""/>
+En la columna <code>user_id</code> de la tabla <code>operation</code>.</li>
+<li><input disabled="" type="checkbox"/>
+En una tabla intermedia <code>user_operation</code>.</li>
+</ul>
+<p><em>El lado "muchos" guarda la clave ajena. <code>@OneToMany(mappedBy = …)</code> solo permite recorrerla desde el otro lado.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>🧠 Autoevaluación:</strong> Un alumno se matricula en muchas asignaturas y cada asignatura tiene muchos alumnos. ¿Cómo se representa en la BD?</p>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Con una clave ajena <code>course_id</code> en la tabla <code>student</code>.</li>
+<li><input disabled="" type="checkbox"/>
+Con una clave ajena <code>student_id</code> en la tabla <code>course</code>.</li>
+<li><input disabled="" type="checkbox" checked=""/>
+Con una tabla intermedia <code>enrollment(student_id, course_id)</code>.</li>
+</ul>
+</blockquote>
+<blockquote>
+<p><strong>❓ Ejercicio 4:</strong> <em>Añade la relación <code>favorites</code> a la entidad <code>User</code> del proyecto JPA y comprueba en la <a href="http://localhost:8080/h2-console">consola de BD</a>, con <code>SCRIPT NODATA</code>, la tabla intermedia que se ha creado. Implementa <code>POST /api/counters/{name}/favorite</code>, que marque el contador como favorito del usuario autenticado, y <code>GET /api/users/{email}/favorites</code>, que devuelva sus nombres. Hazlo desde un método <code>@Transactional</code> del servicio: en la página siguiente verás por qué.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>💡 Concepto:</strong> Devolver entidades desde el API tiene inconvenientes. En el apartado de <a href="spring-data-dto.html">DTO</a> se ve cómo evitarlo.</p>
+</blockquote>
+<hr>
+<ol class="footnote-definition"><li id="footnote-1">
+<p>A esta característica se le llama <a href="https://es.wikipedia.org/wiki/Integridad_referencial">integridad referencial</a>. <a href="#fr-1-1">↩</a></p>
+</li>
+<li id="footnote-2">
+<p>Las relaciones <code>@OneToMany</code> y <code>@ManyToMany</code> son <strong>perezosas</strong> (<em>lazy</em>) por defecto: la lista no se carga de la BD hasta que se accede a ella, y fuera de una transacción ese acceso falla. Es otro motivo para devolver <a href="spring-data-dto.html">DTO</a> en lugar de entidades. <a href="#fr-2-1">↩</a></p>
+</li>
+</ol>
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../tema8/persistencia/spring-data-transacciones.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../../tema8/persistencia/spring-data-dto.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../tema8/persistencia/spring-data-transacciones.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../../tema8/persistencia/spring-data-dto.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr.min.js"></script>
+        <script src="../../mark.min.js"></script>
+        <script src="../../searcher.js"></script>
+
+        <script src="../../clipboard.min.js"></script>
+        <script src="../../highlight.js"></script>
+        <script src="../../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../theme/theme.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

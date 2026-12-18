@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Incrementar un contador con y sin transacción</title>
+  <desc id="d">Sin transacción, el contador se actualiza, el registro de la operación falla y la base de datos queda con un incremento sin autor. Con transacción, el fallo provoca un rollback y la base de datos vuelve al estado inicial.</desc>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+  <rect width="760" height="360" rx="16" fill="#fff"/>
+  <g font-size="15" font-weight="700" fill="#222"><text x="24" y="40">Sin transacción</text><text x="24" y="210">Con @Transactional</text></g>
+  <!-- fila 1 -->
+  <g font-size="13" text-anchor="middle">
+    <rect x="24" y="58" width="190" height="56" rx="8" fill="#9fdcb0" stroke="#1e8449" stroke-width="2"/>
+    <text x="119" y="82" font-weight="700" fill="#0f3d20">✔ UPDATE counter</text><text x="119" y="101" fill="#0f3d20">total 0 ➜ 1 (guardado)</text>
+    <line x1="214" y1="86" x2="250" y2="86" stroke="#555" stroke-width="2" marker-end="url(#f)"/>
+    <rect x="254" y="58" width="190" height="56" rx="8" fill="#f4a3a3" stroke="#c0392b" stroke-width="2"/>
+    <text x="349" y="82" font-weight="700" fill="#5c1a14">✘ INSERT operation</text><text x="349" y="101" fill="#5c1a14">falla (falta la fecha)</text>
+    <line x1="444" y1="86" x2="480" y2="86" stroke="#555" stroke-width="2" marker-end="url(#f)"/>
+    <rect x="484" y="52" width="252" height="68" rx="8" fill="#fff4f4" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="610" y="78" font-weight="700" fill="#a12a1f">⚠️ BD inconsistente</text>
+    <text x="610" y="98" fill="#5c1a14">contador = 1, pero ninguna</text><text x="610" y="113" fill="#5c1a14">operación dice quién lo cambió</text>
+  </g>
+  <line x1="24" y1="160" x2="736" y2="160" stroke="#ddd"/>
+  <!-- fila 2 -->
+  <g font-size="13" text-anchor="middle">
+    <rect x="24" y="228" width="90" height="56" rx="8" fill="#e8e8e8" stroke="#777" stroke-width="2"/><text x="69" y="261" font-weight="700" fill="#333">BEGIN</text>
+    <line x1="114" y1="256" x2="138" y2="256" stroke="#555" stroke-width="2" marker-end="url(#f)"/>
+    <rect x="142" y="228" width="150" height="56" rx="8" fill="#d8f0df" stroke="#1e8449" stroke-width="2"/>
+    <text x="217" y="252" font-weight="700" fill="#0f3d20">UPDATE counter</text><text x="217" y="271" fill="#0f3d20">0 ➜ 1 (pendiente)</text>
+    <line x1="292" y1="256" x2="316" y2="256" stroke="#555" stroke-width="2" marker-end="url(#f)"/>
+    <rect x="320" y="228" width="150" height="56" rx="8" fill="#f4a3a3" stroke="#c0392b" stroke-width="2"/>
+    <text x="395" y="252" font-weight="700" fill="#5c1a14">✘ INSERT operation</text><text x="395" y="271" fill="#5c1a14">falla</text>
+    <line x1="470" y1="256" x2="494" y2="256" stroke="#555" stroke-width="2" marker-end="url(#f)"/>
+    <rect x="498" y="228" width="100" height="56" rx="8" fill="#f7d58b" stroke="#b7860b" stroke-width="2"/><text x="548" y="261" font-weight="700" fill="#4d3700">ROLLBACK</text>
+    <line x1="598" y1="256" x2="622" y2="256" stroke="#555" stroke-width="2" marker-end="url(#f)"/>
+    <rect x="626" y="222" width="110" height="68" rx="8" fill="#f0fbf3" stroke="#1e8449" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="681" y="250" font-weight="700" fill="#0f6b35">✔ BD intacta</text><text x="681" y="270" fill="#0f3d20">contador = 0</text>
+  </g>
+  <text x="380" y="330" text-anchor="middle" font-size="12.5" fill="#555">Todo o nada: o se guardan el cambio y su registro, o no se guarda ninguno.</text>
+</svg>

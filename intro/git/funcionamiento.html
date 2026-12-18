@@ -1,0 +1,340 @@
+<!DOCTYPE HTML>
+<html lang="es" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Cómo funciona - Programación de aplicaciones telemáticas</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Ejercicios y prácticas">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon.svg">
+        <link rel="shortcut icon" href="../../favicon.png">
+        <link rel="stylesheet" href="../../css/variables.css">
+        <link rel="stylesheet" href="../../css/general.css">
+        <link rel="stylesheet" href="../../css/chrome.css">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../theme/theme.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Programación de aplicaciones telemáticas</h1>
+
+                    <div class="right-buttons">
+                        <a href="https://github.com/CFerndp/pat-2027" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+                        <a href="https://github.com/CFerndp/pat-2027/edit/main/src/intro/git/funcionamiento.md" title="Suggest an edit" aria-label="Suggest an edit" rel="edit">
+                            <i id="git-edit-button" class="fa fa-edit"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="git"><a class="header" href="#git">Git</a></h1>
+<h2 id="cómo-funciona"><a class="header" href="#cómo-funciona">Cómo funciona</a></h2>
+<link rel="stylesheet" href="files/git-por-dentro.css">
+<blockquote>
+<p><strong>💡 Concepto:</strong> Git no guarda las diferencias entre versiones, sino <strong>instantáneas</strong> completas del proyecto. Cada instantánea es un <strong>commit</strong>, y la historia entera se guarda en la carpeta oculta <code>.git</code>. Git es <strong>distribuido</strong>: cada copia del repositorio (la de tu ordenador, la de tus compañeros, la de GitHub) tiene la historia completa, y se sincronizan entre sí enviándose commits.</p>
+</blockquote>
+<h3 id="las-zonas"><a class="header" href="#las-zonas">Las zonas</a></h3>
+<p>Un cambio pasa por cuatro zonas antes de llegar a tus compañeros:</p>
+<ul>
+<li><strong>Directorio de trabajo</strong>: los ficheros que editas.</li>
+<li><strong>Índice</strong> (<em>staging</em>): lo que has elegido para el próximo commit.</li>
+<li><strong>Repositorio local</strong>: los commits guardados en tu <code>.git</code>.</li>
+<li><strong>Remoto</strong>: el repositorio compartido, por ejemplo en GitHub.</li>
+</ul>
+<p>Pruébalo: edita algún fichero y llévalo hasta el remoto. Después, simula que una compañera sube algo antes que tú.</p>
+<div class="gpd" id="gpd-zonas">
+<div class="zhost"></div>
+<div class="gpd-botones">
+<button data-c="edit">✏️ editar fichero</button>
+<button data-c="add">git add</button>
+<button data-c="commit">git commit</button>
+<button data-c="push">git push</button>
+<button data-c="other">👩 una compañera sube algo</button>
+<button data-c="pull">git pull</button>
+<button data-c="reset">↺ reiniciar</button>
+</div>
+<p class="gpd-pista"></p>
+</div>
+<blockquote>
+<p><strong>🧠 Autoevaluación:</strong> Acabas de hacer <code>git commit</code>. ¿Pueden ver ya tus compañeros el cambio en GitHub?</p>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Sí, el commit se sube automáticamente.</li>
+<li><input disabled="" type="checkbox" checked=""/>
+No: el commit solo está en tu repositorio local hasta que hagas <code>git push</code>.</li>
+<li><input disabled="" type="checkbox"/>
+Solo si están en la misma rama.</li>
+</ul>
+</blockquote>
+<h3 id="la-huella-de-cada-contenido"><a class="header" href="#la-huella-de-cada-contenido">La huella de cada contenido</a></h3>
+<p>Git identifica cada contenido (ficheros, directorios y commits) por su <strong>hash SHA-1</strong>: 40 caracteres calculados a partir de cada byte del contenido. Ese hash es el nombre con el que Git lo guarda en <code>.git</code>. Escribe algo y compara su huella con la de «hola mundo»:</p>
+<div class="gpd" id="gpd-huella">
+<input type="text" value="hola mundo" spellcheck="false" aria-label="Texto del que calcular la huella">
+<div class="gpd-etiqueta">Huella del texto de arriba</div>
+<div class="hashout live"></div>
+<div class="gpd-etiqueta">Huella de «hola mundo»</div>
+<div class="hashout ref"></div>
+</div>
+<p>Cada commit guarda, además de la instantánea, la huella de su commit <strong>padre</strong>. Así la historia es una cadena: si alguien cambiara un commit antiguo, cambiaría su huella y la de todos los que vienen detrás, y Git lo detectaría.</p>
+<blockquote>
+<p><strong>🧠 Autoevaluación:</strong> Cambias la <code>h</code> de «hola mundo» por una <code>H</code>. ¿Qué le ocurre a la huella?</p>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Cambia solo el primer carácter.</li>
+<li><input disabled="" type="checkbox"/>
+No cambia, porque el texto es casi igual.</li>
+<li><input disabled="" type="checkbox" checked=""/>
+Cambia por completo: cualquier cambio de un byte da una huella totalmente distinta.</li>
+</ul>
+</blockquote>
+<h3 id="ramas-y-head"><a class="header" href="#ramas-y-head">Ramas y HEAD</a></h3>
+<p>Una <strong>rama</strong> no es una copia de los ficheros: es solo un <strong>puntero</strong> a un commit, que avanza solo cada vez que haces un commit en ella. <strong>HEAD</strong> indica en qué rama (o commit) estás. Al mezclar una rama con <code>git merge</code> pueden darse dos casos:</p>
+<ul>
+<li><strong>Fast-forward</strong>: si tu rama no ha avanzado desde que se creó la otra, basta con mover el puntero.</li>
+<li><strong>Commit de merge</strong>: si las dos ramas han avanzado, Git crea un commit nuevo con dos padres.</li>
+</ul>
+<p>Prueba con los botones (o escribiendo comandos) a crear una rama, hacer commits en ella y en <code>main</code>, y mezclarlas. Los commits a los que ya no apunta ninguna rama aparecen difuminados.</p>
+<div class="gpd" id="gpd-simulador">
+<svg class="gsim"></svg>
+<div class="gpd-botones">
+<button data-q="git commit">commit</button>
+<button data-q="git switch -c feature">switch -c feature</button>
+<button data-q="git switch main">switch main</button>
+<button data-q="git merge feature">merge feature</button>
+<button data-q="git log">log</button>
+<button data-q="clear">↺ reiniciar</button>
+</div>
+<input type="text" placeholder="git commit" spellcheck="false" autocomplete="off" aria-label="Comando git">
+<div class="playcon"></div>
+</div>
+<blockquote>
+<p><strong>🧠 Autoevaluación:</strong> ¿Qué hace Git al ejecutar <code>git switch -c feature</code>?</p>
+<ul>
+<li><input disabled="" type="checkbox" checked=""/>
+Crea un puntero nuevo llamado <code>feature</code> al commit actual y mueve HEAD a él.</li>
+<li><input disabled="" type="checkbox"/>
+Copia todos los ficheros del proyecto en una carpeta nueva.</li>
+<li><input disabled="" type="checkbox"/>
+Crea un commit nuevo vacío.</li>
+</ul>
+</blockquote>
+<blockquote>
+<p><strong>🧠 Autoevaluación:</strong> Desde <code>main</code> creas <code>feature</code>, haces dos commits en ella, vuelves a <code>main</code> (sin hacer commits) y ejecutas <code>git merge feature</code>. ¿Qué ocurre?</p>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Git crea un commit de merge con dos padres.</li>
+<li><input disabled="" type="checkbox" checked=""/>
+Fast-forward: <code>main</code> avanza hasta el último commit de <code>feature</code>, sin commits nuevos.</li>
+<li><input disabled="" type="checkbox"/>
+Hay un conflicto.</li>
+</ul>
+</blockquote>
+<blockquote>
+<p><strong>❓ Ejercicio:</strong> <em>En el simulador, consigue una historia en la que <code>main</code> y <code>feature</code> hayan avanzado por separado, y mézclalas. ¿Cuántos padres tiene el commit resultante? Después, en el terminal de tu Codespace (lo crearás en el siguiente apartado), ejecuta <code>printf 'hola mundo' | git hash-object --stdin</code> y compara el resultado con la huella calculada en esta página.</em></p>
+</blockquote>
+<script src="files/git-por-dentro.js"></script>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../intro/git/prerrequisitos.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../../intro/git/repositorio.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../intro/git/prerrequisitos.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../../intro/git/repositorio.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr.min.js"></script>
+        <script src="../../mark.min.js"></script>
+        <script src="../../searcher.js"></script>
+
+        <script src="../../clipboard.min.js"></script>
+        <script src="../../highlight.js"></script>
+        <script src="../../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../theme/theme.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

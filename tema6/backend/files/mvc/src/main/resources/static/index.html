@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Título obligatorio</title>
+    <link rel="stylesheet" href="index.css">
+  </head>
+  <body>
+    <header>
+      <nav>
+        <ul class="menu">
+          <li><a href="#home">Inicio</a></li>
+          <li><a href="#about">Nosotros</a></li>
+          <li><a href="#products">Productos</a></li>
+          <li><a href="#contact">Contacto</a></li>
+          <li><a href="#stats">Estadísticas</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <form id="login">
+        <label>Usuario: <input type="text" id="username" required/></label>
+        <label>Clave: <input type="password" id="password" required/></label>
+        <button type="submit">Entrar</button>
+        <span id="login-result"></span>
+      </form>
+      <article id="home">
+        <p>Esta es la página de inicio.</p>
+      </article>
+      <article id="about">
+        <p>Esta es la página sobre nosotros.</p>
+      </article>
+      <article id="products">
+        <p>Estos son los productos que tenemos.</p>
+      </article>
+      <article id="contact">
+        <p>Esta es la página de contacto.</p>
+      </article>
+      <article id="stats">
+        <p>Esta es la página con las estadísticas de acceso.</p>
+        <form>
+          <label>Contador: <input type="text" id="counter-input" required/></label>
+          <button type="button" onclick="readCounter()">Valor</button>
+          <button type="button" onclick="deleteCounter()">Borrar</button>
+        </form>
+        <p id="stats-result"></p>
+      </article>
+    </main>
+    <footer>
+      Programación de Aplicaciones Telemáticas &copy; 2024
+    </footer>
+    <script src="index.js"></script>
+  </body>
+</html>
+
+

@@ -1,0 +1,46 @@
+/* TODO: modificar con el Look&Feel común de tu aplicación */
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background-color: #333;
+  color: #fff;
+  display: flex;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+
+nav li {
+  padding: 0.5rem 1rem;
+}
+
+nav li:hover, nav li:focus-within {
+  background-color: gray;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+}
+
+article {
+  margin: 1rem;
+}
+
+header aside {
+  margin-left: auto;
+  padding: 0.40rem 0.5rem;
+  white-space: nowrap;
+}
+
+#user, #password { 
+  width: 8rem;
+}

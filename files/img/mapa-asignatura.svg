@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+  </defs>
+  <rect width="960" height="470" fill="#fff"/>
+
+  <!-- Navegador -->
+  <rect x="20" y="40" width="270" height="290" rx="14" fill="#e8f1fc" stroke="#2f6fbd" stroke-width="2"/>
+  <text x="155" y="72" text-anchor="middle" font-size="19" font-weight="700" fill="#1d4a80">🖥️ Navegador</text>
+  <text x="155" y="94" text-anchor="middle" font-size="13" fill="#1d4a80">frontend: lo que ve y usa la persona</text>
+  <g font-size="14" fill="#1d3557">
+    <rect x="40" y="112" width="230" height="40" rx="8" fill="#fff" stroke="#2f6fbd"/>
+    <text x="55" y="137"><tspan font-weight="700">Tema 6</tspan> · HTML: contenido</text>
+    <rect x="40" y="160" width="230" height="40" rx="8" fill="#fff" stroke="#2f6fbd"/>
+    <text x="55" y="185"><tspan font-weight="700">Tema 7</tspan> · CSS: aspecto</text>
+    <rect x="40" y="208" width="230" height="40" rx="8" fill="#fff" stroke="#2f6fbd"/>
+    <text x="55" y="233"><tspan font-weight="700">Tema 8</tspan> · JavaScript: lógica</text>
+    <rect x="40" y="268" width="230" height="44" rx="8" fill="#fff" stroke="#2f6fbd" stroke-dasharray="5 4"/>
+    <text x="55" y="295"><tspan font-weight="700">Tema 9</tspan> · Tests de frontend</text>
+  </g>
+
+  <!-- HTTP -->
+  <line x1="298" y1="165" x2="392" y2="165" stroke="#555" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="392" y1="205" x2="298" y2="205" stroke="#555" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="345" y="152" text-anchor="middle" font-size="12" fill="#444">petición</text>
+  <text x="345" y="228" text-anchor="middle" font-size="12" fill="#444">respuesta</text>
+  <rect x="300" y="250" width="90" height="58" rx="8" fill="#fff4dc" stroke="#c48a00"/>
+  <text x="345" y="273" text-anchor="middle" font-size="14" font-weight="700" fill="#7a5600">Tema 2</text>
+  <text x="345" y="294" text-anchor="middle" font-size="14" fill="#7a5600">HTTP</text>
+
+  <!-- Servidor -->
+  <rect x="400" y="40" width="300" height="290" rx="14" fill="#e6f6ec" stroke="#23884a" stroke-width="2"/>
+  <text x="550" y="72" text-anchor="middle" font-size="19" font-weight="700" fill="#145c31">⚙️ Servidor</text>
+  <text x="550" y="94" text-anchor="middle" font-size="13" fill="#145c31">backend: reglas, seguridad y datos</text>
+  <g font-size="14" fill="#14402a">
+    <rect x="420" y="112" width="260" height="88" rx="8" fill="#fff" stroke="#23884a"/>
+    <text x="435" y="137"><tspan font-weight="700">Tema 3</tspan> · Backend con Spring Boot</text>
+    <text x="435" y="160" font-size="13" fill="#3b5e48">API REST, MVC, DTO, validación,</text>
+    <text x="435" y="180" font-size="13" fill="#3b5e48">seguridad (JWT), monitorización</text>
+    <rect x="420" y="208" width="260" height="40" rx="8" fill="#fff" stroke="#23884a"/>
+    <text x="435" y="233"><tspan font-weight="700">Tema 5</tspan> · Persistencia (JPA)</text>
+    <rect x="420" y="268" width="260" height="44" rx="8" fill="#fff" stroke="#23884a" stroke-dasharray="5 4"/>
+    <text x="435" y="295"><tspan font-weight="700">Tema 4</tspan> · Tests de backend</text>
+  </g>
+
+  <!-- BD -->
+  <line x1="708" y1="185" x2="790" y2="185" stroke="#555" stroke-width="2.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="749" y="173" text-anchor="middle" font-size="12" fill="#444">SQL</text>
+  <path d="M800,130 a70,18 0 0,0 140,0 v110 a70,18 0 0,1 -140,0 z" fill="#f3ecfb" stroke="#7046a8" stroke-width="2"/>
+  <ellipse cx="870" cy="130" rx="70" ry="18" fill="#f3ecfb" stroke="#7046a8" stroke-width="2"/>
+  <text x="870" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#4b2d75">🗄️ Base</text>
+  <text x="870" y="212" text-anchor="middle" font-size="18" font-weight="700" fill="#4b2d75">de datos</text>
+
+  <!-- Base común -->
+  <rect x="20" y="355" width="920" height="46" rx="10" fill="#f2f2f2" stroke="#888"/>
+  <text x="480" y="384" text-anchor="middle" font-size="15" fill="#333"><tspan font-weight="700">Introducción</tspan> · Git, CI/CD: cómo se trabaja en equipo y se publica el código</text>
+  <rect x="20" y="410" width="920" height="46" rx="10" fill="#f2f2f2" stroke="#888"/>
+  <text x="480" y="439" text-anchor="middle" font-size="15" fill="#333"><tspan font-weight="700">Tema 1</tspan> · Paradigmas de programación: las formas de pensar el código que usarás en todas las piezas</text>
+
+  <text x="480" y="24" text-anchor="middle" font-size="13" fill="#666">Recuadros discontinuos: cómo comprobar que cada pieza funciona</text>
+</svg>

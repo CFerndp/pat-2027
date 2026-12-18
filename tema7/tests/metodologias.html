@@ -1,0 +1,285 @@
+<!DOCTYPE HTML>
+<html lang="es" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Metodologías - Programación de aplicaciones telemáticas</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Ejercicios y prácticas">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon.svg">
+        <link rel="shortcut icon" href="../../favicon.png">
+        <link rel="stylesheet" href="../../css/variables.css">
+        <link rel="stylesheet" href="../../css/general.css">
+        <link rel="stylesheet" href="../../css/chrome.css">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../theme/theme.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Programación de aplicaciones telemáticas</h1>
+
+                    <div class="right-buttons">
+                        <a href="https://github.com/CFerndp/pat-2027" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+                        <a href="https://github.com/CFerndp/pat-2027/edit/main/src/tema7/tests/metodologias.md" title="Suggest an edit" aria-label="Suggest an edit" rel="edit">
+                            <i id="git-edit-button" class="fa fa-edit"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="tests"><a class="header" href="#tests">Tests</a></h1>
+<h2 id="metodologías"><a class="header" href="#metodologías">Metodologías</a></h2>
+<p>Existen varias estrategias para implementar los tests durante el desarrollo del software. Estas son tres de ellas:</p>
+<ul>
+<li>
+<p><strong>Test-Driven Development (TDD):</strong> utiliza un ciclo de 3 pasos consistente en ❶ implementar el test unitario, ❷ implementar el código que hace que no falle el test, ❸ hacer modificaciones progresivas para mejorar su calidad y mantenimiento.</p>
+</li>
+<li>
+<p><strong>Behavior-Driven Development (BDD):</strong> define los escenarios para probar el comportamiento esperado por los usuarios utilizando un lenguaje natural entendible por todos<sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">1</a></sup>.</p>
+</li>
+<li>
+<p><strong>Spec-Driven Development (SDD):</strong> antes de programar se escribe una <strong>especificación</strong> precisa de lo que debe hacer el software: requisitos, contratos de las APIs (por ejemplo, en <a href="../../tema6/backend/spring-openapi.html">OpenAPI</a>), casos límite y criterios de aceptación. La especificación es la fuente de verdad: de ella se derivan el código y los tests, y se actualiza antes que ellos cuando algo cambia<sup class="footnote-reference" id="fr-2-1"><a href="#footnote-2">2</a></sup>. Hoy se usa mucho al <strong>programar con asistentes de IA</strong>: en lugar de pedirle código con instrucciones sueltas, se le da la especificación, se le pide que la implemente junto con sus tests, y se revisa el resultado contra ella.</p>
+</li>
+</ul>
+<p>Por otro lado, se suelen dividir los casos a probar en función de los parámetros de entrada que puede recibir el software a testear, validando el comportamiento para:</p>
+<ul>
+<li>Valores válidos e inválidos.</li>
+<li>Valores límite: máximos, mínimos, etc.</li>
+<li>Combinaciones de parámetros con valores inusuales.</li>
+<li>Valores que pueden afectar al rendimiento o la seguridad.</li>
+</ul>
+<blockquote>
+<p><strong>🧠 Autoevaluación:</strong> En TDD, ¿qué se escribe primero?</p>
+<ul>
+<li><input disabled="" type="checkbox"/>
+El código de la funcionalidad.</li>
+<li><input disabled="" type="checkbox"/>
+La documentación.</li>
+<li><input disabled="" type="checkbox" checked=""/>
+El test, que al principio falla.</li>
+</ul>
+</blockquote>
+<blockquote>
+<p><strong>🧠 Autoevaluación:</strong> Vas a pedir a un asistente de IA que implemente el endpoint de alta de contadores. Siguiendo SDD, ¿qué le das primero?</p>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Solo el nombre del endpoint: la IA deducirá el resto.</li>
+<li><input disabled="" type="checkbox" checked=""/>
+La especificación: método y URL, DTO de entrada y salida, validaciones, códigos de respuesta y casos de error.</li>
+<li><input disabled="" type="checkbox"/>
+El código de otro endpoint para que lo copie.</li>
+</ul>
+<p><em>Con una especificación clara, el resultado de la IA se puede comprobar punto por punto (y convertir en tests). Sin ella, la IA rellena los huecos con suposiciones.</em></p>
+</blockquote>
+<hr>
+<ol class="footnote-definition"><li id="footnote-1">
+<p>Suele estructurarse en pasos "given-when-then", por ejemplo: "dado" que estamos en la página de login, "cuando" el usuario introduce incorrectamente sus credenciales, "entonces" se muestra el mensaje de error 'Usuario o contraseña incorrectos'. <a href="#fr-1-1">↩</a></p>
+</li>
+<li id="footnote-2">
+<p>TDD y BDD también parten de los requisitos, pero los expresan directamente como tests. En SDD la especificación es un documento propio, más amplio, del que salen tanto los tests como el código. <a href="#fr-2-1">↩</a></p>
+</li>
+</ol>
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../tema7/tests/caracteristicas.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../../tema7/tests/herramientas.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../tema7/tests/caracteristicas.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../../tema7/tests/herramientas.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr.min.js"></script>
+        <script src="../../mark.min.js"></script>
+        <script src="../../searcher.js"></script>
+
+        <script src="../../clipboard.min.js"></script>
+        <script src="../../highlight.js"></script>
+        <script src="../../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../theme/theme.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

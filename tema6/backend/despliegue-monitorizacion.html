@@ -1,0 +1,315 @@
+<!DOCTYPE HTML>
+<html lang="es" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Monitorización - Programación de aplicaciones telemáticas</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Ejercicios y prácticas">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon.svg">
+        <link rel="shortcut icon" href="../../favicon.png">
+        <link rel="stylesheet" href="../../css/variables.css">
+        <link rel="stylesheet" href="../../css/general.css">
+        <link rel="stylesheet" href="../../css/chrome.css">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../theme/theme.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Programación de aplicaciones telemáticas</h1>
+
+                    <div class="right-buttons">
+                        <a href="https://github.com/CFerndp/pat-2027" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+                        <a href="https://github.com/CFerndp/pat-2027/edit/main/src/tema6/backend/despliegue-monitorizacion.md" title="Suggest an edit" aria-label="Suggest an edit" rel="edit">
+                            <i id="git-edit-button" class="fa fa-edit"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="backend"><a class="header" href="#backend">Backend</a></h1>
+<h2 id="despliegue"><a class="header" href="#despliegue">Despliegue</a></h2>
+<h3 id="monitorización"><a class="header" href="#monitorización">Monitorización</a></h3>
+<blockquote>
+<p><strong>💡 Concepto:</strong> Monitorizar es saber, sin esperar a que se quejen los usuarios, si una aplicación desplegada <strong>está viva</strong>, <strong>cómo se comporta</strong> (tiempos de respuesta, errores, memoria) y <strong>qué ha pasado</strong> cuando algo falla. Toda aplicación en producción lo necesita, también un monolito.</p>
+</blockquote>
+<p><strong>En un monolito</strong>, como el proyecto MVC de este tema, todo está en un único proceso, así que la monitorización es sencilla. Basta con que la propia aplicación responda a tres preguntas, y es justo lo que hace <a href="despliegue-monitorizacion-actuator.html">Spring Actuator</a>:</p>
+<ul>
+<li>¿Está arrancada y puede atender peticiones? ➜ un endpoint de <strong>salud</strong> (<em>health</em>) que la plataforma de despliegue consulta periódicamente para reiniciarla si deja de responder.</li>
+<li>¿Cómo va? ➜ <strong>métricas</strong> de peticiones, errores, memoria o CPU.</li>
+<li>¿Qué ha fallado? ➜ las <a href="spring-trazas.html"><strong>trazas</strong></a> (logs) de la aplicación.</li>
+</ul>
+<p><strong>En microservicios</strong>, lo mismo se multiplica: decenas de procesos, cada uno con varias instancias, y peticiones que atraviesan varios de ellos. Ya no basta con mirar cada aplicación por separado, y hacen falta servicios externos para:</p>
+<ul>
+<li>Conocer el estado de cada servidor, y poder balancear la carga uniformemente o escalar horizontalmente.</li>
+<li>Agregar las trazas de todas las instancias de un mismo microservicio<sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">1</a></sup>.</li>
+<li>Obtener métricas de uso y alertar de posibles problemas<sup class="footnote-reference" id="fr-2-1"><a href="#footnote-2">2</a></sup>.</li>
+<li>Hacer seguimiento de las peticiones y los errores extremo a extremo<sup class="footnote-reference" id="fr-3-1"><a href="#footnote-3">3</a></sup>.</li>
+</ul>
+<p><object type="image/svg+xml" data="./files/img/monitoring.excalidraw.svg" width="100%"></object></p>
+<blockquote>
+<p><strong>🧠 Autoevaluación:</strong> ¿Necesita monitorización una aplicación desplegada como un único monolito?</p>
+<ul>
+<li><input disabled="" type="checkbox"/>
+No, solo los microservicios necesitan monitorización.</li>
+<li><input disabled="" type="checkbox" checked=""/>
+Sí: hay que saber si está viva y cómo se comporta, aunque basta con lo que expone la propia aplicación.</li>
+<li><input disabled="" type="checkbox"/>
+Solo si tiene más de mil usuarios.</li>
+</ul>
+<p><em>Lo que cambia con los microservicios no es la necesidad, sino la complejidad: hay que agregar los datos de muchos procesos y seguir peticiones que pasan por varios.</em></p>
+</blockquote>
+<h3 id="opentelemetry"><a class="header" href="#opentelemetry">OpenTelemetry</a></h3>
+<blockquote>
+<p><strong>💡 Concepto:</strong> <a href="https://opentelemetry.io/">OpenTelemetry</a> (OTel) es un estándar abierto para generar y enviar los datos de monitorización de una aplicación. Define <strong>cómo se instrumenta</strong> el código y <strong>en qué formato</strong> salen los datos, pero no los almacena ni los muestra: eso lo hacen herramientas como las anteriores. Así se puede cambiar de herramienta sin tocar el código de la aplicación.</p>
+</blockquote>
+<p>OpenTelemetry trabaja con tres tipos de datos, las llamadas <em>señales</em>:</p>
+<div class="table-wrapper"><table><thead><tr><th>Señal</th><th>Qué responde</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td><strong>Trazas</strong> (<em>traces</em>)</td><td>¿Por dónde ha pasado esta petición y cuánto ha tardado en cada paso?</td><td><code>POST /api/counters</code> → servicio de contadores (12 ms) → BD (8 ms)</td></tr>
+<tr><td><strong>Métricas</strong> (<em>metrics</em>)</td><td>¿Cómo se comporta el sistema en conjunto?</td><td>Peticiones por segundo, % de errores, uso de CPU</td></tr>
+<tr><td><strong>Logs</strong></td><td>¿Qué ha ocurrido exactamente en un momento dado?</td><td><code>ERROR Contador "visits" no encontrado</code></td></tr>
+</tbody></table>
+</div>
+<p>Una <strong>traza</strong> es el recorrido completo de una petición, y se compone de <strong>spans</strong>: cada uno es un paso (una llamada HTTP, una consulta a la BD…) con su inicio, su duración y el span que lo originó. Para seguir una petición entre microservicios, cada uno reenvía al siguiente un identificador de traza en la cabecera HTTP <code>traceparent</code><sup class="footnote-reference" id="fr-4-1"><a href="#footnote-4">4</a></sup>. Así, aunque una petición atraviese cinco servicios, se puede ver entera en una sola línea de tiempo.</p>
+<p>El flujo habitual es: la aplicación se instrumenta con una librería o un agente de OpenTelemetry (en Java, sin cambiar el código), envía sus datos a un <strong>collector</strong>, y este los reparte a las herramientas de almacenamiento y visualización (Jaeger para trazas, Prometheus para métricas, ELK para logs, o servicios en la nube).</p>
+<blockquote>
+<p><strong>🧠 Autoevaluación:</strong> Un usuario se queja de que una petición tarda 3 segundos. La petición pasa por tres microservicios y una BD. ¿Qué señal te ayuda a encontrar dónde se pierde el tiempo?</p>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Las métricas, porque miden el uso de CPU.</li>
+<li><input disabled="" type="checkbox" checked=""/>
+Las trazas, porque muestran cuánto tarda cada paso de esa petición concreta.</li>
+<li><input disabled="" type="checkbox"/>
+Los logs, porque registran todas las peticiones.</li>
+</ul>
+<p><em>Las métricas dan la visión agregada ("el percentil 99 es de 3 s"), pero solo la traza descompone una petición concreta en sus pasos.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>🧠 Autoevaluación:</strong> ¿Qué ventaja da instrumentar una aplicación con OpenTelemetry en lugar de con la librería propia de una herramienta concreta?</p>
+<ul>
+<li><input disabled="" type="checkbox"/>
+OpenTelemetry guarda los datos más rápido.</li>
+<li><input disabled="" type="checkbox"/>
+OpenTelemetry incluye su propia interfaz para ver las trazas.</li>
+<li><input disabled="" type="checkbox" checked=""/>
+Se puede cambiar la herramienta que almacena y muestra los datos sin modificar la aplicación.</li>
+</ul>
+</blockquote>
+<hr>
+<ol class="footnote-definition"><li id="footnote-1">
+<p>Por ejemplo, mediante el uso de <a href="https://www.elastic.co/es/what-is/elk-stack">ELK</a>. <a href="#fr-1-1">↩</a></p>
+</li>
+<li id="footnote-2">
+<p>Por ejemplo, mediante el uso de <a href="https://prometheus.io/">Prometheus</a>. <a href="#fr-2-1">↩</a></p>
+</li>
+<li id="footnote-3">
+<p>Por ejemplo, mediante el uso de <a href="https://www.jaegertracing.io/">Jaeger</a>. <a href="#fr-3-1">↩</a></p>
+</li>
+<li id="footnote-4">
+<p>Definida por el estándar <a href="https://www.w3.org/TR/trace-context/">W3C Trace Context</a>, por ejemplo: <code>traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01</code>. <a href="#fr-4-1">↩</a></p>
+</li>
+</ol>
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../tema6/backend/despliegue-microservicios.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../../tema6/backend/despliegue-monitorizacion-actuator.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../tema6/backend/despliegue-microservicios.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../../tema6/backend/despliegue-monitorizacion-actuator.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr.min.js"></script>
+        <script src="../../mark.min.js"></script>
+        <script src="../../searcher.js"></script>
+
+        <script src="../../clipboard.min.js"></script>
+        <script src="../../highlight.js"></script>
+        <script src="../../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../theme/theme.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

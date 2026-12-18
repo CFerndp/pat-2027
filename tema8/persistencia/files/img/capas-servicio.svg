@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Capas: controlador, servicio y repositorios</title>
+  <desc id="d">El controlador recibe la petición HTTP y llama a un único servicio. El servicio aplica la lógica de negocio dentro de una transacción y usa varios repositorios. Cada repositorio accede a una tabla de la base de datos.</desc>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+  <rect width="760" height="400" rx="16" fill="#fff"/>
+  <!-- cliente -->
+  <text x="40" y="70" font-size="13" fill="#555">Petición HTTP</text>
+  <text x="40" y="86" font-size="12" fill="#777">POST /api/counters</text>
+  <line x1="170" y1="76" x2="218" y2="76" stroke="#555" stroke-width="2" marker-end="url(#f)"/>
+  <!-- controlador -->
+  <rect x="222" y="40" width="300" height="72" rx="10" fill="#d6e6fb" stroke="#2f6fbf" stroke-width="2"/>
+  <text x="372" y="68" text-anchor="middle" font-size="16" font-weight="700" fill="#123a66">CounterController</text>
+  <text x="372" y="90" text-anchor="middle" font-size="12.5" fill="#123a66">HTTP: URL, JSON, códigos de estado</text>
+  <line x1="372" y1="112" x2="372" y2="148" stroke="#555" stroke-width="2" marker-end="url(#f)"/>
+  <!-- servicio + transacción -->
+  <rect x="150" y="152" width="444" height="82" rx="10" fill="#fdecc8" stroke="#b7860b" stroke-width="2" stroke-dasharray="7 4"/>
+  <text x="164" y="170" font-size="11.5" fill="#7a5a00">@Transactional</text>
+  <rect x="222" y="176" width="300" height="48" rx="10" fill="#f7d58b" stroke="#b7860b" stroke-width="2"/>
+  <text x="372" y="198" text-anchor="middle" font-size="16" font-weight="700" fill="#4d3700">CounterService</text>
+  <text x="372" y="216" text-anchor="middle" font-size="12.5" fill="#4d3700">lógica de negocio: reglas y orden de los pasos</text>
+  <!-- repos -->
+  <line x1="300" y1="234" x2="150" y2="276" stroke="#555" stroke-width="2" marker-end="url(#f)"/>
+  <line x1="372" y1="234" x2="372" y2="276" stroke="#555" stroke-width="2" marker-end="url(#f)"/>
+  <line x1="444" y1="234" x2="594" y2="276" stroke="#555" stroke-width="2" marker-end="url(#f)"/>
+  <g font-size="14" font-weight="700" fill="#0f3d20" text-anchor="middle">
+    <rect x="70" y="280" width="160" height="40" rx="8" fill="#9fdcb0" stroke="#1e8449" stroke-width="2"/><text x="150" y="305">UserRepository</text>
+    <rect x="292" y="280" width="160" height="40" rx="8" fill="#9fdcb0" stroke="#1e8449" stroke-width="2"/><text x="372" y="305">CounterRepository</text>
+    <rect x="514" y="280" width="160" height="40" rx="8" fill="#9fdcb0" stroke="#1e8449" stroke-width="2"/><text x="594" y="305">OperationRepository</text>
+  </g>
+  <g font-size="12.5" fill="#333" text-anchor="middle">
+    <text x="150" y="350">tabla users</text><text x="372" y="350">tabla counter</text><text x="594" y="350">tabla operation</text>
+  </g>
+  <g stroke="#999" stroke-dasharray="3 3"><line x1="150" y1="320" x2="150" y2="336"/><line x1="372" y1="320" x2="372" y2="336"/><line x1="594" y1="320" x2="594" y2="336"/></g>
+  <text x="380" y="385" text-anchor="middle" font-size="12.5" fill="#555">Cada repositorio solo sabe leer y guardar su entidad; el servicio los combina.</text>
+</svg>

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <title>A</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+  </head>
+  <body>
+    <p>Comentarios del foro:</p>
+    <p id="comment"></p>
+    <a href="form-xss.html">Volver</a>
+    <script>setTimeout(() => document.getElementById("comment").innerHTML = new URLSearchParams(window.location.search).get('comment'), 1000)</script>    
+  </body>
+</html>

@@ -1,0 +1,109 @@
+/* Widgets de "Cómo funciona Git".
+   Adaptados de las diapositivas "Git por dentro" (C. Fernández del Pozo).
+   Todo va bajo .gpd para no interferir con los estilos de mdBook. */
+.gpd {
+  --panel: var(--quote-bg); --panel2: var(--table-alternate-bg); --line: var(--table-border-color); --line2: var(--table-border-color);
+  --text: var(--fg); --muted: var(--icons); --faint: var(--icons);
+  --sans: inherit; --mono: var(--mono-font, ui-monospace, Menlo, Consolas, monospace);
+  --accent:#e2551e; --c-main:#2f7ee6; --c-feat:#d9971a; --c-hot:#e04545; --c-alt:#1f9e57; --c-purple:#7f56d9; --c-cyan:#1497a0; --c-grey:#9aa3ad;
+  --z-ws:#2f7ee6; --z-idx:#b8913a; --z-local:#d9534f; --z-remote:#7f56d9; --ok:#1f9e57; --bad:#e04545; --on-fill:#ffffff;
+  margin: 1.5em 0; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel);
+}
+.coal .gpd, .navy .gpd, .ayu .gpd {
+  --accent:#ff7a45; --c-main:#5aa9ff; --c-feat:#f5b941; --c-hot:#ff6464; --c-alt:#43d17f; --c-purple:#b794ff; --c-cyan:#3ccfd8; --c-grey:#6b7684;
+  --z-ws:#4f8df7; --z-idx:#d6b46a; --z-local:#ef6f6c; --z-remote:#a685f5; --ok:#43d17f; --bad:#ff6464; --on-fill:#0d1117;
+}
+.gpd .gpd-botones { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 6px; }
+.gpd button { font: 600 13px/1 var(--mono); padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line2); background: var(--bg); color: var(--fg); cursor: pointer; }
+.gpd button:hover { border-color: var(--accent); color: var(--accent); }
+.gpd .gpd-pista { margin: 6px 0 0; font-size: .9em; min-height: 2.6em; }
+.gpd .gpd-pista b, .gpd .gpd-pista .no { color: var(--accent); }
+.gpd input[type=text] { width: 100%; box-sizing: border-box; font: 500 15px var(--mono); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line2); background: var(--bg); color: var(--fg); }
+.gpd input[type=text]:focus { outline: none; border-color: var(--accent); }
+.gpd .gpd-etiqueta { font-size: .8em; color: var(--muted); margin: 12px 0 4px; }
+.gpd .hashout { font: 600 15px var(--mono); word-break: break-all; }
+.gpd .hashout .d { color: var(--accent); }
+.gpd .zhost { position: relative; height: 300px; }
+.gpd .zcol .zh .zn { font-size: 15px !important; }
+.gpd .zcol .zh .zs { font-size: 12px !important; }
+.gpd .ztok { font-size: 12px !important; height: 32px !important; padding: 0 8px !important; }
+.gpd .gsim { width: 100%; height: auto; display: block; }
+.gpd svg.gg { overflow:visible;font-family:var(--sans) }
+.gpd .gg .edge { fill:none;stroke-width:3.5;stroke:var(--line2);stroke-dasharray:1;stroke-dashoffset:0;transition:opacity .5s ease, stroke-dashoffset .7s ease, stroke .4s }
+.gpd .gg .edge.gone { opacity:0;stroke-dashoffset:1 }
+.gpd .gg .edge.ghost { opacity:.35;stroke-dasharray:.03 .025 }
+.gpd .gg .commit { transition:transform .6s cubic-bezier(.2,.8,.2,1), opacity .45s ease }
+.gpd .gg .commit circle.dot { stroke:var(--bg);stroke-width:3;transition:fill .4s, stroke .4s, opacity .4s }
+.gpd .gg .commit .ring { fill:none;stroke-width:3;opacity:0;transition:opacity .4s }
+.gpd .gg .commit.hl .ring { opacity:1;stroke:var(--accent);animation:pulse 1.6s ease-in-out infinite }
+.gpd .gg .commit.bad .ring { opacity:1;stroke:var(--bad);animation:pulse 1s ease-in-out infinite }
+.gpd .gg .commit.good .ring { opacity:1;stroke:var(--ok) }
+.gpd .gg .commit text.lbl { font-weight:750;font-size:15px;fill:var(--on-fill);text-anchor:middle;dominant-baseline:central }
+.gpd .gg .commit text.hash { font-family:var(--mono);font-size:12.5px;fill:var(--muted);text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:4px }
+.gpd .gg .commit.ghost { opacity:.32 }
+.gpd .gg .commit.ghost circle.dot { stroke-dasharray:4 3;stroke:var(--muted) }
+.gpd .gg .gone { opacity:0 !important;pointer-events:none }
+.gpd .gg .pop { transform-box:view-box;transform-origin:0 0;transition:transform .5s cubic-bezier(.3,1.6,.5,1) }
+.gpd .gg .commit.gone .pop { transform:scale(.3) }
+.gpd .gg .label { transition:transform .6s cubic-bezier(.2,.8,.2,1), opacity .4s }
+.gpd .gg .label rect { rx:7;ry:7 }
+.gpd .gg .label text { font-family:var(--mono);font-size:14px;font-weight:600;dominant-baseline:central }
+.gpd .gg .label line { stroke-width:2 }
+.gpd .gg .head rect { fill:var(--accent) }
+.gpd .gg .head text { fill:var(--on-fill) }
+.gpd .gg .head line { stroke:var(--accent) }
+.gpd .gg .head.detached rect { fill:var(--bad) }
+.gpd .gg .head.detached line { stroke:var(--bad) }
+.gpd .gg .note { transition:opacity .4s, transform .6s }
+.gpd .gg .note text { font-size:14px;fill:var(--text);font-weight:600 }
+.gpd .gg .note rect { fill:var(--panel2);stroke:var(--line2) }
+.gpd .gg .note.warn rect { stroke:var(--bad) }
+.gpd .gg .note.warn text { fill:var(--bad) }
+.gpd .gg .note.acc rect { stroke:var(--accent) }
+.gpd .gg .note.acc text { fill:var(--accent) }
+.gpd .gg .note.ok rect { stroke:var(--ok) }
+.gpd .gg .note.ok text { fill:var(--ok) }
+.gpd .k-main { --k:var(--c-main) }
+.gpd .k-feat { --k:var(--c-feat) }
+.gpd .k-hot { --k:var(--c-hot) }
+.gpd .k-alt { --k:var(--c-alt) }
+.gpd .k-purple { --k:var(--c-purple) }
+.gpd .k-cyan { --k:var(--c-cyan) }
+.gpd .k-grey { --k:var(--c-grey) }
+.gpd .gg .commit circle.dot { fill:var(--k) }
+.gpd .gg .edge { stroke:var(--k) }
+.gpd .gg .label.branch rect { fill:color-mix(in srgb,var(--k) 18%, var(--panel));stroke:var(--k);stroke-width:1.5 }
+.gpd .gg .label.branch text { fill:var(--k) }
+.gpd .gg .label.branch.remote rect { stroke-dasharray:4 3 }
+.gpd .zones { position:relative }
+.gpd .zcols { display:grid;gap:14px;height:100% }
+.gpd .zcol { border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--z) 16%, var(--panel)) 0, var(--panel) 120px);position:relative;transition:opacity .45s, transform .45s, box-shadow .4s, border-color .4s }
+.gpd .zcol.hid { opacity:0;transform:translateY(14px) }
+.gpd .zcol.hl { border-color:var(--z);box-shadow:0 0 0 2px color-mix(in srgb,var(--z) 45%, transparent), 0 10px 40px color-mix(in srgb,var(--z) 25%, transparent) }
+.gpd .zcol .zh { padding:16px 14px 0;text-align:center }
+.gpd .zcol .zh .zn { font-weight:750;font-size:18px;color:var(--z) }
+.gpd .zcol .zh .zs { font-size:13px;color:var(--muted);margin-top:4px;line-height:1.3;min-height:34px }
+.gpd .ztok { position:absolute;height:38px;border-radius:10px;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:14px;font-family:var(--mono);background:var(--panel2);border:1px solid var(--line2);transition:left .7s cubic-bezier(.2,.8,.2,1), top .7s cubic-bezier(.2,.8,.2,1), opacity .4s, transform .4s;white-space:nowrap;overflow:hidden;z-index:2 }
+.gpd .ztok::before { content:"";width:9px;height:9px;border-radius:50%;background:var(--t,var(--accent));flex:none }
+.gpd .ztok.commit { --t:var(--z-local) }
+.gpd .ztok.other { --t:var(--c-purple) }
+.gpd .ztok.file { --t:var(--z-ws) }
+.gpd .ztok.out { opacity:0;transform:scale(.85) }
+.gpd .zarrow { position:absolute;height:0;border-top:3px solid var(--accent);z-index:3;transition:opacity .35s, left .5s, width .5s, top .5s }
+.gpd .zarrow.out { opacity:0 }
+.gpd .zarrow::after { content:"";position:absolute;top:-9px;width:0;height:0;border-top:7.5px solid transparent;border-bottom:7.5px solid transparent }
+.gpd .zarrow.r::after { right:-2px;border-left:12px solid var(--accent) }
+.gpd .zarrow.l::after { left:-2px;border-right:12px solid var(--accent) }
+.gpd .zarrow span { position:absolute;left:50%;transform:translate(-50%,-130%);font-family:var(--mono);font-size:14px;background:var(--accent);color:var(--on-fill);padding:3px 10px;border-radius:7px;white-space:nowrap;font-weight:650 }
+.gpd .hashout { font:600 30px var(--mono);letter-spacing:.02em;word-break:break-all }
+.gpd .hashout .d { color:var(--accent) }
+.gpd .playcon { font-family:var(--mono);font-size:14px;line-height:1.55;height:100%;overflow:auto }
+.gpd .playcon .e { color:var(--bad) }
+.gpd .playcon .o { color:var(--muted) }
+.gpd .playcon .c { color:var(--accent) }
+.gpd .hashout .d { color:var(--accent) }
+.gpd .z-ws { --z: var(--z-ws); } .gpd .z-idx { --z: var(--z-idx); } .gpd .z-local { --z: var(--z-local); } .gpd .z-remote { --z: var(--z-remote); }
+/* Ajustes que deben ganar a las reglas originales */
+.gpd .playcon { height: 9em; overflow: auto; margin-top: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); white-space: pre-wrap; font-size: 13px; }
+.gpd .playcon .c { color: var(--accent); } .gpd .playcon .e { color: var(--bad); } .gpd .playcon .o { color: var(--muted); }
+.gpd svg.gsim { max-height: 340px; }

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Contacto</title>
+</head>
+<body>
+  <form action="#" th:action="@{/contact}" method="post">
+    <p>
+        <label for="email">Email: </label>
+        <input type="text" name="email" id="email" th:value="!${success}? ${contact.email}">
+    </p>
+    <p>
+        <label for="message">Mensaje: </label>
+        <input type="text" name="message" id="message" th:value="!${success}? ${contact.message}">
+    </p>
+    <p><input type="submit" value="Enviar"></p>
+  </form>
+  <ul th:if="!${success}">
+      <li th:each="err : ${#fields.errors('contact.*')}" th:text="${err}"></li>
+  </ul>
+  <p th:if="${success}" th:text="${success}"></p>
+</body>
+</html>

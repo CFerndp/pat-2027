@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+  </defs>
+  <rect width="960" height="400" fill="#fff"/>
+  <g font-size="13" fill="#333">
+    <!-- columnas -->
+    <text x="95" y="30" text-anchor="middle" font-weight="700">Cliente</text>
+    <text x="300" y="30" text-anchor="middle" font-weight="700" fill="#1d4a80">Controlador</text>
+    <text x="515" y="30" text-anchor="middle" font-weight="700" fill="#145c31">Modelo</text>
+    <text x="745" y="30" text-anchor="middle" font-weight="700" fill="#7a3d00">Vista</text>
+
+    <!-- SSR -->
+    <rect x="10" y="45" width="940" height="160" rx="12" fill="#f7f9fc" stroke="#c8d3e3"/>
+    <text x="24" y="68" font-size="14" font-weight="700" fill="#555">SSR</text>
+    <rect x="30" y="90" width="130" height="64" rx="8" fill="#fff" stroke="#888"/>
+    <text x="95" y="116" text-anchor="middle">🖥️ Navegador</text>
+    <text x="95" y="137" text-anchor="middle" font-size="12" fill="#666">GET /counters/visits</text>
+    <rect x="215" y="90" width="170" height="64" rx="8" fill="#e8f1fc" stroke="#2f6fbd"/>
+    <text x="300" y="116" text-anchor="middle" font-family="monospace">@Controller</text>
+    <text x="300" y="137" text-anchor="middle" font-size="12">devuelve "counter"</text>
+    <rect x="430" y="90" width="170" height="64" rx="8" fill="#e6f6ec" stroke="#23884a"/>
+    <text x="515" y="116" text-anchor="middle" font-family="monospace">CounterResponse</text>
+    <text x="515" y="137" text-anchor="middle" font-size="12">en el Model</text>
+    <rect x="645" y="90" width="200" height="64" rx="8" fill="#fff1e3" stroke="#c46a00"/>
+    <text x="745" y="116" text-anchor="middle">Plantilla Thymeleaf</text>
+    <text x="745" y="137" text-anchor="middle" font-size="12" font-family="monospace">counter.html</text>
+    <line x1="160" y1="122" x2="211" y2="122" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="385" y1="122" x2="426" y2="122" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="600" y1="122" x2="641" y2="122" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+    <path d="M745,154 v28 h-650 v-24" fill="none" stroke="#c46a00" stroke-width="2" marker-end="url(#a)"/>
+    <text x="420" y="196" text-anchor="middle" font-size="12" fill="#7a3d00">respuesta: página HTML completa (text/html)</text>
+
+    <!-- API -->
+    <rect x="10" y="225" width="940" height="160" rx="12" fill="#f7f9fc" stroke="#c8d3e3"/>
+    <text x="24" y="248" font-size="14" font-weight="700" fill="#555">API REST</text>
+    <rect x="30" y="270" width="130" height="64" rx="8" fill="#fff" stroke="#888"/>
+    <text x="95" y="296" text-anchor="middle">📱 JS, app, servidor</text>
+    <text x="95" y="317" text-anchor="middle" font-size="12" fill="#666">GET /api/counters/visits</text>
+    <rect x="215" y="270" width="170" height="64" rx="8" fill="#e8f1fc" stroke="#2f6fbd"/>
+    <text x="300" y="296" text-anchor="middle" font-family="monospace">@RestController</text>
+    <text x="300" y="317" text-anchor="middle" font-size="12">devuelve el DTO</text>
+    <rect x="430" y="270" width="170" height="64" rx="8" fill="#e6f6ec" stroke="#23884a"/>
+    <text x="515" y="296" text-anchor="middle" font-family="monospace">CounterResponse</text>
+    <text x="515" y="317" text-anchor="middle" font-size="12">DTO de salida</text>
+    <rect x="645" y="270" width="200" height="64" rx="8" fill="#fff1e3" stroke="#c46a00"/>
+    <text x="745" y="296" text-anchor="middle">Conversor JSON</text>
+    <text x="745" y="317" text-anchor="middle" font-size="12">(Jackson)</text>
+    <line x1="160" y1="302" x2="211" y2="302" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="385" y1="302" x2="426" y2="302" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="600" y1="302" x2="641" y2="302" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+    <path d="M745,334 v28 h-650 v-24" fill="none" stroke="#c46a00" stroke-width="2" marker-end="url(#a)"/>
+    <text x="420" y="376" text-anchor="middle" font-size="12" fill="#7a3d00">respuesta: solo los datos, {"name":"visits","total":3} (application/json)</text>
+  </g>
+</svg>

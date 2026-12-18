@@ -1,0 +1,331 @@
+<!DOCTYPE HTML>
+<html lang="es" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>JDBC, ORM y JPA - Programación de aplicaciones telemáticas</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Ejercicios y prácticas">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon.svg">
+        <link rel="shortcut icon" href="../../favicon.png">
+        <link rel="stylesheet" href="../../css/variables.css">
+        <link rel="stylesheet" href="../../css/general.css">
+        <link rel="stylesheet" href="../../css/chrome.css">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../theme/theme.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Programación de aplicaciones telemáticas</h1>
+
+                    <div class="right-buttons">
+                        <a href="https://github.com/CFerndp/pat-2027" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+                        <a href="https://github.com/CFerndp/pat-2027/edit/main/src/tema8/persistencia/java.md" title="Suggest an edit" aria-label="Suggest an edit" rel="edit">
+                            <i id="git-edit-button" class="fa fa-edit"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="persistencia"><a class="header" href="#persistencia">Persistencia</a></h1>
+<h2 id="jdbc-y-jpa"><a class="header" href="#jdbc-y-jpa">JDBC y JPA</a></h2>
+<p>SQL se ha de ejecutar directamente en la BD. Para usarlo desde un programa es necesario enviarlo.</p>
+<p><a href="https://es.wikipedia.org/wiki/Java_Database_Connectivity">JDBC</a> permite a una <strong>aplicación Java</strong> comunicarse con una base de datos relacional mediante sentencias SQL. Cada proveedor de BD proporciona su implementación (o "driver") de JDBC<sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">1</a></sup>.</p>
+<p>Trabajar solo con JDBC obliga a escribir a mano el SQL de cada operación y a copiar, campo a campo, cada fila del resultado a un objeto Java (y al revés al guardar). Ese trabajo repetitivo es el que automatiza un ORM.</p>
+<blockquote>
+<p><strong>💡 Concepto:</strong> Un <a href="https://es.wikipedia.org/wiki/Asignaci%C3%B3n_objeto-relacional">ORM</a> (<em>Object-Relational Mapping</em>) traduce automáticamente entre <strong>objetos</strong> del programa y <strong>filas</strong> de una BD relacional. El programador trabaja con clases y objetos, y el ORM genera el SQL y convierte los resultados. Existe en casi todos los lenguajes: Hibernate (Java), Entity Framework (C#), SQLAlchemy (Python), Prisma (JavaScript)…</p>
+</blockquote>
+<div class="table-wrapper"><table><thead><tr><th>En el programa</th><th>En la BD</th></tr></thead><tbody>
+<tr><td>Clase (<code>Counter</code>)</td><td>Tabla (<code>counter</code>)</td></tr>
+<tr><td>Atributo (<code>name</code>)</td><td>Columna (<code>name</code>)</td></tr>
+<tr><td>Objeto (<code>new Counter()</code>)</td><td>Fila</td></tr>
+<tr><td>Referencia a otro objeto (<code>operation.user</code>)</td><td>Clave ajena (<code>user_id</code>)</td></tr>
+<tr><td><code>counterRepository.save(counter)</code></td><td><code>INSERT</code> o <code>UPDATE</code></td></tr>
+</tbody></table>
+</div>
+<p><a href="https://en.wikipedia.org/wiki/Jakarta_Persistence">JPA</a> es la especificación estándar de ORM en Java<sup class="footnote-reference" id="fr-2-1"><a href="#footnote-2">2</a></sup>: define las anotaciones (<code>@Entity</code>, <code>@Id</code>, <code>@ManyToOne</code>…) y las operaciones, pero no las implementa. Sus implementaciones<sup class="footnote-reference" id="fr-3-1"><a href="#footnote-3">3</a></sup> generan el SQL internamente y lo envían a la BD utilizando JDBC, así que evitan, en gran medida, escribir SQL directamente.</p>
+<p>En Spring, todas estas piezas se apilan así:</p>
+<pre><code>Tu código (entidades y repositorios)
+        ⬇
+Spring Data JPA   ➜ genera los repositorios y las consultas por ti
+        ⬇
+JPA / Hibernate   ➜ el ORM: traduce objetos ⇄ filas y genera el SQL
+        ⬇
+JDBC (driver)     ➜ envía el SQL a la BD
+        ⬇
+BD (H2, PostgreSQL…)
+</code></pre>
+<p>En el día a día, <a href="spring-data.html">Spring Data JPA</a> es <strong>la forma de usar el ORM en Spring</strong>: tú solo escribes entidades y repositorios, y Spring Boot configura Hibernate por debajo. Por eso se suele hablar de Spring Data como "el ORM de Spring", aunque estrictamente el ORM es Hibernate y Spring Data es la capa que lo hace más sencillo de usar.</p>
+<blockquote>
+<p><strong>🧠 Autoevaluación:</strong> Llamas a <code>counterRepository.save(counter)</code> con un contador nuevo. ¿Quién genera la sentencia <code>INSERT</code>?</p>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Spring Data JPA, que la escribe en el código del repositorio.</li>
+<li><input disabled="" type="checkbox" checked=""/>
+Hibernate (el ORM), que traduce el objeto a SQL y lo envía a la BD mediante JDBC.</li>
+<li><input disabled="" type="checkbox"/>
+El driver JDBC, que convierte objetos Java en SQL.</li>
+</ul>
+<p><em>JDBC solo transporta SQL ya escrito; quien traduce objetos a SQL es el ORM.</em></p>
+</blockquote>
+<h3 id="saltarse-el-orm-sql-directo"><a class="header" href="#saltarse-el-orm-sql-directo">Saltarse el ORM: SQL directo</a></h3>
+<p>El ORM cubre la mayoría de casos, pero a veces conviene escribir el SQL a mano: consultas con agregados o informes, funciones propias del motor de BD, u operaciones masivas que serían lentas objeto a objeto. Spring ofrece tres niveles, de más a menos ORM:</p>
+<ol>
+<li><strong>JPQL con <code>@Query</code></strong>: parece SQL, pero trabaja con <strong>entidades y atributos</strong> (<code>Counter</code>, <code>c.total</code>), no con tablas. Hibernate lo traduce al SQL del motor:
+<pre><code class="language-java">@Query("SELECT c FROM Counter c WHERE c.total &gt; :min ORDER BY c.total DESC")
+List&lt;Counter&gt; greaterThan(@Param("min") Long min);
+</code></pre>
+</li>
+<li><strong>SQL nativo con <code>@Query(nativeQuery = true)</code></strong>: SQL real sobre <strong>tablas y columnas</strong>. Hibernate solo convierte las filas resultantes en entidades:
+<pre><code class="language-java">@Query(value = "SELECT * FROM counter WHERE total &gt; :min ORDER BY total DESC", nativeQuery = true)
+List&lt;Counter&gt; greaterThan(@Param("min") Long min);
+</code></pre>
+</li>
+<li><strong><code>JdbcTemplate</code></strong>: sin ORM. Se escribe el SQL y se decide cómo convertir cada fila, por ejemplo a un <a href="spring-data-dto.html">DTO</a> que no es ninguna entidad:
+<pre><code class="language-java">public record RankingDto(String counter, long operations) {}
+
+@Autowired JdbcTemplate jdbc;
+
+public List&lt;RankingDto&gt; ranking() {
+  return jdbc.query("""
+      SELECT c.name, COUNT(o.id) AS operations
+      FROM counter c LEFT JOIN operation o ON o.counter_id = c.id
+      GROUP BY c.name
+      ORDER BY operations DESC
+      """,
+      (row, i) -&gt; new RankingDto(row.getString("name"), row.getLong("operations")));
+}
+</code></pre>
+</li>
+</ol>
+<blockquote>
+<p>⚠️ <strong>Importante</strong>: <em>Al escribir SQL a mano, los valores siempre se pasan como <strong>parámetros</strong> (<code>:min</code>, <code>?</code>), nunca concatenando texto. Si no, la aplicación queda expuesta a <a href="vulnerabilidades.html">SQL Injection</a>.</em></p>
+</blockquote>
+<p>El precio de saltarse el ORM es que el SQL nativo queda atado al dialecto de un motor de BD concreto, y que los cambios en las entidades ya no se reflejan solos en esas consultas.</p>
+<blockquote>
+<p><strong>🧠 Autoevaluación:</strong> Necesitas un informe con el número de operaciones por contador, que no corresponde a ninguna entidad. ¿Qué opción encaja mejor?</p>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Un método <code>findBy…</code> en el repositorio.</li>
+<li><input disabled="" type="checkbox" checked=""/>
+Una consulta SQL escrita a mano (<code>JdbcTemplate</code> o <code>@Query</code> nativa) que devuelva un DTO.</li>
+<li><input disabled="" type="checkbox"/>
+Añadir una entidad <code>Report</code> con su tabla.</li>
+</ul>
+<p><em>Los métodos derivados del nombre solo sirven para consultas sencillas sobre una entidad; los agregados se expresan mejor en SQL o JPQL.</em></p>
+</blockquote>
+<hr>
+<ol class="footnote-definition"><li id="footnote-1">
+<p>Dado que JDBC es un interfaz/contrato, una aplicación Java podría funcionar con diferentes BD relacionales (Oracle, PostgreSQL, etc.) con solo cambiar su "driver" JDBC. En la práctica, cada motor de BD usa un dialecto de SQL diferente que hace que sean necesarios cambios en el código de la aplicación. <a href="#fr-1-1">↩</a></p>
+</li>
+<li id="footnote-2">
+<p>Antes se llamaba <em>Java Persistence API</em>; desde 2019 es <em>Jakarta Persistence</em>, y por eso sus anotaciones están en el paquete <code>jakarta.persistence</code>. <a href="#fr-2-1">↩</a></p>
+</li>
+<li id="footnote-3">
+<p><a href="https://en.wikipedia.org/wiki/EclipseLink">EclipseLink</a> es la implementación de referencia, aunque la más popular es <a href="https://hibernate.org/orm/">Hibernate</a>. <a href="#fr-3-1">↩</a></p>
+</li>
+</ol>
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../tema8/persistencia/sql.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../../tema8/persistencia/spring-data.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../tema8/persistencia/sql.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../../tema8/persistencia/spring-data.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr.min.js"></script>
+        <script src="../../mark.min.js"></script>
+        <script src="../../searcher.js"></script>
+
+        <script src="../../clipboard.min.js"></script>
+        <script src="../../highlight.js"></script>
+        <script src="../../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../theme/theme.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

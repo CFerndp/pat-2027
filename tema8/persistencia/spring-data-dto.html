@@ -1,0 +1,319 @@
+<!DOCTYPE HTML>
+<html lang="es" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>DTO - Programación de aplicaciones telemáticas</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Ejercicios y prácticas">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon.svg">
+        <link rel="shortcut icon" href="../../favicon.png">
+        <link rel="stylesheet" href="../../css/variables.css">
+        <link rel="stylesheet" href="../../css/general.css">
+        <link rel="stylesheet" href="../../css/chrome.css">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../theme/theme.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Programación de aplicaciones telemáticas</h1>
+
+                    <div class="right-buttons">
+                        <a href="https://github.com/CFerndp/pat-2027" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+                        <a href="https://github.com/CFerndp/pat-2027/edit/main/src/tema8/persistencia/spring-data-dto.md" title="Suggest an edit" aria-label="Suggest an edit" rel="edit">
+                            <i id="git-edit-button" class="fa fa-edit"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="persistencia"><a class="header" href="#persistencia">Persistencia</a></h1>
+<h2 id="spring-data"><a class="header" href="#spring-data">Spring Data</a></h2>
+<h3 id="dto"><a class="header" href="#dto">DTO</a></h3>
+<blockquote>
+<p><strong>💡 Concepto:</strong> Las entidades representan <strong>tablas</strong>, y los <a href="../../tema6/backend/dto.html">DTO</a> representan el <strong>contrato del API</strong>. Si un controlador devuelve entidades, el API queda atado al esquema de la BD y puede mostrar datos que no debería.</p>
+</blockquote>
+<p>En el endpoint de operaciones del <a href="spring-data-relaciones.html">apartado de relaciones</a>, cada <code>Operation</code> del JSON incluye su <code>User</code> completo, <strong>con sus credenciales</strong> salvo que se hayan marcado con <code>@JsonIgnore</code>. Devolver entidades directamente causa estos problemas:</p>
+<ul>
+<li><strong>Fuga de datos:</strong> se serializan todos los campos de la entidad y de sus relaciones.</li>
+<li><strong>Acoplamiento:</strong> al renombrar una columna o añadir una relación cambia el JSON y se rompen los clientes.</li>
+<li><strong>Serialización de relaciones:</strong> con relaciones bidireccionales (<code>@OneToMany</code> + <code>@ManyToOne</code>) la serialización entra en un bucle infinito, y con relaciones perezosas (<code>LAZY</code>) lanza excepciones o hace consultas a la BD sin que se note<sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">1</a></sup>.</li>
+</ul>
+<p>La solución es que el controlador <strong>solo conozca DTO</strong>, y que el servicio haga el mapeo entidad ➜ DTO <strong>dentro de la transacción</strong>:</p>
+<pre><code>CounterController ⇄ (DTO) ⇄ CounterService ⇄ (entidades) ⇄ Repositorios
+</code></pre>
+<ol>
+<li>
+<p>Crea el DTO de salida de las operaciones en un paquete llamado "dto":</p>
+<pre><code class="language-java">public record OperationDto(String type, Timestamp date, String user, String counter) {
+  public static OperationDto de(Operation operation) {
+    return new OperationDto(operation.type, operation.date,
+                            operation.user.email, operation.counter.name);
+  }
+}
+</code></pre>
+</li>
+<li>
+<p>Añade a <code>OperationRepository</code> una consulta que navega por la relación con el contador:</p>
+<pre><code class="language-java">List&lt;Operation&gt; findByCounterName(String name);
+</code></pre>
+</li>
+<li>
+<p>Añade a <code>CounterService</code> el método que devuelve los DTO:</p>
+<pre><code class="language-java">@Transactional(readOnly = true)
+public List&lt;OperationDto&gt; operations(String name, User user) {
+  return operationRepository.findByCounterName(name).stream()
+                      .map(OperationDto::de)
+                      .toList();
+}
+</code></pre>
+</li>
+</ol>
+<blockquote>
+<p><strong>🧠 Autoevaluación:</strong> ¿Por qué se hace el mapeo en el servicio y no en el controlador?</p>
+<ul>
+<li><input disabled="" type="checkbox" checked=""/>
+Porque el servicio está dentro de la transacción, puede navegar las relaciones de forma segura y así el controlador no depende de las entidades.</li>
+<li><input disabled="" type="checkbox"/>
+Porque los <code>record</code> no pueden usarse en los controladores.</li>
+<li><input disabled="" type="checkbox"/>
+Porque es obligatorio en Spring Data.</li>
+</ul>
+<p><em>Fuera de la transacción, acceder a una relación perezosa puede fallar. Además, con el mapeo en el servicio, un cambio en las entidades no afecta a la capa web.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>🧠 Autoevaluación:</strong> ¿Qué SQL genera Spring Data para <code>findByCounterName</code>?</p>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Una <code>SELECT</code> sobre <code>operation</code> con <code>WHERE name = ?</code>.</li>
+<li><input disabled="" type="checkbox"/>
+Una <code>SELECT</code> sobre <code>counter</code>, sin consultar la tabla <code>operation</code>.</li>
+<li><input disabled="" type="checkbox" checked=""/>
+Una <code>SELECT</code> sobre <code>operation</code> con un <code>JOIN</code> a <code>counter</code> y <code>WHERE counter.name = ?</code>.</li>
+</ul>
+<p><em>El nombre del método navega la relación <code>counter</code> y filtra por su campo <code>name</code>, así que necesita un <code>JOIN</code>. Puedes comprobarlo en las trazas con <code>spring.jpa.show-sql=true</code>. También verás consultas extra para cargar el usuario y el contador de cada operación, porque las relaciones <code>@ManyToOne</code> se cargan siempre (<code>EAGER</code>) por defecto. El ejercicio 3 lo evita.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>❓ Ejercicio 1:</strong> <em>Cambia el endpoint <code>GET /api/counters/{name}/operations</code> para que devuelva <code>List&lt;OperationDto&gt;</code> usando el nuevo método del servicio. Comprueba que en la respuesta ya no aparecen las credenciales.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>❓ Ejercicio 2:</strong> <em>Crea los DTO <code>CreateCounterRequest</code> y <code>CounterResponse</code> (como en la <a href="../../tema6/backend/spring-dto.html">versión sin BD</a>) y úsalos en el resto del API. Al terminar, ninguna clase del paquete <code>controller</code> debe importar el paquete <code>entity</code>.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>❓ Ejercicio 3:</strong> <em>Spring Data también puede construir los DTO directamente en la consulta, lo que se conoce como <a href="https://docs.spring.io/spring-data/jpa/reference/repositories/projections.html">proyección</a>. Añade este método a <code>OperationRepository</code> y úsalo en el servicio en lugar del mapeo. Activa <code>spring.jpa.show-sql=true</code> y compara las SQL generadas en los dos casos.</em></p>
+<pre><code class="language-java">@Query("""
+  SELECT new edu.comillas.icai.gitt.pat.spring.jpa.dto.OperationDto(
+           o.type, o.date, o.user.email, o.counter.name)
+  FROM Operation o WHERE o.counter.name = :name""")
+List&lt;OperationDto&gt; operationsOfCounter(String name);
+</code></pre>
+</blockquote>
+<hr>
+<ol class="footnote-definition"><li id="footnote-1">
+<p>Las anotaciones <code>@JsonIgnore</code> o <code>@JsonManagedReference</code> permiten esquivar algunos de estos problemas, pero mezclan detalles del API en las entidades. Usar DTO evita ese acoplamiento. <a href="#fr-1-1">↩</a></p>
+</li>
+</ol>
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../tema8/persistencia/spring-data-relaciones.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../../tema8/persistencia/spring-data-tests.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../tema8/persistencia/spring-data-relaciones.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../../tema8/persistencia/spring-data-tests.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr.min.js"></script>
+        <script src="../../mark.min.js"></script>
+        <script src="../../searcher.js"></script>
+
+        <script src="../../clipboard.min.js"></script>
+        <script src="../../highlight.js"></script>
+        <script src="../../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../theme/theme.js"></script>
+
+
+
+    </div>
+    </body>
+</html>
