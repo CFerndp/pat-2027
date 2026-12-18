@@ -53,39 +53,39 @@ article:target {
 section {
   padding: 1rem;
 }
-#contacto-contents {
+#contact-contents {
   display: grid;
   grid-template-columns: 2fr 1fr;
   grid-template-areas:
-    "cabecera  cabecera"
-    "principal auxiliar1"
-    "principal auxiliar2";
+    "header    header"
+    "principal helper1"
+    "principal helper2";
   gap: 1rem;
 }
 @media (max-width: 600px) {
-  #contacto-contents {
+  #contact-contents {
     grid-template-columns: 1fr;
     grid-template-areas:
-      "cabecera"
-      "auxiliar1"
+      "header"
+      "helper1"
       "principal"
-      "auxiliar2";
+      "helper2";
   }
 }
 #info {
-  grid-area: cabecera;
+  grid-area: header;
   background-color: tomato;
 }
-#formulario {
+#form {
   grid-area: principal;
   background-color: deepskyblue;
 }
-#mapa {
-  grid-area: auxiliar1;
+#map {
+  grid-area: helper1;
   background-color: gold;
 }
-#redes {
-  grid-area: auxiliar2;
+#social {
+  grid-area: helper2;
   background-color: lightgreen;
 }
 img {
@@ -97,4 +97,4 @@ figure {
   text-align: center;
   font-family: sans-serif;
   background-color: white;
-}
+}

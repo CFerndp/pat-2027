@@ -4,7 +4,7 @@
 
 Existen servicios, aplicaciones y librerías específicas que facilitan:
 
-- **La creación de cada tipo de test.** Por ejemplo, [JUnit](https://junit.org/junit5/) facilita crear tests unitarios en aplicaciones Java, [Selenium](https://www.selenium.dev/) para tests E2E de aplicaciones web, [JMeter](https://jmeter.apache.org/) para tests de rendimiento, etc.
+- **La creación de cada tipo de test.** Por ejemplo, [JUnit](https://junit.org/) facilita crear tests unitarios en aplicaciones Java, [Selenium](https://www.selenium.dev/) para tests E2E de aplicaciones web, [JMeter](https://jmeter.apache.org/) para tests de rendimiento, etc.
 
 - **La utilización de un tipo concreto de metodología de pruebas.** Para BDD, por ejemplo, [Cucumber](https://cucumber.io/) facilita la implementación y la ejecución del lenguaje natural que define los escenarios a probar.
 

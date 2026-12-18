@@ -6,11 +6,12 @@ description = "Ejercicios y prácticas"
 authors = ["Alberto Peraleda"]
 
 [output.html]
+site-url = "/pat-2027/"
 additional-js = ["theme/theme.js"]
 additional-css = ["theme/theme.css"]
 no-section-label = true
-git-repository-url = "https://github.com/apicai/web-ejercicios-pat"
-edit-url-template = "https://github.com/apicai/web-ejercicios-pat/edit/main/{path}"
+git-repository-url = "https://github.com/CFerndp/pat-2027"
+edit-url-template = "https://github.com/CFerndp/pat-2027/edit/main/{path}"
 
 [output.html.print]
 enable = false

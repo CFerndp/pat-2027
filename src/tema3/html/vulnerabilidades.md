@@ -10,7 +10,7 @@ A continuación vamos a demostrar la vulnerabilidad en una página que procesa e
 1. Envía un comentario normal.
 2. Envía este otro comentario: 
    ```html
-   <img src='noexiste' onerror="alert('Enviando cookies: ' + document.cookie)">
+   <img src='does-not-exist' onerror="alert('Enviando cookies: ' + document.cookie)">
    ```
 3. Envía este otro: 
    ```html

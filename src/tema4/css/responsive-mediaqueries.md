@@ -9,11 +9,11 @@ Para ello se utilizan "media queries" que aplican ciertas reglas CSS solo si se 
 
 <div class="codepen" data-prefill="{}" data-height="350" data-theme-id="light" data-default-tab="css,result" data-editable="true" style="opacity:0">
   <pre data-lang="html">&lt;body>
-  &lt;header class="cabecera">Cabecera&lt;/header>
-  &lt;article class="contenido">Contenido&lt;/article>
-  &lt;aside class="secciones">Secciones del sitio web&lt;/aside>
-  &lt;aside class="indice">Índice del contenido&lt;/aside>
-  &lt;footer class="pie">Pie de página&lt;/footer>
+  &lt;header class="header">Cabecera&lt;/header>
+  &lt;article class="content">Contenido&lt;/article>
+  &lt;aside class="sections">Secciones del sitio web&lt;/aside>
+  &lt;aside class="index">Índice del contenido&lt;/aside>
+  &lt;footer class="footer">Pie de página&lt;/footer>
 &lt;/body></pre>
   <pre data-lang="css">body {
   display: grid;
@@ -41,24 +41,24 @@ Para ello se utilizan "media queries" que aplican ciertas reglas CSS solo si se 
 body * {
   padding: 10px;
 }
-.cabecera {
+.header {
   background: tomato;
   grid-area: header;
 }
-.pie {
+.footer {
   background: lightgreen;
   grid-area: footer;
 }
-.contenido {
+.content {
   text-align: left;
   background: deepskyblue;
   grid-area: main;
 }
-.secciones {
+.sections {
   background: gold;
   grid-area: sections;
 }
-.indice {
+.index {
   background: hotpink;
   grid-area: index;
 }</pre></div>

@@ -7,3 +7,10 @@
 
 - Utilizando `then` y `catch`.
 - Utilizando `async` y `await`.
+
+> **💡 Concepto:** Una operación **asíncrona** no bloquea la ejecución: `fetch` lanza la petición y devuelve inmediatamente una **promesa**, que se resolverá más tarde con la respuesta. Mientras tanto, la página sigue respondiendo al usuario (recuerda que JavaScript se ejecuta en un solo hilo).
+
+> **🧠 Autoevaluación:** ¿Qué devuelve `fetch(url)` en el momento de llamarlo?
+> - [ ] La respuesta del servidor.
+> - [ ] El cuerpo de la respuesta en JSON.
+> - [x] Una promesa que se resolverá con la respuesta.

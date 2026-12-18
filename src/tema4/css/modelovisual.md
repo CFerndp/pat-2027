@@ -1,7 +1,16 @@
 # CSS
-## Modelo visual
+## Modelo de caja
 
-Un elemento HTML se pinta como un cuadro compuesto de: contenido, relleno (padding), borde y margen.
+> **💡 Concepto:** En CSS, **todo elemento HTML es una caja rectangular**, aunque no lo parezca (un párrafo, un enlace, una imagen…). Cada caja tiene cuatro capas, de dentro a fuera: **contenido**, **relleno** (`padding`), **borde** (`border`) y **margen** (`margin`). Entender cómo se suman estas capas es la base de todo lo demás en CSS: tamaños, separaciones, alineación y maquetación.
+
+<object type="image/svg+xml" data="./files/img/modelo-caja.svg" width="100%" style="max-width:760px"></object>
+
+- **Contenido:** el texto o la imagen. Su tamaño se controla con `width` y `height`.
+- **Padding:** espacio entre el contenido y el borde. Se pinta con el fondo de la caja.
+- **Border:** la línea que rodea la caja, con su grosor, estilo y color.
+- **Margin:** espacio fuera del borde que separa la caja de las demás. Siempre es transparente.
+
+En el siguiente ejemplo puedes ver las cuatro capas en un párrafo:
 
 <div class="codepen" data-prefill="{}" data-height="410" data-theme-id="light" data-default-tab="result" data-editable="true" style="opacity:0">
   <pre data-lang="html">&lt;body>&lt;p>
@@ -22,3 +31,42 @@ p {
 1. Añade un `overflow: hidden;` al elemento en la CSS y comprueba deja de desbordar pero no se ve todo el texto.
 
 1. Modifica el `overflow: scroll;` y comprueba que ahora puedes ver todo el texto.
+
+### ¿Cuánto mide realmente una caja?
+
+Por defecto (`box-sizing: content-box`), `width` y `height` se refieren **solo al contenido**: el padding y el borde se suman por fuera. Por eso, una caja con `width: 200px`, `padding: 20px` y `border: 5px` ocupa en pantalla 200 + 20 × 2 + 5 × 2 = **250 px** de ancho, más su margen.
+
+Con `box-sizing: border-box`, en cambio, `width` incluye el padding y el borde, y es el contenido el que se encoge: la misma caja mide exactamente **200 px**. Es mucho más intuitivo, y por eso casi todos los proyectos lo activan para todos los elementos al principio de su CSS:
+
+```css
+*, *::before, *::after { box-sizing: border-box; }
+```
+
+<div class="codepen" data-prefill="{}" data-height="300" data-theme-id="light" data-default-tab="css,result" data-editable="true" style="opacity:0">
+  <pre data-lang="html">&lt;div class="box content">content-box&lt;/div>
+&lt;div class="box border">border-box&lt;/div></pre>
+  <pre data-lang="css">.box {
+  width: 200px;
+  padding: 20px;
+  border: 5px solid green;
+  margin: 10px;
+  background-color: lightyellow;
+}
+.content { box-sizing: content-box; } /* mide 250px */
+.border  { box-sizing: border-box; }  /* mide 200px */</pre></div>
+
+> 🔍 **Nota:** _Para ver la caja de cualquier elemento, ábrelo con el inspector del navegador (botón derecho ➜ "Inspeccionar"). En la pestaña de estilos aparece un diagrama con el tamaño del contenido, el padding, el borde y el margen. Es la herramienta más útil para entender por qué algo no se coloca donde esperas._
+
+> **🧠 Autoevaluación:** Una caja tiene `width: 100px; padding: 10px; border: 2px solid; margin: 20px;` y el `box-sizing` por defecto. ¿Qué ancho ocupa su borde exterior?
+> - [ ] 100 px
+> - [x] 124 px
+> - [ ] 164 px
+>
+> _100 de contenido + 10 × 2 de padding + 2 × 2 de borde = 124 px. El margen (20 × 2) queda fuera del borde: con él, la caja necesita 164 px de espacio._
+
+> **🧠 Autoevaluación:** Quieres separar dos tarjetas entre sí sin que el fondo de cada una crezca. ¿Qué propiedad usas?
+> - [ ] `padding`
+> - [x] `margin`
+> - [ ] `border`
+>
+> _El padding queda dentro de la caja y toma su fondo; el margen es espacio exterior y transparente._

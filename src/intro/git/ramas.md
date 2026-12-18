@@ -27,4 +27,4 @@ Los cambios en Git se realizan utilizando ramas. Las ramas representan una líne
 > **❓ Pregunta:** _¿Para qué han valido cada uno de los comandos `git` anteriores?_
 
 
-[^1]: Antes se llamaba `master` y hay algunos repos que consevan ese nombre.
+[^1]: Antes se llamaba `master` y hay algunos repos que conservan ese nombre.

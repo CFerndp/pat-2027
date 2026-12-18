@@ -5,8 +5,8 @@ CSS se basa en el uso de [selectores](https://developer.mozilla.org/en-US/docs/L
 
 ```css
 selector-1 {
-  propiedad-estilo-1: valor-estilo-1;
-  propiedad-estilo-2: valor-estilo-2;
+  style-property-1: style-value-1;
+  style-property-2: style-value-2;
   ...
 }
 selector-2 { ... }

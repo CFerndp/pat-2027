@@ -1,15 +1,37 @@
 # JavaScript
 ## Web APIs
 
-Javascript, como el resto de lenguajes, tiene una [librería estándar](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects) de funciones y objetos que nos facilitan escribir aplicaciones. Aparte de ella, hay APIs o librerías adicionales dependiendo de su entorno de ejecución: navegadores, servidores, aplicaciones nativas móviles o de escritorio, etc. De la lista de [APIs disponibles en un navegador web](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Client-side_web_APIs/Introduction), vamos a ver las siguientes:
+Javascript, como el resto de lenguajes, tiene una [librería estándar](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects) de funciones y objetos que nos facilitan escribir aplicaciones. Aparte de ella, hay APIs o librerías adicionales dependiendo de su entorno de ejecución: navegadores, servidores, aplicaciones nativas móviles o de escritorio, etc. De la lista de [APIs disponibles en un navegador web](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Client-side_web_APIs/Introduction), vamos a ver las más importantes, agrupadas según **con qué** permiten interactuar:
 
-- BOM
-- DOM
-- Eventos
-- HTTP
-- Almacenamiento
-- Webcam
-- Web components
+> **💡 Concepto:** En el navegador, todo cuelga de un objeto global, `window`, que representa la ventana o pestaña. De él salen dos grandes familias de APIs:
+> - **DOM** (_Document Object Model_): el **documento** HTML cargado, accesible desde `window.document`. Sirve para leer y cambiar la página: sus elementos, sus atributos y sus eventos.
+> - **BOM** (_Browser Object Model_): el **navegador** en sí, es decir, todo lo demás que cuelga de `window`: la URL, el historial, los temporizadores, la red, el almacenamiento o los dispositivos.
+
+```
+window                      ➜ la ventana del navegador
+├── document                ➜ DOM: la página (elementos, eventos)
+├── location, history       ➜ BOM: URL y navegación
+├── setTimeout, setInterval ➜ BOM: temporizadores
+├── fetch                   ➜ BOM: peticiones HTTP
+├── localStorage            ➜ BOM: almacenamiento
+└── navigator               ➜ BOM: datos del navegador y dispositivos (webcam…)
+```
+
+| Grupo | APIs que veremos |
+|-------|------------------|
+| **DOM** | [Selectores, modificación, creación y eliminación de elementos](apis-dom.md), y [eventos](apis-eventos.md). |
+| **BOM** | [URL, historial y temporizadores](apis-bom.md), [HTTP](apis-http.md), [almacenamiento](apis-almacenamiento.md) y [webcam](apis-webcam.md). |
+
+Al final, los [Web Components](apis-webcomponents.md) combinan ambos para crear etiquetas HTML propias.
+
+> 🔍 **Nota:** _El BOM no es un estándar único, sino el nombre con el que se agrupan las APIs del navegador que no son el DOM. Como `window` es el objeto global, se puede omitir: `window.fetch(…)` y `fetch(…)` son lo mismo, igual que `window.document` y `document`._
+
+> **🧠 Autoevaluación:** ¿A qué grupo pertenece `localStorage.setItem('tema', 'oscuro')`?
+> - [ ] Al DOM, porque se ejecuta en la página.
+> - [x] Al BOM, porque guarda datos en el navegador, no cambia el documento HTML.
+> - [ ] A ninguno: es parte de la librería estándar de JavaScript.
+>
+> _El DOM es solo lo que cuelga de `document`. Fuera del navegador, por ejemplo en Node.js, no existe `localStorage`: no es del lenguaje, sino del navegador._
 
 Para que una página web cargue código JavaScript, existen dos posibilidades:
 

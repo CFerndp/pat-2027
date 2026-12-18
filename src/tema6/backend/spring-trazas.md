@@ -23,9 +23,14 @@ logger.trace("Trazas de ayuda durante el {}", "desarrollo");
 Ejemplos de trazas:
 
 ```log
-Fecha traza         NIVEL PID  --- [  hilo] Clase/nombre logger : Texto de la traza
+Fecha traza         NIVEL PID  --- [  hilo] Clase/name logger : Texto de la traza
 2023-03-17T13:15:05 ERROR 7934 --- [  main] SpringApplication : Application run failed
 2023-03-17T13:27:02  WARN 8034 --- [  main] User : User.withDefaultPasswordEncoder() is considered unsafe for production and is only intended for sample applications.
 2023-03-17T13:27:06  INFO 8034 --- [  main] MvcApplication : Starting MvcApplication using Java 18.0.2.1 with PID 8034
-2023-03-17T13:33:28 DEBUG 8034 --- [exec-2] DispatcherServlet : POST "/api/contadores", parameters={}
+2023-03-17T13:33:28 DEBUG 8034 --- [exec-2] DispatcherServlet : POST "/api/counters", parameters={}
 ```
+
+> **🧠 Autoevaluación:** Con la configuración por defecto, ¿cuál de estas trazas no aparece en la salida?
+> - [ ] `logger.error(...)`
+> - [ ] `logger.warn(...)`
+> - [x] `logger.debug(...)`

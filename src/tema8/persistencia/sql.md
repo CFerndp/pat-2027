@@ -3,6 +3,8 @@
 
 Es el [lenguaje](https://es.wikipedia.org/wiki/SQL) con el que se interactúa con la BD para: especificar el esquema del modelo de datos, manipular y consultar los datos, y controlar el acceso.
 
+> 🔍 **Referencia:** _Para repasar la sintaxis de SQL y probar ejemplos en el navegador, consulta el [tutorial de SQL de W3Schools](https://www.w3schools.com/sql/default.asp) (en inglés)._
+
 <script>
 function populate() {
   const files = [{name: "db.sql"}];
@@ -16,76 +18,76 @@ function populate() {
 <iframe id="oc-editor" frameBorder="0" height="450px" width="100%" onload="populate()" src="https://onecompiler.com/embed/mysql?hideLanguageSelection=true&hideNew=true&hideNewFileOption=true&hideTitle=true&hideStdin=true&listenToEvents=true"></iframe>
 
 <pre id="db.sql" hidden>-- Esquema de base de datos:
-CREATE TABLE CONTADOR (
+CREATE TABLE COUNTER (
   ID     INTEGER PRIMARY KEY,
-  NOMBRE VARCHAR(200) NOT NULL UNIQUE,
-  VALOR  INTEGER NOT NULL
+  NAME VARCHAR(200) NOT NULL UNIQUE,
+  TOTAL  INTEGER NOT NULL
 );
 
-CREATE TABLE USUARIO (
+CREATE TABLE USERS (
   ID    INTEGER PRIMARY KEY,
   EMAIL VARCHAR(256) NOT NULL UNIQUE,
-  CREDENCIALES VARCHAR(20) NOT NULL
+  CREDENTIALS VARCHAR(20) NOT NULL
 );
 
-CREATE TABLE OPERACION (
+CREATE TABLE OPERATION (
   ID          INTEGER PRIMARY KEY,
-  USUARIO_ID  INTEGER NOT NULL,
-  CONTADOR_ID INTEGER NOT NULL,
-  TIPO        VARCHAR(20) NOT NULL,
-  FECHA       DATETIME NOT NULL,
-  FOREIGN KEY (USUARIO_ID) 
-          REFERENCES USUARIO(ID),
-  FOREIGN KEY (CONTADOR_ID) 
-          REFERENCES CONTADOR(ID)
+  USER_ID  INTEGER NOT NULL,
+  COUNTER_ID INTEGER NOT NULL,
+  TYPE        VARCHAR(20) NOT NULL,
+  DATE       DATETIME NOT NULL,
+  FOREIGN KEY (USER_ID) 
+          REFERENCES USERS(ID),
+  FOREIGN KEY (COUNTER_ID) 
+          REFERENCES COUNTER(ID)
 );
 
 -- Para añadir datos:
-INSERT INTO USUARIO (ID, EMAIL, CREDENCIALES)
+INSERT INTO USERS (ID, EMAIL, CREDENTIALS)
   VALUES (1, 'admin@e.m', 'YWRtaW5AZS5tOmFkbWlu');
-INSERT INTO USUARIO (ID, EMAIL, CREDENCIALES)
+INSERT INTO USERS (ID, EMAIL, CREDENTIALS)
   VALUES (2, 'boss@e.m', 'Ym9zc0BlLm06Ym9z');
-INSERT INTO USUARIO (ID, EMAIL, CREDENCIALES)
+INSERT INTO USERS (ID, EMAIL, CREDENTIALS)
   VALUES (3, 'user@e.m', 'dXNlckBlLm06dXNlcg==');
-INSERT INTO USUARIO (ID, EMAIL, CREDENCIALES)
+INSERT INTO USERS (ID, EMAIL, CREDENTIALS)
   VALUES (4, 'guest@e.m', 'dXNlckBlLm06dXNlcg==');
-INSERT INTO USUARIO (ID, EMAIL, CREDENCIALES)
+INSERT INTO USERS (ID, EMAIL, CREDENTIALS)
   VALUES (5, 'test@e.m', 'dXNlckBlLm06dXNlcg==');
 
-INSERT INTO CONTADOR (ID, NOMBRE, VALOR)
-  VALUES (1, 'visitas', 0);
-INSERT INTO CONTADOR (ID, NOMBRE, VALOR)
+INSERT INTO COUNTER (ID, NAME, TOTAL)
+  VALUES (1, 'visits', 0);
+INSERT INTO COUNTER (ID, NAME, TOTAL)
   VALUES (2, 'clicks', 0);
 
-INSERT INTO OPERACION (ID, USUARIO_ID, CONTADOR_ID, TIPO, FECHA)
-  VALUES (1, 1, 1, 'creación', '2023-01-01 00:00:00');
-INSERT INTO OPERACION (ID, USUARIO_ID, CONTADOR_ID, TIPO, FECHA)
-  VALUES (2, 1, 2, 'creación', '2023-02-14 00:00:00');
-INSERT INTO OPERACION (ID, USUARIO_ID, CONTADOR_ID, TIPO, FECHA)
-  VALUES (3, 2, 2, 'incremento', '2023-03-11 00:00:00');
+INSERT INTO OPERATION (ID, USER_ID, COUNTER_ID, TYPE, DATE)
+  VALUES (1, 1, 1, 'CREATE', '2023-01-01 00:00:00');
+INSERT INTO OPERATION (ID, USER_ID, COUNTER_ID, TYPE, DATE)
+  VALUES (2, 1, 2, 'CREATE', '2023-02-14 00:00:00');
+INSERT INTO OPERATION (ID, USER_ID, COUNTER_ID, TYPE, DATE)
+  VALUES (3, 2, 2, 'UPDATE', '2023-03-11 00:00:00');
 
 -- Para actualizar:
-UPDATE CONTADOR 
-  SET VALOR = VALOR + 1 
-  WHERE NOMBRE = 'clicks';
+UPDATE COUNTER 
+  SET TOTAL = TOTAL + 1 
+  WHERE NAME = 'clicks';
 
 -- Para consultar:
-SELECT NOMBRE, VALOR FROM CONTADOR 
-  WHERE NOMBRE = 'clicks';
+SELECT NAME, TOTAL FROM COUNTER 
+  WHERE NAME = 'clicks';
 
 -- Para borrar:
-DELETE FROM USUARIO
+DELETE FROM USERS
   WHERE EMAIL = 'user@e.m';
 
 </pre>
 
 > **❓ Ejercicio 1:** _Explica qué devolvería la siguiente consulta SQL[^1]:_
 > ```sql
-> SELECT USUARIO.EMAIL, OPERACION.TIPO, CONTADOR.NOMBRE
-> FROM USUARIO, OPERACION, CONTADOR
-> WHERE USUARIO.ID = OPERACION.USUARIO_ID
-> AND OPERACION.CONTADOR_ID = CONTADOR.ID
-> ORDER BY USUARIO.ID;
+> SELECT USERS.EMAIL, OPERATION.TYPE, COUNTER.NAME
+> FROM USERS, OPERATION, COUNTER
+> WHERE USERS.ID = OPERATION.USER_ID
+> AND OPERATION.COUNTER_ID = COUNTER.ID
+> ORDER BY USERS.ID;
 > ```
 > <details><summary><em>Diagrama...</em></summary><br>
 > <object type="image/svg+xml" data="./files/img/select.excalidraw.svg" width="100%"></object>
@@ -93,20 +95,20 @@ DELETE FROM USUARIO
 > </details>
 > <br>
 
-> **❓ Ejercicio 2:** _Crea una consulta que devuelva la fecha de creación del contador 'visitas'._
+> **❓ Ejercicio 2:** _Crea una consulta que devuelva la fecha de creación del contador `'visits'`._
 
 > **❓ Ejercicio 3:** _Una aplicación que deje constancia de quien realiza cada operación ¿qué dos operaciones de BD tendría que realizar cuando alguien cree un contador? ¿En qué orden? En caso de que falle la última operación ¿qué habría que hacer para dejar los datos consistentes?_
 
-> **❓ Ejercicio 4:** _Intenta borrar el contador 'visitas' y explica el resultado._
+> **❓ Ejercicio 4:** _Intenta borrar el contador `'visits'` y explica el resultado._
 
 
 [^1]: Otro tipo de `SELECT` involucrando varias tablas, utiliza `JOIN` para añadir datos de otras tablas a los elementos de la tabla indicada en el `FROM`. Por ejemplo, la siguiente SQL lista todos los usuarios, hayan o no hecho operaciones (al contrario que la `SELECT` del ejercicio 1, que sólo puede mostrar los que tienen operaciones/correspondencias): <details><summary><i class="fa fa-picture-o" aria-hidden="true"></i></summary><br>
 ```sql
-SELECT USUARIO.EMAIL, OPERACION.TIPO, CONTADOR.NOMBRE 
-FROM USUARIO 
-LEFT JOIN OPERACION ON USUARIO.ID = OPERACION.USUARIO_ID 
-LEFT JOIN CONTADOR ON OPERACION.CONTADOR_ID = CONTADOR.ID
-ORDER BY USUARIO.ID;
+SELECT USERS.EMAIL, OPERATION.TYPE, COUNTER.NAME 
+FROM USERS 
+LEFT JOIN OPERATION ON USERS.ID = OPERATION.USER_ID 
+LEFT JOIN COUNTER ON OPERATION.COUNTER_ID = COUNTER.ID
+ORDER BY USERS.ID;
 ```
 <object type="image/svg+xml" data="./files/img/join.excalidraw.svg" width="100%"></object>
 </details>

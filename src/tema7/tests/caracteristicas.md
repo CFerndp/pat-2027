@@ -13,3 +13,8 @@ En general, los tests deben ser:
 - Tener **validación automática** de si funcionan o fallan, sin necesidad de interpretación.
 
 - **Oportunos**, para detectar los problemas durante el desarrollo antes de que realmente impacten.
+
+> **🧠 Autoevaluación:** Un test pasa unas veces y falla otras sin que cambie el código. ¿Qué característica incumple?
+> - [ ] Rápido
+> - [ ] Oportuno
+> - [x] Reproducible

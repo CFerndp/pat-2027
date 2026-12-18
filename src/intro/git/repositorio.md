@@ -22,6 +22,6 @@ Los repositorios alojan el código junto con la meta-información asociada al hi
    ls p1-fork
    cat p1-fork/README.md
    ```
-   > ⚠️ **Importante**: _Sustituye el `{usuario}` de la URL del clone por tu usuario de Github. Ejemplo: `{usuario} ⟶ apicai`._
+   > ⚠️ **Importante**: _Sustituye el `{usuario}` de la URL del clone por tu usuario de Github. Ejemplo: `{usuario} ⟶ octocat`._
 
    > **❓ Pregunta 2:** _Consulta la información sobre ["fork"](https://docs.github.com/es/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo), y explica qué hemos conseguido haciéndolo._

@@ -7,7 +7,7 @@ El despliegue continuo permite instalar automáticamente los cambios una vez que
    - `name: CD`
    - `path: './src'`
 
-1. Guarda los cambios en el repo dando a "Start commit" `➜` "Commit new file" y comprueba el resultado de la ejecución en las Actions del repo (`https://github.com/{usuario}/ci-cd/actions`).
+1. Guarda los cambios en el repo dando a "Commit changes..." `➜` "Commit changes" y comprueba el resultado de la ejecución en las Actions del repo (`https://github.com/{usuario}/ci-cd/actions`).
 
 1. Comprueba que la página web se puede ver desde `https://{usuario}.github.io/ci-cd/`.
 

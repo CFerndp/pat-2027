@@ -24,3 +24,8 @@ console.log(max([1, 2, 3, 4, 5]));
   height="175"
   src="https://unpkg.com/javascript-playgrounds@1.2.3/public/index.html#data=%7B%22code%22%3A%22const%20max%20%3D%20(integers)%20%3D%3E%20integers.reduce(%5Cn%20%20(accumulator%2C%20currentValue)%20%3D%3E%20accumulator%20%3C%20currentValue%20%3F%20currentValue%20%3A%20accumulator%5Cn)%3B%5Cnconsole.log(max(%5B1%2C%202%2C%203%2C%204%2C%205%5D))%3B%22%7D"></iframe>
 </details>
+
+> **🧠 Autoevaluación:** ¿Qué hace funcional a `integers.reduce((acc, x) => acc < x ? x : acc)`?
+> - [x] Que recibe una función como parámetro y no modifica ningún estado externo.
+> - [ ] Que usa una constante.
+> - [ ] Que recorre el array con un bucle `for`.

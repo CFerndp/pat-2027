@@ -9,8 +9,7 @@ Los resultados se obtienen transformando un "stream" de eventos (datos) y propag
 <details open><summary>Máximo valor en lista de enteros...</summary>
 
 ```js
-import { fromEvent } from "https://cdn.skypack.dev/rxjs@7.3.0";
-import { scan, map } from "https://cdn.skypack.dev/rxjs@7.3.0/operators";
+import { fromEvent, scan, map } from "https://esm.sh/rxjs@7.8.2";
 
 const output = document.querySelector("output");
 const button = document.querySelector("button");
@@ -31,8 +30,7 @@ fromEvent(button, "click")
 &lt;output&gt;&lt;/output&gt;
 </pre>
 <pre data-lang="js">
-import { fromEvent } from "https://cdn.skypack.dev/rxjs@7.3.0";
-import { scan, map } from "https://cdn.skypack.dev/rxjs@7.3.0/operators";
+import { fromEvent, scan, map } from "https://esm.sh/rxjs@7.8.2";
 const output = document.querySelector("output");
 const button = document.querySelector("button");
 fromEvent(button, "click")
@@ -41,3 +39,8 @@ fromEvent(button, "click")
 </pre>
 </div>
 </details>
+
+> **🧠 Autoevaluación:** En el ejemplo de rxjs, ¿cuándo se ejecuta la función pasada a `subscribe`?
+> - [ ] Una sola vez, al cargar la página.
+> - [ ] Solo cuando se llama a una función `max()`.
+> - [x] Cada vez que llega un nuevo evento `click` al stream.

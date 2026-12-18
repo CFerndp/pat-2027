@@ -37,11 +37,11 @@ a {
   text-decoration: none !important;
 }
 
-.footnote-definition p, blockquote em, .footnote-definition > details {
+.footnote-definition p, blockquote em, .footnote-definition details {
   font-family: 'Signika Negative', serif;
 }
 
-.footnote-definition > details, .footnote-definition > details > summary {
+.footnote-definition details, .footnote-definition details > summary {
   display: contents;
   color: var(--links);
 }
@@ -182,7 +182,94 @@ blockquote {
   color: var(--fg);
 }
 
+#answer-stats small {
+  opacity: .85;
+}
+
+/* Key concepts: "> **💡 Concepto:** ..." */
+blockquote.concepto {
+  border-left: .4em solid var(--links);
+  background: color-mix(in srgb, var(--links) 8%, transparent);
+}
+
+/* Self-assessment quizzes: "> **🧠 Autoevaluación:** ..." */
+blockquote.quiz ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.quiz-opcion {
+  cursor: pointer;
+  border: .1em solid var(--quote-border);
+  border-radius: .5em;
+  padding: .3em .8em;
+  margin: .4em 0;
+}
+
+.quiz-opcion:hover,
+.quiz-opcion:focus {
+  border-color: var(--links);
+  outline: none;
+}
+
+.quiz.respondida .quiz-opcion {
+  cursor: default;
+}
+
+.quiz-opcion.acierto {
+  border-color: #2e9e44;
+  background: rgba(46, 158, 68, .15);
+}
+
+.quiz-opcion.acierto::before {
+  content: '✔ ';
+  color: #2e9e44;
+}
+
+.quiz-opcion.fallo {
+  border-color: #d33;
+  background: rgba(221, 51, 51, .15);
+}
+
+.quiz-opcion.fallo::before {
+  content: '✘ ';
+  color: #d33;
+}
+
+.quiz-explicacion,
+.quiz-reintentar {
+  display: none;
+}
+
+.quiz.respondida .quiz-explicacion {
+  display: block;
+}
+
+.quiz.respondida .quiz-reintentar {
+  display: inline-block;
+  cursor: pointer;
+  font-size: .85em;
+  margin-bottom: .8em;
+}
+
+/* Progress per page in the sidebar */
+.chapter .progreso {
+  font-size: .75em;
+  margin-left: .6ch;
+  opacity: .75;
+}
+
+.chapter .progreso.completo {
+  color: #2e9e44;
+  opacity: 1;
+}
+
 @media print {
+  .quiz-reintentar {
+    display: none !important;
+  }
+
+
   #sidebar,
   #menu-bar,
   .nav-chapters,

@@ -3,7 +3,7 @@
 
 La petición HTTP más sencilla se compone de `{MÉTODO} /{recurso} HTTP/{version}\r\n\r\n`. El método[^1] indica la acción a realizar y el recurso[^2] indica la entidad sobre la que realizar la acción. Adicionalmente, se pueden incluir cabeceras y un cuerpo para enviar datos.
 
-1. `GET` permite recuperar el recurso de la ruta indicada. Usa este `telnet` para enviar la siguente petición:
+1. `GET` permite recuperar el recurso de la ruta indicada. Usa este `telnet` para enviar la siguiente petición:
    ```bash
    telnet httpbin.org 80
    ```
@@ -53,6 +53,11 @@ La petición HTTP más sencilla se compone de `{MÉTODO} /{recurso} HTTP/{versio
    # Negociación vía TLS/ALPN:
    curl https://httpbin.org/anything -d "12345" -v --http2
    ```
+
+> **🧠 Autoevaluación:** ¿En qué parte de una petición HTTP viajan los datos de un formulario enviado con `POST`?
+> - [ ] En la query de la URL.
+> - [x] En el cuerpo de la petición.
+> - [ ] En la cabecera `Host`.
 
 [^1]: Los métodos o verbos están definidos en la [especificación](https://httpwg.org/specs/rfc9110.html#methods). Los más comunes son `GET` y `POST`.
 

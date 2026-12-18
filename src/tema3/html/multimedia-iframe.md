@@ -29,4 +29,4 @@ Texto después
 
 > **❓ Pregunta:** _¿Cuáles son las ventajas para los creadores al [incrustar su vídeo con un marco](https://support.google.com/youtube/answer/171780?hl=en) en vez de añadirlo directamente con la etiqueta `<video>` que vimos anteriormente?_
 
-[^1]: Las webs pueden impedir que otras intenten embeberlas usando la cabecera HTTP `X-Frame-Options: deny` por temas de seguridad o robo de contenido.
+[^1]: Las webs pueden impedir que otras intenten embeberlas usando la cabecera HTTP `Content-Security-Policy: frame-ancestors 'none'` (o la antigua `X-Frame-Options: deny`) por temas de seguridad o robo de contenido.

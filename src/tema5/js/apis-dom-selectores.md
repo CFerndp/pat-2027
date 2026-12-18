@@ -32,8 +32,8 @@ console.log('Obtiene todos los elementos que satisfacen el selector CSS pasado:'
     &lt;li>&lt;a href="#">Menú 2&lt;/a>&lt;/li>
   &lt;/ul>
 &lt;/nav>
-&lt;footer>&lt;p id="pie">Pie de página&lt;/p>&lt;/footer>
-&lt;body></pre>
+&lt;footer>&lt;p id="footer">Pie de página&lt;/p>&lt;/footer>
+&lt;/body></pre>
   <pre data-lang="js">// Elemento id "pie"
 // Elementos "li"
 // Enlaces a "#"

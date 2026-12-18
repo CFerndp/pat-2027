@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="960" height="400" fill="#fff"/>
+  <text x="20" y="30" font-size="14" font-weight="700" fill="#333">Token, tal y como viaja en la cabecera Authorization: Bearer …</text>
+  <rect x="20" y="42" width="920" height="40" rx="8" fill="#f7f7f7" stroke="#ccc"/>
+  <text x="34" y="68" font-family="monospace" font-size="15">
+    <tspan fill="#c0392b">eyJhbGciOiJIUzI1NiJ9</tspan><tspan fill="#333">.</tspan><tspan fill="#7d3c98">eyJzdWIiOiJhZG1pbiIsInJvbGVzIjpbIkFETUlOIl0sImV4cCI6MTc5NjgzMjk3MX0</tspan><tspan fill="#333">.</tspan><tspan fill="#1f77b4">hQ3k…9xA</tspan>
+  </text>
+
+  <!-- guías -->
+  <path d="M110,84 L110,110 L150,130" fill="none" stroke="#c0392b" stroke-width="1.5"/>
+  <path d="M480,84 L480,130" fill="none" stroke="#7d3c98" stroke-width="1.5"/>
+  <path d="M845,84 L845,110 L800,130" fill="none" stroke="#1f77b4" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="20" y="130" width="270" height="170" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+  <text x="155" y="156" text-anchor="middle" font-size="16" font-weight="700" fill="#922b21">① Header</text>
+  <text x="155" y="176" text-anchor="middle" font-size="12" fill="#922b21">cómo está firmado</text>
+  <text x="40" y="214" font-family="monospace" font-size="14" fill="#333">{ "alg": "HS256" }</text>
+
+  <!-- Payload -->
+  <rect x="310" y="130" width="340" height="170" rx="10" fill="#f4ecf7" stroke="#7d3c98" stroke-width="2"/>
+  <text x="480" y="156" text-anchor="middle" font-size="16" font-weight="700" fill="#5b2c6f">② Payload (claims)</text>
+  <text x="480" y="176" text-anchor="middle" font-size="12" fill="#5b2c6f">quién es y qué puede hacer</text>
+  <g font-family="monospace" font-size="14" fill="#333">
+    <text x="330" y="208">{</text>
+    <text x="345" y="228">"sub": "admin",</text>
+    <text x="345" y="248">"roles": ["ADMIN"],</text>
+    <text x="345" y="268">"exp": 1796832971</text>
+    <text x="330" y="288">}</text>
+  </g>
+
+  <!-- Signature -->
+  <rect x="670" y="130" width="270" height="170" rx="10" fill="#eaf2fb" stroke="#1f77b4" stroke-width="2"/>
+  <text x="805" y="156" text-anchor="middle" font-size="16" font-weight="700" fill="#1a5276">③ Firma</text>
+  <text x="805" y="176" text-anchor="middle" font-size="12" fill="#1a5276">garantiza que nadie lo ha cambiado</text>
+  <g font-family="monospace" font-size="13" fill="#333">
+    <text x="688" y="210">HMAC-SHA256(</text>
+    <text x="702" y="230" fill="#c0392b">header</text>
+    <text x="756" y="230">+ "." +</text>
+    <text x="702" y="250" fill="#7d3c98">payload</text><text x="762" y="250">,</text>
+    <text x="702" y="270" font-weight="700">secreto</text>
+    <text x="688" y="288">)</text>
+  </g>
+
+  <!-- pie -->
+  <rect x="20" y="320" width="610" height="62" rx="10" fill="#fff8e1" stroke="#d4a017"/>
+  <text x="36" y="346" font-size="13" fill="#5d4500">① y ② solo están codificados en Base64: <tspan font-weight="700">cualquiera puede leerlos</tspan>.</text>
+  <text x="36" y="368" font-size="13" fill="#5d4500">Si se cambia un solo carácter, la firma ③ ya no coincide y el servidor lo rechaza.</text>
+  <rect x="650" y="320" width="290" height="62" rx="10" fill="#fff8e1" stroke="#d4a017"/>
+  <text x="666" y="346" font-size="13" fill="#5d4500">Solo quien tiene el <tspan font-weight="700">secreto</tspan></text>
+  <text x="666" y="368" font-size="13" fill="#5d4500">puede fabricar firmas válidas.</text>
+</svg>

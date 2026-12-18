@@ -4,7 +4,7 @@
 
 ### Para unitarios
 
-Los tests unitarios, además de avisar rápidamente de que los cambios están rompiendo el comportamiento requerido, también representan una forma de documentar los requisitos. El siguiente ejemplo utiliza [Jasmine](https://jasmine.github.io/index.html) para especificar, implementar y ejecutar los tests unitarios de una función JavaScript.
+Igual que hiciste con [JUnit en el backend](herramientas-unit-junit.md), los tests unitarios de frontend prueban funciones de JavaScript aisladas y documentan sus requisitos. El siguiente ejemplo utiliza [Jasmine](https://jasmine.github.io/index.html) para especificar, implementar y ejecutar los tests unitarios de una función JavaScript.
 
 <div class="codepen" data-height="600" data-theme-id="light" data-default-tab="result" data-editable="true" style="opacity:0" data-prefill='{"title":"Jasmine Test Runner","scripts":["https://cdnjs.cloudflare.com/ajax/libs/jasmine/4.6.0/jasmine.min.js","https://cdnjs.cloudflare.com/ajax/libs/jasmine/4.6.0/jasmine-html.min.js","https://cdnjs.cloudflare.com/ajax/libs/jasmine/4.6.0/boot0.min.js","https://cdnjs.cloudflare.com/ajax/libs/jasmine/4.6.0/boot1.min.js"],"stylesheets":["https://cdnjs.cloudflare.com/ajax/libs/jasmine/4.6.0/jasmine.min.css"]}'>
   <pre data-lang="js">// TESTS
@@ -23,7 +23,7 @@ describe('La función "fizzBuzz" debe retornar', () => {
   });
 });
 // LÓGICA
-const fizzBuzz = function fizzBuzz(numero) {
+const fizzBuzz = function fizzBuzz(number) {
   return;
 }</pre></div>
 <script async src="https://cpwebassets.codepen.io/assets/embed/ei.js"></script>

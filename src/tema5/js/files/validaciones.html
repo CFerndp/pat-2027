@@ -4,60 +4,73 @@
     <title>Comprar entradas</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>html { font-size: 65%; padding: 1rem; }</style>
+    <style>
+body { font-family: system-ui, sans-serif; font-size: 14px; margin: 1.5rem; }
+button, input[type=submit] { padding: .4rem 1rem; border: 0; border-radius: 6px; background: #0b5ed7; color: white; cursor: pointer; }
+button:disabled { opacity: .6; }
+.loading { display: inline-block; width: 1em; height: 1em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .75s linear infinite; vertical-align: -.15em; }
+@keyframes spin { to { transform: rotate(360deg); } }
+form > div { margin-bottom: .8rem; }
+label { display: block; margin-bottom: .2rem; }
+input[type=text], input[type=url], input[type=number], input[type=file], textarea { width: 100%; box-sizing: border-box; padding: .4rem; border: 1px solid #ccc; border-radius: 6px; }
+.error { display: none; color: #c00; font-size: .9em; }
+.validated :invalid { border-color: #c00; }
+.validated :invalid ~ .error { display: block; }
+.text-ok { color: #198754; }
+.text-error { color: #c00; }
+    </style>
   </head>
   <body>
-    <form id="formulario" class="row g-3 w-50" novalidate>
-      <div class="col-12">
-        <label for="entradas" class="form-label">Número de entradas</label>
-        <input type="number" min="1" max="4" class="form-control" id="entradas" name="entradas" value="1" required>
-        <div class="invalid-feedback">
+    <form id="form" novalidate>
+      <div>
+        <label for="tickets">Número de entradas</label>
+        <input type="number" min="1" max="4" id="tickets" name="tickets" value="1" required>
+        <div class="error">
           Mín. 1 y máx. 4 entradas por persona
         </div>
       </div>
-      <div class="col-auto align-self-end ">
-        <button id="comprar" class="btn btn-primary" type="submit">Comprar</button>
+      <div>
+        <button id="buy" type="submit">Comprar</button>
       </div>
-      <div id="estado" class="col align-self-center"></div>
+      <div id="status"></div>
     </form>
     <script>
-      const formulario = document.getElementById('formulario');
-      const estado = document.getElementById('estado');
-      formulario.onsubmit = function(e) {
-        mensajeEstado();
-        formulario.classList.add('was-validated');
-        formulario.checkValidity() && enviarPeticion();
+      const form = document.getElementById('form');
+      const status = document.getElementById('status');
+      form.onsubmit = function(e) {
+        statusMessage();
+        form.classList.add('validated');
+        form.checkValidity() && sendRequest();
         return false;
       }
-      const enviarPeticion = async function() {
+      const sendRequest = async function() {
         try {
-          botonComprar('off');
-          const respuesta = await fetch(
-            'https://httpbin.org/delay/1?' + new URLSearchParams(new FormData(formulario))
+          buyButton('off');
+          const response = await fetch(
+            'https://httpbin.org/delay/1?' + new URLSearchParams(new FormData(form))
           );
-          const entradas = await respuesta.json();
-          if (respuesta.ok) { exito(entradas.args.entradas); } else { fallo(); }
+          const tickets = await response.json();
+          if (response.ok) { success(tickets.args.tickets); } else { failure(); }
         } catch(error) {
-          fallo();
+          failure();
         } finally {
-          botonComprar('on');
-          formulario.classList.remove('was-validated');
+          buyButton('on');
+          form.classList.remove('validated');
         }
       }
-      const exito = (entradas) => mensajeEstado(`¡${entradas} entradas compradas!`);
-      const fallo = () => mensajeEstado('¡Algo falló!', true);
-      const mensajeEstado = (msg, error = false) => {
-        estado.innerHTML = msg || '';
-        estado.classList.toggle('text-success', !error);
-        estado.classList.toggle('text-danger', error);
+      const success = (tickets) => statusMessage(`¡${tickets} entradas compradas!`);
+      const failure = () => statusMessage('¡Algo falló!', true);
+      const statusMessage = (msg, error = false) => {
+        status.innerHTML = msg || '';
+        status.classList.toggle('text-ok', !error);
+        status.classList.toggle('text-error', error);
       }
-      const botonComprar = (modo) => {
-        const comprar = document.getElementById('comprar');
-        comprar.innerHTML = modo === 'off' ? 
-          '<div class="spinner-border spinner-border-sm"></div> Enviando...' : 
+      const buyButton = (mode) => {
+        const buy = document.getElementById('buy');
+        buy.innerHTML = mode === 'off' ? 
+          '<span class="loading"></span> Enviando...' : 
           'Comprar';
-        comprar.disabled = modo === 'off';
+        buy.disabled = mode === 'off';
       }
     </script>
   </body>

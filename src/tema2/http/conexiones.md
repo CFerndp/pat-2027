@@ -40,6 +40,11 @@ En una comunicación HTTP, los clientes siempre crean la conexión. A continuaci
    ```
    > **❓ Pregunta:** `openssl` _se encarga de cifrar y descifrar los mensajes que enviamos y recibimos con la clave de cifrado intercambiada[^4]. Esta forma de funcionar, ¿a qué arquitectura o modelo conceptual basado en capas se asemeja?_
 
+> **🧠 Autoevaluación:** ¿Qué cabecera es obligatoria en HTTP/1.1 y no lo era en HTTP/1.0?
+> - [ ] `Content-Type`
+> - [ ] `Connection`
+> - [x] `Host`
+
 [^1]: La línea en blanco (en realidad **dos** retorno de carro + nueva línea o `CRLF` o `\r\n`) indica el fin del mensaje de la petición, y en ese momento el servidor envía el mensaje de respuesta.
 
 [^2]: Es necesaria para que una misma IP pueda servir diferentes dominios web.

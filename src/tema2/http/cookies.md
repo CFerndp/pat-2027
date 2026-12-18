@@ -11,7 +11,7 @@ Las cookies son **datos creados en el servidor** que se envían[^1] a los navega
 Las **cookies de sesión** se borran cuando se cierra el navegador. Repite los **pasos 1, 2 y 3** de la página anterior, y usa esta respuesta:
 ```http
 HTTP/1.0 200 OK
-Set-Cookie: mi-cookie-de-sesion=valor
+Set-Cookie: my-session-cookie=value
 Content-Length: 0
 
 ```
@@ -22,7 +22,7 @@ Vuelve a repetir los **3 primeros pasos**, y comprueba que ahora el navegador en
 Las **cookies "permanentes"** las deja de enviar el navegador en la fecha indicada por el servidor. Repite los pasos para enviar esta respuesta:
 ```http
 HTTP/1.0 200 OK
-Set-Cookie: mi-cookie-permanente=valor; Max-Age=60
+Set-Cookie: my-persistent-cookie=value; Max-Age=60
 Content-Length: 0
 
 ```
@@ -33,14 +33,14 @@ Comprueba que el navegador envía la cookie en su siguiente petición pero que, 
 Además de la caducidad, una cookie puede tener otras características, muchas de ellas relacionadas con su seguridad[^3]<a name="httponly"></a>. Repite los **3 pasos iniciales** y envía esta respuesta:
 ```http
 HTTP/1.1 200 OK
-Set-Cookie: mi-cookie-en-otro-path=valor; Path=/ruta
-Set-Cookie: mi-cookie-segura=valor; Secure
-Set-Cookie: mi-cookie-solo-http=valor; HttpOnly
+Set-Cookie: my-other-path-cookie=value; Path=/path
+Set-Cookie: my-secure-cookie=value; Secure
+Set-Cookie: mi-cookie-solo-http=value; HttpOnly
 Connection: keep-alive
 Content-Type: text/html; charset=utf-8
 Content-Length: 293
 
-<!DOCTYPE html><html><head></head><body><p>Cookies leídas por JS: <code></code></p><form action="/ruta"><input type="submit" value="Envía a /ruta"></form><script>document.getElementsByTagName("code")[0].textContent=document.cookie;document.cookie="mi-cookie-de-js=valor"</script></body></html>
+<!DOCTYPE html><html><head></head><body><p>Cookies leídas por JS: <code></code></p><form action="/path"><input type="submit" value="Envía a /path"></form><script>document.getElementsByTagName("code")[0].textContent=document.cookie;document.cookie="mi-cookie-de-js=value"</script></body></html>
 
 ```
 La página muestra las cookies que JavaScript (JS) es capaz de leer. Además, vía JS añadimos una cookie. El botón "Submit" enviará una nueva petición al servidor pero a otra ruta. Antes de enviar, vuelve a hacer el **paso 1** de la página anterior.
@@ -48,6 +48,11 @@ La página muestra las cookies que JavaScript (JS) es capaz de leer. Además, v�
 > **❓ Pregunta:** _¿Por qué JS no ve todas las cookies? ¿Cuándo se reenvía la cookie con `Path` al servidor? ¿Se reenvían al servidor las cookies creadas con JS?_
 
 > ⚠️ **Importante**: _para o borra el [Codespace](https://github.com/codespaces) al terminar de usarlo._
+
+> **🧠 Autoevaluación:** ¿Qué atributo hace que una cookie solo se envíe por conexiones cifradas (HTTPS)?
+> - [ ] `HttpOnly`
+> - [ ] `Path`
+> - [x] `Secure`
 
 [^1]: Como cabeceras HTTP de la respuesta.
 

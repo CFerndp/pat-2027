@@ -1,5 +1,5 @@
 // TODO: añadir lógica particular de esta página
 
-incrementaCreaContador('editor');
+incrementOrCreateCounter('editor');
 
-console.log("El usuario actualmente logado es:", usuarioLogado);
+console.log("El usuario actualmente logado es:", loggedUser);

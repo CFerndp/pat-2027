@@ -4,11 +4,11 @@
 ### Condicionales
 
 ```js
-const condicion1 = false;
-const condicion2 = true;
-if (condicion1 && condicion2) {
+const condition1 = false;
+const condition2 = true;
+if (condition1 && condition2) {
   console.log('Entro por if');
-} else if (condicion1 || !condicion2) {
+} else if (condition1 || !condition2) {
   console.log('Entro por else if');
 } else {
   console.log('Entro por else');
@@ -18,8 +18,8 @@ if (condicion1 && condicion2) {
 ### Condicional en una línea
 
 ```js
-const condicion = true;
-const resultado = condicion ? 1 : 2;
+const condition = true;
+const result = condition ? 1 : 2;
 ```
 
 > **❓ Ejercicio 1:** _En la consola JavaScript convierte la anterior línea en un `if ... else ...`._

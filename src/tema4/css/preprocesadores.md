@@ -9,16 +9,16 @@ Algunas de las características de Sass son **similares** a otras de CSS:
 
 ```scss
 /* SCSS */
-$fuente-principal: Helvetica, sans-serif;
-p { font: 100% $fuente-principal; }
+$main-font: Helvetica, sans-serif;
+p { font: 100% $main-font; }
 ```
 </details>
 <details><summary>Variables CSS</summary>
 
 ```css
 /* CSS */
-html { --fuente-principal: Helvetica, sans-serif; }
-p { font: 100% var(--fuente-principal); }
+html { --main-font: Helvetica, sans-serif; }
+p { font: 100% var(--main-font); }
 ```
 </details>
 
@@ -36,7 +36,13 @@ nav {
 ```css
 /* CSS */
 nav li { display: inline-block; }
+/* CSS con anidamiento nativo (navegadores actuales) */
+nav {
+  li { display: inline-block; }
+}
 ```
+
+> 🔍 **Nota:** _CSS ya soporta el [anidamiento](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting) de forma nativa, que era uno de los principales motivos para usar Sass._
 </details>
 
 <details><summary>Módulos SCSS</summary>
@@ -65,10 +71,10 @@ nav li { display: inline-block; }
  padding: 10px;
  color: #333;
 }
-.mensaje {
+.message {
   @extend %message-common;
 }
-.exito {
+.success {
   @extend %message-common;
   border-color: green;
 }
@@ -82,12 +88,12 @@ nav li { display: inline-block; }
 
 ```css
 /* CSS */
-.mensaje, .exito, .error {
+.message, .success, .error {
  border: 1px solid #ccc;
  padding: 10px;
  color: #333;
 }
-.exito { border-color: green; }
+.success { border-color: green; }
 .error { border-color: red; }
 ```
 </details>
@@ -97,16 +103,16 @@ nav li { display: inline-block; }
 
 ```scss
 /* SCSS */
-$ancho-inicial: 30em;
-div { width: $ancho-inicial + 2em; }
+$initial-width: 30em;
+div { width: $initial-width + 2em; }
 ```
 </details>
 <details><summary>Operaciones CSS</summary>
 
 ```css
 /* CSS */
-html { --ancho-inicial: 30em; }
-div { width: calc(var(--ancho-inicial) + 2em); }
+html { --initial-width: 30em; }
+div { width: calc(var(--initial-width) + 2em); }
 ```
 </details>
 
@@ -115,8 +121,8 @@ Estas otras características solo son posibles gracias al **pre-procesado**:
 <details><summary>Interpolación SCSS</summary>
 
 ```scss
-$pantallas-peq: 36em;
-@media (max-width: #{$pantallas-peq}) {
+$small-screens: 36em;
+@media (max-width: #{$small-screens}) {
   /* reglas para pantallas pequeñas */
   p { font-size: 150%; }
 }
@@ -131,17 +137,18 @@ $pantallas-peq: 36em;
   color: #fff;
 }
 .info { @include theme; }
-.alerta { @include theme($theme: darkred); }
-.exito { @include theme($theme: darkgreen); }
+.alert { @include theme($theme: darkred); }
+.success { @include theme($theme: darkgreen); }
 ```
 </details>
 <details><summary>Funciones SCSS</summary>
 
 ```scss
-@function mas-verde($color) {
-    @return $color + rgb(0,50,0);
+@use 'sass:color';
+@function greener($color) {
+    @return color.adjust($color, $green: 50);
 }
-p { background: mas-verde(gray); }
+p { background: greener(gray); }
 ```
 </details>
 <details><summary>Directivas de control</summary>
@@ -162,20 +169,20 @@ article {
   <pre data-lang="html">&lt;body>
 &lt;p>Este es un ejemplo de SCSS con el que puedes jugar directamente sin necesidad de compilar a CSS gracias a que la plataforma Codepen.io lo compila por ti. El mixin de ejemplo llamado "ellipsis" crea bloques de texto del ancho y número de líneas indicado. Si el contenido ocupa más que el número de líneas indicado, el texto se acorta y se muestra una elipsis ("…").&lt;/p>
 &lt;/body></pre>
-  <pre data-lang="scss">@mixin ellipsis($lineas: 1, $ancho: 100%) {
-  width: $ancho;
+  <pre data-lang="scss">@mixin ellipsis($lines: 1, $width: 100%) {
+  width: $width;
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
-  line-clamp: $lineas;
-  -webkit-line-clamp: $lineas;
+  line-clamp: $lines;
+  -webkit-line-clamp: $lines;
   -webkit-box-orient: vertical;
 }
 /* 
 2 líneas como mucho, de ancho 20rem 
 */
 p { 
-  @include ellipsis($lineas: 2, $ancho: 20rem);
+  @include ellipsis($lines: 2, $width: 20rem);
 }</pre></div>
 
 [^1]: Esto implica tener un sistema de construcción del proyecto que automatice la generación de los CSS finales.

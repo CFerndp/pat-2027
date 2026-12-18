@@ -77,7 +77,7 @@ Permiten crear un **interfaz de usuario para que éste envíe información al se
 >  &lt;fieldset>
 >   &lt;legend>Entrega&lt;/legend>
 >   &lt;p>
->    &lt;label for="fecha_id">Fecha:&lt;/label>&lt;br>
+>    &lt;label for="date_id">Fecha:&lt;/label>&lt;br>
 >    &lt;!-- Campo de fecha con valor minimo la fecha de hoy -->
 >   &lt;/p>
 >   &lt;p>
@@ -92,3 +92,8 @@ Permiten crear un **interfaz de usuario para que éste envíe información al se
 > &lt;/form>
 > &lt;/body>
 > </pre></div>
+
+> **🧠 Autoevaluación:** ¿Con qué valor de `method` envía el formulario sus datos en la query de la URL?
+> - [x] `get`
+> - [ ] `post`
+> - [ ] Con ambos.

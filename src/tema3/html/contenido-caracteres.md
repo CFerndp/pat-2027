@@ -19,3 +19,8 @@ Además, HTML ignora los retornos de carro introducidos en el código con la tec
 > 🔍 **Nota:** _Ni `<br>` ni `&nbsp;` deben usarse para crear márgenes, ya que eso es estilo/maquetación, y debe realizarse con CSS como veremos en el siguiente tema._
 
 > **❓ Ejercicio:** _Separa en dos líneas el texto `< > & "` anterior. Prueba a introducir varios retornos de carro y espacios entre caracteres, y comprueba como se visualiza._
+
+> **🧠 Autoevaluación:** ¿Cómo se escribe el carácter `<` para que se muestre como texto en HTML?
+> - [x] `&lt;`
+> - [ ] `\<`
+> - [ ] `<<`

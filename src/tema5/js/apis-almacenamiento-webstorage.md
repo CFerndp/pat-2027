@@ -12,88 +12,99 @@ Existen dos tipos:
 
 En ambos casos:
 
-- `setItem('clave', 'valor')`: para guardar.
-- `getItem('clave')`: para recuperar lo guardado.
-- `clear()` o `removeItem('clave')` para borrar.
+- `setItem('key', 'value')`: para guardar.
+- `getItem('key')`: para recuperar lo guardado.
+- `clear()` o `removeItem('key')` para borrar.
 
-> **❓ Ejercicio:** _En el siguiente ejemplo queremos que si el servidor falla al enviar el mensaje, que éste se guarde localmente para no perderlo y reintentar el envío en otro momento. Implementa las funciones `autoGuardado` y `autoRecuperado` para que, respectivamente, guarden y lean el mensaje introducido por el usuario. Usa `localStorage` y el método `mensajeJson` para guardar su valor como JSON._
+> **❓ Ejercicio:** _En el siguiente ejemplo queremos que si el servidor falla al enviar el mensaje, que éste se guarde localmente para no perderlo y reintentar el envío en otro momento. Implementa las funciones `autoSaved` y `autoRestored` para que, respectivamente, guarden y lean el mensaje introducido por el usuario. Usa `localStorage` y el método `jsonMessage` para guardar su valor como JSON._
 
-<div class="codepen" data-height="350" data-theme-id="light" data-default-tab="js,result" data-editable="true" style="opacity:0" data-prefill='{"stylesheets":["https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css","https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css"]}'>
-  <pre data-lang="html">&lt;form id="formulario" class="row g-3" novalidate>
-  &lt;div class="col-12">
-    &lt;label for="titulo" class="form-label">Título&lt;/label>
-    &lt;input type="text" class="form-control" id="titulo" name="titulo" required>
-    &lt;div class="invalid-feedback">
+<div class="codepen" data-height="350" data-theme-id="light" data-default-tab="js,result" data-editable="true" style="opacity:0" data-prefill='{}'>
+  <pre data-lang="html">&lt;form id="form" novalidate>
+  &lt;div>
+    &lt;label for="title">Título&lt;/label>
+    &lt;input type="text" id="title" name="title" required>
+    &lt;div class="error">
       El título es obligatorio
     &lt;/div>
   &lt;/div>
-  &lt;div class="col-12">
-    &lt;label for="cuerpo" class="form-label">Cuerpo&lt;/label>
-    &lt;textarea class="form-control" id="cuerpo" name="cuerpo" rows="3" required>&lt;/textarea>
-    &lt;div class="invalid-feedback">
+  &lt;div>
+    &lt;label for="body">Cuerpo&lt;/label>
+    &lt;textarea id="body" name="body" rows="3" required>&lt;/textarea>
+    &lt;div class="error">
       El texto del cuerpo es obligatorio
     &lt;/div>
   &lt;/div>
-  &lt;div class="col-auto">
-    &lt;button id="enviar" class="btn btn-primary" type="submit">Enviar&lt;/button>
+  &lt;div>
+    &lt;button id="send" type="submit">Enviar&lt;/button>
   &lt;/div>
-  &lt;div id="estado" class="col-8 align-self-center text-muted">&lt;/div>
+  &lt;div id="status" class="secondary">&lt;/div>
 &lt;/form></pre>
-  <pre data-lang="css">html { font-size: 60%; padding: 2rem; }</pre>
-  <pre data-lang="js">// Servidor mensajes (500 falla, 200 funciona):
-const servidorUrl = 'https://httpstat.us/500';
+  <pre data-lang="css">body { font-family: system-ui, sans-serif; font-size: 14px; margin: 1.5rem; }
+button, input[type=submit] { padding: .4rem 1rem; border: 0; border-radius: 6px; background: #0b5ed7; color: white; cursor: pointer; }
+button:disabled { opacity: .6; }
+.loading { display: inline-block; width: 1em; height: 1em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .75s linear infinite; vertical-align: -.15em; }
+@keyframes spin { to { transform: rotate(360deg); } }
+form > div { margin-bottom: .8rem; }
+label { display: block; margin-bottom: .2rem; }
+input[type=text], input[type=url], input[type=number], input[type=file], textarea { width: 100%; box-sizing: border-box; padding: .4rem; border: 1px solid #ccc; border-radius: 6px; }
+.error { display: none; color: #c00; font-size: .9em; }
+.validated :invalid { border-color: #c00; }
+.validated :invalid ~ .error { display: block; }
+.secondary { color: #666; }</pre>
+  <pre data-lang="js">// Servidor mensajes (status/500 falla, status/200 funciona):
+const serverUrl = 'https://httpbin.org/status/500';
 // Elementos a manipular
-const titulo = document.getElementById('titulo');
-const cuerpo = document.getElementById('cuerpo');
+const title = document.getElementById('title');
+const body = document.getElementById('body');
 // EJERCICIO: funcionalidad de guardado en el local storage
-const autoGuardado = () => {};
-const autoRecuperado = () => {};
-titulo.onchange = autoGuardado;
-cuerpo.onchange = autoGuardado;
+const autoSaved = () => {};
+const autoRestored = () => {};
+title.onchange = autoSaved;
+body.onchange = autoSaved;
 window.onload = function() {
-  const mensaje = autoRecuperado() || {};
-  titulo.value = mensaje.titulo || '';
-  cuerpo.value = mensaje.cuerpo || '';
+  const message = autoRestored() || {};
+  title.value = message.title || '';
+  body.value = message.body || '';
 }
-const mensajeJson = 
-  () => `{"titulo":"${titulo.value}","cuerpo":"${cuerpo.value}"}`;
+const jsonMessage = 
+  () => JSON.stringify({title: title.value, body: body.value});
 // Funcionalidad de envío
-const enviar = document.getElementById('enviar');
-const estado = document.getElementById('estado');
-const formulario = document.getElementById('formulario');
-formulario.onsubmit = function(e) {
-  estado.innerHTML = '';
-  formulario.classList.add('was-validated');
-  formulario.checkValidity() && enviarPeticion();
+const send = document.getElementById('send');
+const status = document.getElementById('status');
+const form = document.getElementById('form');
+form.onsubmit = function(e) {
+  status.innerHTML = '';
+  form.classList.add('validated');
+  form.checkValidity() &amp;&amp; sendRequest();
   return false;
 }
-const enviarPeticion = async function() {
-  enviar.innerHTML = 
-    '&lt;div class="spinner-border spinner-border-sm">&lt;/div> Enviando';
-  enviar.disabled = true;
+const sendRequest = async function() {
+  send.innerHTML = 
+    '&lt;span class="loading">&lt;/span> Enviando';
+  send.disabled = true;
   try {
-    const respuesta = await fetch(
-      servidorUrl + '?' + new URLSearchParams({sleep: 1000}), 
-      { method: 'POST', body: mensajeJson() }
+    const response = await fetch(
+      serverUrl, 
+      { method: 'POST', body: jsonMessage() }
     );
-    if (respuesta.ok) { exito(); } else { fallo(); }
+    if (response.ok) { success(); } else { failure(); }
   } catch(error) {
-    fallo();
+    failure();
   } finally {
-    enviar.textContent = 'Enviar';
-    enviar.disabled = false;
-    formulario.classList.remove('was-validated');
+    send.textContent = 'Enviar';
+    send.disabled = false;
+    form.classList.remove('validated');
   }
 }
-const exito = function() {
+const success = function() {
   localStorage.clear();
-  formulario.reset();
-  estado.innerHTML = 
-    '&lt;i class="bi bi-send-check">&lt;/i> ¡Mensaje enviado!';
+  form.reset();
+  status.innerHTML = 
+    '✅ ¡Mensaje enviado!';
 }
-const fallo = function() {
-  estado.innerHTML = 
-    '&lt;i class="bi bi-send-exclamation">&lt;/i> Fallo al enviar.';
+const failure = function() {
+  status.innerHTML = 
+    '❗ Fallo al enviar.';
 }
 </pre></div>
 

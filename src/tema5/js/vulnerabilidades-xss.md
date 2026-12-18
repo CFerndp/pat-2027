@@ -1,9 +1,9 @@
 # JavaScript
 ## Vulnerabilidades
 
-### <abbr title="Cross Side Scripting">XSS</abbr>
+### <abbr title="Cross-Site Scripting">XSS</abbr>
 
-Ocurre cuando un usuario malicioso introduce en un campo código susceptible de ser interpretado por el navegador (HTML y/o JavaScript) o por el servidor (SQL).
+Ocurre cuando un usuario malicioso introduce en un campo código susceptible de ser interpretado por el navegador (HTML y/o JavaScript) de otros usuarios[^1].
 
 El código más sencillo capaz de explotar la vulnerabilidad es:
 ```html
@@ -21,3 +21,10 @@ Para prevenir el XSS:
 1. No utilizar el [`eval`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval) de JavaScript.
 1. Configurar las cookies de sesión para que sean [`HttpOnly`](../../tema2/http/cookies.html#httponly), de modo que no estarán presentes en el `document.cookie`.
 1. Nunca guardar credenciales en el [Web Storage](../../tema5/js/apis-almacenamiento-webstorage.html).
+
+> **🧠 Autoevaluación:** ¿Cuál de estas formas de mostrar un comentario escrito por un usuario es segura frente a XSS?
+> - [ ] `element.innerHTML = comment`
+> - [x] `element.textContent = comment`
+> - [ ] `document.write(comment)`
+
+[^1]: Cuando el código inyectado lo interpreta el servidor, por ejemplo como SQL, la vulnerabilidad es otra: [SQL Injection](../../tema8/persistencia/vulnerabilidades.html), que ya viste en el tema de Persistencia.

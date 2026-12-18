@@ -9,3 +9,5 @@
 - Crear interfaces que permitan a los usuarios interactuar con la página y navegar entre ellas.
 
 - Conocer las vulnerabilidades que pueden afectar a las aplicaciones web.
+
+> 🔍 **Referencia:** _Para repasar la sintaxis de HTML y probar ejemplos en el navegador, consulta el [tutorial de HTML de W3Schools](https://www.w3schools.com/html/default.asp) (en inglés)._

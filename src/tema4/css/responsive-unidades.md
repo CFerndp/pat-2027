@@ -11,12 +11,12 @@ Utilizar dimensiones fijas/absolutas (píxeles) para definir los tamaños de la 
 <div class="codepen" data-prefill="{}" data-height="450" data-default-tab="css,result" data-theme-id="light" data-editable="true" style="opacity:0">
   <pre data-lang="html">&lt;body>
 &lt;section class="relativas">
-  &lt;aside class="flota">&lt;/aside>
+  &lt;aside class="floating">&lt;/aside>
   &lt;p>Este contenedor está utilizando unidades &lt;strong>em&lt;/strong> para definir los tamaños de letras, márgenes, paddings, altos y anchos.&lt;/p>
   &lt;p>Si reconfiguramos el tamaño de la fuente, este contenedor modifica sus tamaños en la misma proporción. Cuando esta página se vea en pantallas o muy grandes o muy pequeñas, puede ser interesante cambiar esas proporciones para mejorar la legibilidad y el uso. Por ejemplo, aumentar el tamaño de un botón para que sea más fácil pulsarlo.&lt;/p>
 &lt;/section>
 &lt;section class="pixels">
-  &lt;aside class="flota">&lt;/aside>
+  &lt;aside class="floating">&lt;/aside>
   &lt;p>Este contenedor está utilizando unidades de &lt;strong>píxeles&lt;/strong> para definir los tamaños de letras, márgenes, paddings, altos y anchos.&lt;/p>
   &lt;p>Si reconfiguramos el tamaño de la fuente, este contenedor permanece igual con las mismas dimensiones. Eso puede ser interesante cuando se diseña la página para una resolución fija. Pero si esta página se viera en una pantalla pequeña puede que los botones no sean lo suficientemente grandes para pulsarlos con facilidad.&lt;/p>
 &lt;/section>
@@ -25,7 +25,7 @@ Utilizar dimensiones fijas/absolutas (píxeles) para definir los tamaños de la 
   font-family: sans-serif;
   font-size: 100%;
 }
-.relativas .flota {
+.relativas .floating {
   float: left;
   width: 5em;
   height: 9em;
@@ -42,7 +42,7 @@ Utilizar dimensiones fijas/absolutas (píxeles) para definir los tamaños de la 
 .relativas p {
   margin: 0 0 1em 0;
 }
-.pixels .flota {
+.pixels .floating {
   float: left;
   width: 80px;
   height: 144px;
@@ -71,6 +71,13 @@ En el ejemplo anterior, la propiedad `font-size` nos permite reconfigurar las pr
 Para ver la utilidad de lo anterior, vamos a ver lo que implicaría cambiar el segundo contenedor para ajustar sus proporciones a la mitad como hemos hecho con el primero.
 
 > **❓ Ejercicio:** _Las reglas CSS del segundo contenedor utilizan la clase `pixels`. Como consecuencia todas sus proporciones se han desajustado solo con el cambio del tamaño de fuente. Para arreglarlo, modifica todas sus propiedades a la mitad de píxeles._
+
+> **🧠 Autoevaluación:** Con `html { font-size: 100% }` (16px por defecto), un elemento con `font-size: 2em` está dentro de un padre de 20px. ¿Cuánto mide `1rem` en ese elemento?
+> - [x] 16px
+> - [ ] 20px
+> - [ ] 40px
+>
+> _`rem` siempre es relativo a la raíz (`html`). En cambio, `2em` en ese elemento son 40px, porque es relativo al padre._
 
 [^1]: Otra unidad relativa ampliamente utilizada es `%`: porcentaje relativo a la misma propiedad en el elemento padre (contenedor). Por ejemplo, un elemento con `width: 50%;` ocupará la mitad del ancho disponible en el contenedor.
 

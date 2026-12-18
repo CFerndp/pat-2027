@@ -9,3 +9,5 @@
 - Aprender a colocar los diferentes **elementos** dentro de la **página**.
 
 - Hacer que la **página** se vea bien en pantallas de diferente tamaño y resolución.
+
+> 🔍 **Referencia:** _Para repasar la sintaxis de CSS y probar ejemplos en el navegador, consulta el [tutorial de CSS de W3Schools](https://www.w3schools.com/css/default.asp) (en inglés)._

@@ -13,12 +13,18 @@ La integración continua consiste en la ejecución automática de pruebas y la o
      html-validator:
        runs-on: ubuntu-latest
        steps:
-       - uses: actions/checkout@v3
+       - uses: actions/checkout@v7
+       - uses: actions/setup-java@v6
+         with:
+           distribution: temurin
+           java-version: 25
        - name: HTML validator
-         run: docker run --rm -v ${{ github.workspace }}/src:/src ghcr.io/validator/validator:latest vnu /src/index.html
+         run: |
+           curl -sL -o vnu.jar https://github.com/validator/validator/releases/download/latest/vnu.jar
+           java -jar vnu.jar src/index.html
    ```
 
-1. Guarda los cambios en el repo dando a "Start commit" `➜` "Commit new file" y comprueba el resultado de la ejecución en las Actions del repo (`https://github.com/{usuario}/ci-cd/actions`).
+1. Guarda los cambios en el repo dando a "Commit changes..." `➜` "Commit changes" y comprueba el resultado de la ejecución en las Actions del repo (`https://github.com/{usuario}/ci-cd/actions`).
 
 > **❓ Pregunta:** _¿Por qué se ha disparado la ejecución de la CI? ¿Cuál ha sido el resultado de la ejecución de la CI y qué objetivo ha tenido?_
 

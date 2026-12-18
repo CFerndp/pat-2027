@@ -18,3 +18,7 @@ Los backends son diferentes dependiendo del protocolo (HTTP, [WebSockets](https:
 > <object type="image/svg+xml" data="./files/img/web.spa.excalidraw.svg" width="100%"></object>
 > </details><br>
 
+> **🧠 Autoevaluación:** En una aplicación con API REST, ¿dónde se genera el HTML que ve el usuario?
+> - [ ] En el servidor, antes de enviar la respuesta.
+> - [ ] En la base de datos.
+> - [x] En el navegador, a partir de los datos JSON recibidos.

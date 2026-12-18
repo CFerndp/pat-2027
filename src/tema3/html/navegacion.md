@@ -9,7 +9,7 @@ La etiqueta [`<a href="{URL}">texto o bloque</a>`](https://developer.mozilla.org
 > **❓ Ejercicio 1:** _Crea los 3 enlaces indicados en los comentarios del siguiente HTML:_
 > <div class="codepen" data-prefill="{}" data-height="350" data-theme-id="light" data-default-tab="html,result" data-editable="true" style="opacity:0">
 > <pre data-lang="css">
-> #contenido { margin:120px 0 120px 0; }
+> #content { margin:120px 0 120px 0; }
 > </pre>
 > <pre data-lang="html">
 > &lt;body>
@@ -21,7 +21,7 @@ La etiqueta [`<a href="{URL}">texto o bloque</a>`](https://developer.mozilla.org
 > &lt;!-- 3. Enlace relativo a ./dir/file.html -->
 > &lt;a>Interno&lt;/a>
 > 
-> &lt;p id="contenido">Este elemento puede enlazarse utilizando su id en el fragmento de la URL: #contenido&lt;/p>
+> &lt;p id="content">Este elemento puede enlazarse utilizando su id en el fragmento de la URL: #contenido&lt;/p>
 > &lt;a href="#">Volver arriba&lt;/a>
 > &lt;/body>
 > </pre>

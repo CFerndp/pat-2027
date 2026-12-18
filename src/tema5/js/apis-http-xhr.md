@@ -7,62 +7,73 @@
 
 El objeto [`XmlHttpRequest`](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest) nos permite hacer una llamada HTTP con JavaScript:
 
-<div class="codepen" data-height="460" data-theme-id="light" data-default-tab="js" data-editable="true" style="opacity:0" data-prefill='{"stylesheets":["https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css","https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css"]}'>
+<div class="codepen" data-height="460" data-theme-id="light" data-default-tab="js" data-editable="true" style="opacity:0" data-prefill='{}'>
   <pre data-lang="html">&lt;body>
 &lt;div class="card">
-  &lt;div class="card-header">Mensajes&lt;/div>
-  &lt;div class="card-body row">
-    &lt;div class="col text-center">
-      &lt;h5 id="titulo" class="card-title">No tienes mensajes&lt;/h5>
-      &lt;p id="mensaje" class="card-text">&lt;i class="bi bi-chat" style="font-size: 4rem; color:gray;">&lt;/i>&lt;/p>
-      &lt;button id="boton" type="button" class="btn btn-primary" onclick="actualizar()">Actualizar&lt;/button>
+  &lt;div class="header">Mensajes&lt;/div>
+  &lt;div class="body">
+    &lt;div>
+      &lt;h5 id="title">No tienes mensajes&lt;/h5>
+      &lt;p id="message">&lt;span class="icon">💬&lt;/span>&lt;/p>
+      &lt;button id="button" type="button" onclick="refresh()">Actualizar&lt;/button>
     &lt;/div>
   &lt;/div>
-  &lt;div id="estado" class="card-footer text-muted">Sin actualizar&lt;/div>
+  &lt;div id="status" class="footer">Sin actualizar&lt;/div>
 &lt;/div>
 &lt;/body></pre>
-<pre data-lang="js">const peticion = function() {
+<pre data-lang="js">const request = function() {
   const xhr = new XMLHttpRequest();
   // Configuramos la petición que queremos hacer
-  xhr.open('POST', 'https://httpstat.us/200?' + new URLSearchParams({sleep: 4000}));
+  xhr.open('POST', 'https://httpbin.org/delay/4?' + new URLSearchParams({user: 'pat', language: 'es'}));
   xhr.setRequestHeader('Accept', 'application/json');
   xhr.setRequestHeader('Content-Type', 'application/json');
   // Configuramos una función para tratar la respuesta cuando llegue
   xhr.onload = () => {
     if (xhr.status === 200) {
-      mostrarMensajes(JSON.parse(xhr.responseText));
+      showMessages(JSON.parse(xhr.responseText));
     } else {
-      mostrarError(xhr.status, xhr.responseText);
+      showError(xhr.status, xhr.responseText);
     }
   }
   // Ahora hacemos la petición, de forma asíncrona y en segundo plano:
-  xhr.send(JSON.stringify({cuerpo: 'peticion'}));
+  xhr.send(JSON.stringify({body: 'request'}));
   console.log('Este log se escribe inmediatamente sin esperar a que llegue la respuesta a la peticion anterior');
 }
 // Lógica para cambiar la interfaz de usuario en función
 // de la respuesta recibida:
-const boton = document.getElementById('boton');
-const estado = document.getElementById('estado');
-const mostrarMensajes = function(mensajes) {
-  cambiaEstadoBoton('enabled');
-  estado.textContent = `0 mensajes - Actualizado a las ${new Date().toLocaleTimeString()}`;
+const button = document.getElementById('button');
+const status = document.getElementById('status');
+const showMessages = function(messages) {
+  toggleButtonState('enabled');
+  status.textContent = `0 mensajes - Actualizado a las ${new Date().toLocaleTimeString()}`;
 }
-const mostrarError = function(error, mensaje) {
-  cambiaEstadoBoton('enabled');
-  estado.innerHTML = `&lt;i class="bi bi-exclamation-triangle-fill">&lt;/i> Error al actualizar (${error})`;
+const showError = function(error, message) {
+  toggleButtonState('enabled');
+  status.innerHTML = `⚠️ Error al actualizar (${error})`;
 }
-const mostrarActualizando = function() {
-  cambiaEstadoBoton('disabled');
-  estado.innerHTML = '&lt;div class="spinner-border spinner-border-sm">&lt;/div> Actualizando...';
+const showRefreshing = function() {
+  toggleButtonState('disabled');
+  status.innerHTML = '&lt;span class="loading">&lt;/span> Actualizando...';
 }
-const cambiaEstadoBoton = function(estado) {
-  boton.disabled = estado === 'disabled';
+const toggleButtonState = function(status) {
+  button.disabled = status === 'disabled';
 }
-const actualizar = function() {
-  mostrarActualizando();
-  peticion();
+const refresh = function() {
+  showRefreshing();
+  request();
 }
-</pre><pre data-lang="css">html { font-size: 75%; padding: 2rem; }</pre></div>
+</pre><pre data-lang="css">body { font-family: system-ui, sans-serif; font-size: 14px; margin: 1.5rem; }
+.card { border: 1px solid #ccc; border-radius: 8px; max-width: 40rem; }
+.header, .footer { padding: .5rem 1rem; background: #f3f3f3; color: #666; }
+.body { padding: 1rem; text-align: center; }
+button, input[type=submit] { padding: .4rem 1rem; border: 0; border-radius: 6px; background: #0b5ed7; color: white; cursor: pointer; }
+button:disabled { opacity: .6; }
+.icon { font-size: 4rem; }
+.loading { display: inline-block; width: 1em; height: 1em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .75s linear infinite; vertical-align: -.15em; }
+@keyframes spin { to { transform: rotate(360deg); } }
+form > div { margin-bottom: .8rem; }
+label { display: block; margin-bottom: .2rem; }
+input[type=text], input[type=url], input[type=number], input[type=file], textarea { width: 100%; box-sizing: border-box; padding: .4rem; border: 1px solid #ccc; border-radius: 6px; }</pre></div>
 
 > **❓ Pregunta:** _¿Para qué crees que vale el `URLSearchParams` de la query de la URL? ¿Y las cabeceras HTTP? ([pista](../../tema2/http/peticiones.html))._
 

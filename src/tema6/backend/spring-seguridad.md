@@ -6,11 +6,11 @@
 
 El módulo de [Spring Security](https://docs.spring.io/spring-security/reference/index.html) añade mecanismos de [autenticación](https://docs.spring.io/spring-security/reference/servlet/authentication/index.html) (identificación del usuario), [autorización](https://docs.spring.io/spring-security/reference/servlet/authorization/index.html) (control de acceso) y protección frente a vulnerabilidades web como [CSRF](../../tema5/js/vulnerabilidades-csrf.html)[^1]. Algunos de ellos permiten construir las aplicaciones separando totalmente su lógica principal de su lógica de acceso (que suele delegarse en servicios externos usando SSO[^2] o OAuth[^3] o OIDC[^4]).
 
-> **❓ Ejercicio:** _Para habilitar Spring Security añade la siguiente dependencia al proyecto MVC:_
+> **❓ Ejercicio:** _Para habilitar Spring Security, con soporte para autenticar con tokens JWT, añade la siguiente dependencia al proyecto MVC:_
 > ```xml
 > <dependency>
 >   <groupId>org.springframework.boot</groupId>
->   <artifactId>spring-boot-starter-security</artifactId>
+>   <artifactId>spring-boot-starter-security-oauth2-resource-server</artifactId>
 > </dependency>
 > ```
 

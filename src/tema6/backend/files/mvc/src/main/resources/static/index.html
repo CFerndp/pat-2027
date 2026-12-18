@@ -10,35 +10,41 @@
     <header>
       <nav>
         <ul class="menu">
-          <li><a href="#inicio">Inicio</a></li>
-          <li><a href="#nosotros">Nosotros</a></li>
-          <li><a href="#productos">Productos</a></li>
-          <li><a href="#contacto">Contacto</a></li>
-          <li><a href="#estadisticas">Estadísticas</a></li>
+          <li><a href="#home">Inicio</a></li>
+          <li><a href="#about">Nosotros</a></li>
+          <li><a href="#products">Productos</a></li>
+          <li><a href="#contact">Contacto</a></li>
+          <li><a href="#stats">Estadísticas</a></li>
         </ul>
       </nav>
     </header>
     <main>
-      <article id="inicio">
+      <form id="login">
+        <label>Usuario: <input type="text" id="username" required/></label>
+        <label>Clave: <input type="password" id="password" required/></label>
+        <button type="submit">Entrar</button>
+        <span id="login-result"></span>
+      </form>
+      <article id="home">
         <p>Esta es la página de inicio.</p>
       </article>
-      <article id="nosotros">
+      <article id="about">
         <p>Esta es la página sobre nosotros.</p>
       </article>
-      <article id="productos">
+      <article id="products">
         <p>Estos son los productos que tenemos.</p>
       </article>
-      <article id="contacto">
+      <article id="contact">
         <p>Esta es la página de contacto.</p>
       </article>
-      <article id="estadisticas">
+      <article id="stats">
         <p>Esta es la página con las estadísticas de acceso.</p>
         <form>
-          <label>Contador: <input type="text" id="input-contador" required/></label>
-          <button type="button" onclick="valorContador()">Valor</button>
-          <button type="button" onclick="borraContador()">Borrar</button>
+          <label>Contador: <input type="text" id="counter-input" required/></label>
+          <button type="button" onclick="readCounter()">Valor</button>
+          <button type="button" onclick="deleteCounter()">Borrar</button>
         </form>
-        <p id="estadisticas-resultado"></p>
+        <p id="stats-result"></p>
       </article>
     </main>
     <footer>

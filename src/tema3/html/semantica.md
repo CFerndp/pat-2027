@@ -57,3 +57,8 @@ A continuación, se muestra un ejemplo de organización de una web usando los co
 ```
 
 > **❓ Ejercicio:** _Entra en [esta página web](https://developer.mozilla.org/en-US/docs/Learn/HTML/Introduction_to_HTML/Document_and_website_structure) e identifica cada sección con alguno de los bloques semánticos anteriores._
+
+> **🧠 Autoevaluación:** ¿Qué etiqueta es la adecuada para el menú de navegación principal de una web?
+> - [ ] `<div class="menu">`
+> - [ ] `<aside>`
+> - [x] `<nav>`

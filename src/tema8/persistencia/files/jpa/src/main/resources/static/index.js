@@ -1,77 +1,77 @@
 // TODO: añadir la lógica común y/o inicial de tu aplicación
 
-function incrementaCreaContador(contador) {
-  peticionApi(`/api/contadores/${contador}/incremento/1`, 'PUT')
-    .then(respuesta => respuesta.json())
+function incrementOrCreateCounter(counter) {
+  apiRequest(`/api/counters/${counter}/increment/1`, 'POST')
+    .then(response => response.json())
     .then(json => {
       if (json.status === 404) {
-        return peticionApi(`/api/contadores`, 'POST', {nombre: contador, valor: 1});
+        return apiRequest(`/api/counters`, 'POST', {name: counter, total: 1});
       } else if (json.status) {
         throw json;
       }
-    }).then(respuesta => {
-      if (respuesta && respuesta.status !== 201) { throw respuesta; }
+    }).then(response => {
+      if (response && response.status !== 201) { throw response; }
     }).catch(error => {
-      console.error(`Error inesperado al incrementar contador "${contador}".`, error);
+      console.error(`Error inesperado al incrementar contador "${counter}".`, error);
     });
 }
 
-var usuarioLogado;
+var loggedUser;
 
-document.getElementById("entrar").onclick = function() {
-  if (!document.getElementById("formulario-login").reportValidity()) return;
+document.getElementById("login-button").onclick = function() {
+  if (!document.getElementById("login-form").reportValidity()) return;
   const email = document.getElementById("email").value;
-  const clave = document.getElementById("clave").value;
-  peticionApi(`/api/usuarios/${email}/login`, null, null, email, clave)
-    .then(respuesta => respuesta.json())
+  const password = document.getElementById("password").value;
+  apiRequest(`/api/users/${email}/login`, null, null, email, password)
+    .then(response => response.json())
     .then(json => {
       document.getElementById("login").hidden = true;
-      document.getElementById("estado").hidden = false;
+      document.getElementById("status").hidden = false;
       if (json.email) {
-        document.getElementById("accion").value = 'Salir';
-        document.getElementById("mensaje").textContent = json.email;
-        document.getElementById("clave").value = '';
-        usuarioLogado = json;
+        document.getElementById("action").value = 'Salir';
+        document.getElementById("message").textContent = json.email;
+        document.getElementById("password").value = '';
+        loggedUser = json;
       } else if (json.status === 401) {
-        document.getElementById("accion").value = 'Volver';
-        document.getElementById("mensaje").textContent = 'Credenciales incorrectas';
+        document.getElementById("action").value = 'Volver';
+        document.getElementById("message").textContent = 'Credenciales incorrectas';
       } else {
         throw json;
       }
     }).catch(error => {
       document.getElementById("login").hidden = true;
-      document.getElementById("estado").hidden = false;
-      document.getElementById("accion").value = 'Reintentar';
-      document.getElementById("mensaje").textContent = 'Error inesperado';
+      document.getElementById("status").hidden = false;
+      document.getElementById("action").value = 'Reintentar';
+      document.getElementById("message").textContent = 'Error inesperado';
       console.error(`Error inesperado al hacer login`, error);
     });
 };
 
-document.getElementById("accion").onclick = function() {
+document.getElementById("action").onclick = function() {
   document.getElementById("login").hidden = false;
-  document.getElementById("estado").hidden = true;
-  usuarioLogado && peticionApi(`/api/usuarios/${usuarioLogado.email}/logout`).finally(_ => {});
-  usuarioLogado = null;
+  document.getElementById("status").hidden = true;
+  loggedUser && apiRequest(`/api/users/${loggedUser.email}/logout`).finally(_ => {});
+  loggedUser = null;
 };
 
 document.getElementById("email").addEventListener("keyup", function(event) {
   if(event.key === 'Enter') {
     event.preventDefault();
-    document.getElementById("clave").focus();
+    document.getElementById("password").focus();
   }
 });
 
-document.getElementById("clave").addEventListener("keyup", function(event) {
+document.getElementById("password").addEventListener("keyup", function(event) {
   if(event.key === 'Enter') {
     event.preventDefault();
-    document.getElementById("entrar").click();
+    document.getElementById("login-button").click();
   }
 });
 
-const peticionApiSinLogout = peticionApi;
-peticionApi = function peticionApi(...args) {
-  return peticionApiSinLogout(...args).then(response => {
-    response.status === 401 && usuarioLogado && document.getElementById("accion").click();
+const apiRequestWithoutLogout = apiRequest;
+apiRequest = function apiRequest(...args) {
+  return apiRequestWithoutLogout(...args).then(response => {
+    response.status === 401 && loggedUser && document.getElementById("action").click();
     return response;
   });
 }

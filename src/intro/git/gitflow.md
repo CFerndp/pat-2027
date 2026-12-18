@@ -32,3 +32,7 @@ Es el convenio que elige cada equipo de desarrollo para organizar el uso de las 
 > </details>
 > <br>
 
+> **🧠 Autoevaluación:** En GitHub Flow, ¿dónde se hacen los cambios antes de llegar a `main`?
+> - [ ] Directamente en `main`, para que todo el equipo los vea cuanto antes.
+> - [ ] En un repositorio distinto que luego se copia sobre el original.
+> - [x] En una rama nueva creada desde `main`, que se integra mediante una Pull Request revisada.

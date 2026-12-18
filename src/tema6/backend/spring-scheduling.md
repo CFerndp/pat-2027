@@ -14,16 +14,16 @@ Para configurar una tarea se usan las siguientes anotaciones:
 
 ```java
 @Component
-public class TareasProgramadas {
+public class ScheduledTasks {
     private Logger logger = LoggerFactory.getLogger(getClass());
 
     @Scheduled(fixedRate = 300000)
-    public void ritmoFijo() {
+    public void fixedRate() {
         logger.info("Me ejecuto cada 5 minutos");
     }
 
     @Scheduled(cron = "0 * * * * *")
-    public void expresionCron() {
+    public void cronExpression() {
         logger.info("Me ejecuto cuando empieza un nuevo minuto");
     }
 }

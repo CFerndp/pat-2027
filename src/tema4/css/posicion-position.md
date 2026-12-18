@@ -7,14 +7,14 @@ El elemento se puede posicionar estableciendo la distancia a alguno de los lados
 
 <div class="codepen" data-prefill="{}" data-height="350" data-theme-id="light" data-default-tab="css,result" data-editable="true" style="opacity:0">
 <pre data-lang="html">&lt;body>
-&lt;section class="contenedor">
-  &lt;aside class="posicionado">&lt;/aside>
+&lt;section class="container">
+  &lt;aside class="positioned">&lt;/aside>
   &lt;p>La propiedad &lt;code>position: relative;&lt;/code> permite mover el elemento respecto de la posición en la que hubiera estado originalmente. Los elementos adyacentes no responden a la nueva posición, solo al hueco original en el que hubiera estado el elemento.&lt;/p>
   &lt;p>Por el contrario, usando &lt;code>position: absolute;&lt;/code>, los elementos adyacentes ignoran al elemento por completo colocándose como si no existiera. En este caso, el elemento se posiciona respecto al contenedor (si éste tiene un valor de &lt;code>position: relative;&lt;/code>) o respecto a la ventana.&lt;/p>
   &lt;p>&lt;code>position: fixed;&lt;/code> es similar al anterior pero en este caso lo fijamos a la ventana de modo que siempre permanece visible incluso al hacer scroll.&lt;/p>
 &lt;/section>
 &lt;/body></pre>
-<pre data-lang="css">.posicionado {
+<pre data-lang="css">.positioned {
   width: 80px;
   height: 140px;
   background-color: green;
@@ -23,7 +23,7 @@ El elemento se puede posicionar estableciendo la distancia a alguno de los lados
   top: 10px;
   left: 10px;
 }
-.contenedor {
+.container {
   width: 280px;
   border: 5px dashed gray;
   padding: 10px;

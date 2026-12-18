@@ -6,13 +6,13 @@
 Los tipos primitivos básicos son `boolean`, `number` y `string`.
 
 ```js
-const booleano = true && !false || true;
-const numero = 10 + 2 * 2 / 4 - 1;
-const cadena = 'Cadena con \' (comilla simple escapada)';
-const cadenaConVariables = `Núm:${numero}, Booleano:${booleano}, Cadena:'${cadena}'`;
+const myBoolean = true && !false || true;
+const myNumber = 10 + 2 * 2 / 4 - 1;
+const myString = 'Cadena con \' (comilla simple escapada)';
+const stringWithVariables = `Núm:${myNumber}, Booleano:${myBoolean}, Cadena:'${myString}'`;
 
 // Comentario: ¡pinta por consola para depurar!
-console.log(cadenaConVariables);
+console.log(stringWithVariables);
 ```
 
 Abre la consola JavaScript del navegador (Botón derecho `➜` "Inspeccionar" `➜` "Consola"), realiza los siguientes ejercicios e intenta explicar los resultados.

@@ -1,13 +1,13 @@
 # CSS
 ## Selectores
 
-Seleccionan el o los elementos HTML a los que se van a aplicar los estilos[^1] indicados bajo el selector. Hay 4 maneras básicas de selecionar: por identificador (`#id`), por atributo (`elmento[atributo=valor]`), por clase (`.clase`), o por nombre del elemento HTML (`elemento`).
+Seleccionan el o los elementos HTML a los que se van a aplicar los estilos[^1] indicados bajo el selector. Hay 4 maneras básicas de selecionar: por identificador (`#id`), por atributo (`elmento[attribute=value]`), por clase (`.class`), o por nombre del elemento HTML (`element`).
 
 La siguiente tabla no tiene ningún estilo. Vamos a ir dándole estilo utilizando cada tipo de selector:
 
 <div class="codepen" data-prefill="{}" data-height="420" data-theme-id="light" data-default-tab="result" data-editable="true" style="opacity:0">
   <pre data-lang="html">&lt;table>
-  &lt;caption id="leyenda">Resumen de tipos de selectores&lt;/caption>
+  &lt;caption id="caption">Resumen de tipos de selectores&lt;/caption>
   &lt;thead>
     &lt;tr>
       &lt;th>&lt;/th>
@@ -17,7 +17,7 @@ La siguiente tabla no tiene ningún estilo. Vamos a ir dándole estilo utilizand
     &lt;/tr>
   &lt;/thead>
   &lt;tbody>
-    &lt;tr class="separador">
+    &lt;tr class="separator">
       &lt;th rowspan="4">Básicos&lt;/th>
       &lt;td>Id&lt;/td>
       &lt;td>&lt;code>#id1 { color: gray; }&lt;/code>&lt;/td>
@@ -38,7 +38,7 @@ La siguiente tabla no tiene ningún estilo. Vamos a ir dándole estilo utilizand
       &lt;td>&lt;code>p { color: gray; }&lt;/code>&lt;/td>
       &lt;td>&lt;code>&amp;lt;p>Párrafo&amp;lt;/p>&lt;/code>&lt;/td>
     &lt;/tr>
-    &lt;tr class="separador">
+    &lt;tr class="separator">
       &lt;th rowspan="2">Pseudo&lt;/th>
       &lt;td>Clase&lt;/td>
       &lt;td>&lt;code>a:hover { color: blue; }&lt;/code>&lt;/td>
@@ -49,7 +49,7 @@ La siguiente tabla no tiene ningún estilo. Vamos a ir dándole estilo utilizand
       &lt;td>&lt;code>a::before { content: '🔗 '; }&lt;/code>&lt;/td>
       &lt;td>&lt;code>&amp;lt;a href="">Enlace&amp;lt;/a>&lt;/code>&lt;/td>
     &lt;/tr>
-    &lt;tr class="separador">
+    &lt;tr class="separator">
       &lt;th rowspan="3">Otros&lt;/th>
       &lt;td>Universal&lt;/td>
       &lt;td>&lt;code>* { color: blue; }&lt;/code>&lt;/td>
@@ -74,7 +74,7 @@ Pulsa en el botón CSS y añade, de una en una, las siguientes reglas, y observa
 
 1. Selector por id del elemento HTML:
     ```css
-    #leyenda {
+    #caption {
       color: #222;
       font-family: Georgia, Times, serif;
       font-size: 20px;
@@ -99,7 +99,7 @@ Pulsa en el botón CSS y añade, de una en una, las siguientes reglas, y observa
 
 1. Selector por clase del elemento HTML:
     ```css
-    .separador > td {
+    .separator > td {
       border-top: 1px solid #bfbfbf;
     }
     ```
@@ -129,5 +129,10 @@ Pulsa en el botón CSS y añade, de una en una, las siguientes reglas, y observa
     > **❓ Ejercicio:** _La última regla CSS utiliza una pseudo-clase que veremos en la siguiente sección. Intenta modificar ese selector para que aplique a las líneas pares en vez de las impares._
 
 > 🔍 **Nota:** _Desde el navegador puedes inspeccionar cada elemento, modificar sus estilos y ver los cambios directamente reflejados: Botón derecho sobre el elemento `➜` "Inspeccionar" `➜` "Inspector" (CSS). Para obtener el selector CSS de un elemento: "Inspector" (HTML) `➜` botón derecho sobre el código HTML del elemento `➜` "Copiar" `➜` "Selector CSS"._
+
+> **🧠 Autoevaluación:** ¿Qué selector aplica a un elemento con `id="principal"`?
+> - [x] `#principal`
+> - [ ] `.principal`
+> - [ ] `principal`
 
 [^1]: Lista completa de [propiedades de estilo](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference#index) disponibles en CSS.

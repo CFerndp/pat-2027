@@ -3,7 +3,7 @@
 
 ### <abbr title="Document Object Model">DOM</abbr>
 
-Es una de las APIs del BOM, y permite interactuar con el documento HTML cargado en la ventana actual del navegador. Utiliza una estructura jerárquica de nodos representando los elementos que componen el documento.
+Es la API que permite interactuar con el **documento** HTML cargado en la ventana actual del navegador. Se accede a ella mediante el objeto `document`, que cuelga de `window`. Utiliza una estructura jerárquica de nodos representando los elementos que componen el documento.
 
 ```js
 console.log('Elementos que hay dentro del elemento body:', document.body.children);
@@ -33,6 +33,6 @@ console.log('HTML del anterior elemento:',
     &lt;/ul>
   &lt;/nav>
   &lt;footer>&lt;p>Pie de página&lt;/p>&lt;/footer>
-&lt;body></pre>
+&lt;/body></pre>
   <pre data-lang="js">// Usa un alert para mostrar el HTML del elemento
 </pre></div>

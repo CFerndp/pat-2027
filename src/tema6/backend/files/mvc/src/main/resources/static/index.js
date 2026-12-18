@@ -1,75 +1,95 @@
-window.addEventListener('load', e => { if(!location.hash) location.hash = 'inicio'; });
+window.addEventListener('load', e => { if(!location.hash) location.hash = 'home'; });
 window.addEventListener('hashchange', () => {
   // Código de inicialización de cada sección
   switch(location.hash) {
-    case '#inicio':
-      incrementaContador('inicio');
+    case '#home':
+      incrementCounter('home');
       break;
-    case '#nosotros':
-      incrementaContador('nosotros');
+    case '#about':
+      incrementCounter('about');
       break;
-    case '#productos':
-      incrementaContador('productos');
+    case '#products':
+      incrementCounter('products');
       break;
-    case '#contacto':
-      incrementaContador('contacto');
+    case '#contact':
+      incrementCounter('contact');
       break;
-    case '#estadisticas':
-      incrementaContador('estadisticas');
+    case '#stats':
+      incrementCounter('stats');
       break;
     default:
       break;
   }
 });
 
-function incrementaContador(contador) {
-  fetch(peticion(`/api/contadores/${contador}/incremento/1`, 'PUT'))
-    .then(respuesta => {
-      if (respuesta.status === 404) creaContador(contador);
-      else if (!respuesta.ok) throw respuesta.status;
+function incrementCounter(counter) {
+  fetch(request(`/api/counters/${counter}/increment/1`, 'POST'))
+    .then(response => {
+      if (response.status === 404) createCounter(counter);
+      else if (!response.ok) throw response.status;
     }).catch(error => {
-      console.error(`Error inesperado al incrementar contador "${contador}".`, error);
+      console.error(`Error inesperado al incrementar contador "${counter}".`, error);
     });
 }
 
-function creaContador(contador) {
-  fetch(peticion(`/api/contadores`, 'POST', {nombre: contador, valor: 1}))
-    .then(respuesta => {
-      if (!respuesta.ok) throw respuesta.status;
+function createCounter(counter) {
+  fetch(request(`/api/counters`, 'POST', {name: counter, total: 1}))
+    .then(response => {
+      if (!response.ok) throw response.status;
     }).catch(error => {
-      console.error(`Error inesperado al crear contador "${contador}".`, error);
+      console.error(`Error inesperado al crear contador "${counter}".`, error);
     });
 }
 
-function valorContador(contador) {
-  contador = contador || document.getElementById('input-contador').value;
-  if (!contador) return;
-  fetch(peticion(`/api/contadores/${contador}`))
-    .then(respuesta => {
-      if (respuesta.ok) return respuesta.json();
-      else throw respuesta.status;
+function readCounter(counter) {
+  counter = counter || document.getElementById('counter-input').value;
+  if (!counter) return;
+  fetch(request(`/api/counters/${counter}`))
+    .then(response => {
+      if (response.ok) return response.json();
+      else throw response.status;
     }).then(json => {
-      document.getElementById('estadisticas-resultado').textContent = `El valor de "${contador}" es: ${json.valor}.`;
+      document.getElementById('stats-result').textContent = `El valor de "${counter}" es: ${json.total}.`;
     }).catch(error => {
-      document.getElementById('estadisticas-resultado').textContent = `Error al leer "${contador}": ${error}`;
+      document.getElementById('stats-result').textContent = `Error al leer "${counter}": ${error}`;
     });
 }
 
-function borraContador(contador) {
-  contador = contador || document.getElementById('input-contador').value;
-  if (!contador) return;
-  fetch(peticion(`/api/contadores/${contador}`, 'DELETE'))
-    .then(respuesta => {
-      if (!respuesta.ok) throw respuesta.status;
-      else document.getElementById('estadisticas-resultado').textContent = `Contador "${contador}" borrado.`;
+function deleteCounter(counter) {
+  counter = counter || document.getElementById('counter-input').value;
+  if (!counter) return;
+  fetch(request(`/api/counters/${counter}`, 'DELETE'))
+    .then(response => {
+      if (!response.ok) throw response.status;
+      else document.getElementById('stats-result').textContent = `Contador "${counter}" borrado.`;
     }).catch(error => {
-      document.getElementById('estadisticas-resultado').textContent = `Error al borrar "${contador}": ${error}`;
+      document.getElementById('stats-result').textContent = `Error al borrar "${counter}": ${error}`;
     });
 }
 
-function peticion(url, method, body) {
+document.getElementById('login').addEventListener('submit', event => {
+  event.preventDefault();
+  fetch('/api/login', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      username: document.getElementById('username').value,
+      password: document.getElementById('password').value
+    })
+  }).then(response => {
+    if (!response.ok) throw response.status;
+    return response.json();
+  }).then(json => {
+    sessionStorage.setItem('token', json.token);
+    document.getElementById('login-result').textContent = 'Sesión iniciada.';
+  }).catch(error => {
+    document.getElementById('login-result').textContent = `Error al iniciar sesión: ${error}`;
+  });
+});
+
+function request(url, method, body) {
   const headers = {
-    'Authorization': 'Basic ' + btoa('administrador' + ':' + 'clave-prd'),
+    'Authorization': 'Bearer ' + sessionStorage.getItem('token'),
     'Content-Type': 'application/json'
   }
   return new Request(url, {

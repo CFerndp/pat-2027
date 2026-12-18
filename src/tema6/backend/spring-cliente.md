@@ -9,13 +9,13 @@ Spring incluye un cliente HTTP (`RestTemplate`) que puede utilizarse para llamar
 ```java
 try {
     HttpHeaders headers = new HttpHeaders();
-    headers.set("Cabecera", "Valor");
-    ResponseEntity<ObjetoRespuesta> respuesta = new RestTemplate().exchange(
+    headers.set("X-Custom-Header", "value");
+    ResponseEntity<ResponseDto> response = new RestTemplate().exchange(
         "https://...url...", HttpMethod.GET/POST/PUT/etc,
-        new HttpEntity<>(new ObjetoCuerpo(), headers),
-        ObjetoRespuesta.class
+        new HttpEntity<>(new RequestDto(), headers),
+        ResponseDto.class
     );
-    ObjetoRespuesta cuerpoRespuesta = respuesta.getBody();
+    ResponseDto responseBody = response.getBody();
 } catch (HttpStatusCodeException e) {
     logger.error("Error {} en la respuesta", e.getStatusCode());
 } catch (Exception e) {
@@ -23,4 +23,4 @@ try {
 }
 ```
 
-> **❓ Ejercicio:** _Crea una tarea nueva en la clase `TareasProgramadas` que se ejecute una vez cada 5 minutos para imprimir en el log de la aplicación el último comic de XKCD llamando a su [API](https://xkcd.com/info.0.json), sólo si éste ha cambiado._
+> **❓ Ejercicio:** _Crea una tarea nueva en la clase `ScheduledTasks` que se ejecute una vez cada 5 minutos para imprimir en el log de la aplicación el último comic de XKCD llamando a su [API](https://xkcd.com/info.0.json), sólo si éste ha cambiado._

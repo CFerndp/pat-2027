@@ -41,6 +41,6 @@ header aside {
   white-space: nowrap;
 }
 
-#usuario, #clave { 
+#user, #password { 
   width: 8rem;
 }

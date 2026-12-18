@@ -3,15 +3,15 @@
 
 ### Excepciones
 
-Para lanzar tus propios errores o excepciones se usa `throw`:
+Para lanzar tus propios errores o excepciones se usa `throw` con un objeto `Error`[^1]:
 
 ```js
-const suma = function suma(a, b) {
-  const resultado = a + b;
-  if (!resultado) {
-    throw 'Parámetros incorrectos';
+const sum = function sum(a, b) {
+  const result = a + b;
+  if (!result) {
+    throw new Error('Parámetros incorrectos');
   }
-  return resultado;
+  return result;
 }
 ```
 
@@ -22,7 +22,7 @@ const suma = function suma(a, b) {
 Para controlar los posibles errores dentro de una sección de código se utiliza `try ... catch`:
 
 ```js
-const jsonAobjeto = function jsonAobjeto(json) {
+const jsonToObject = function jsonToObject(json) {
   try {
     return JSON.parse(json);
   } catch(error) {
@@ -33,3 +33,4 @@ const jsonAobjeto = function jsonAobjeto(json) {
 
 > **❓ Ejercicio:** _Copia y pega en la consola JavaScript el código anterior. Comprueba que valor se retorna en caso de error. Luego devuelve uno por defecto en caso de error._
 
+[^1]: JavaScript permite lanzar cualquier valor (por ejemplo, un texto), pero un `Error` incluye además la traza (`stack`) de dónde se produjo, lo que facilita la depuración.

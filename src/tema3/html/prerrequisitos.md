@@ -1,7 +1,7 @@
 # HTML
 ## Prerrequisitos
 
-Los ejercicios se pueden hacer directamente desde esta web gracias a [Codepen.io](https://codepen.io/). Los **navegadores recomendados** son [Firefox](https://www.mozilla.org/es-ES/firefox/new/) o [Chrome](https://www.google.com/intl/es_es/chrome/). Se utilizarán sus herramientas para desarrolladores que se abren en la opción "Inspeccionar" del menú que aparece al pulsar con el botón izquierdo del ratón dentro de cualquier página web.
+Los ejercicios se pueden hacer directamente desde esta web gracias a [Codepen.io](https://codepen.io/). Los **navegadores recomendados** son [Firefox](https://www.mozilla.org/es-ES/firefox/new/) o [Chrome](https://www.google.com/intl/es_es/chrome/). Se utilizarán sus herramientas para desarrolladores que se abren en la opción "Inspeccionar" del menú que aparece al pulsar con el botón derecho del ratón dentro de cualquier página web.
 
 Para crear la web localmente se recomienda usar [Visual Studio Code](https://code.visualstudio.com/) que trae soporte para [autocompletado de código](https://code.visualstudio.com/docs/languages/html). Para ver los cambios en vivo se recomienda usar la extensión [Live Preview](https://marketplace.visualstudio.com/items?itemName=ms-vscode.live-server).
 

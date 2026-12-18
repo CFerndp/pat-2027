@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Pirámide de testing</title>
+  <desc id="d">Tres niveles: muchos tests unitarios en la base, menos de integración en el centro y pocos E2E en la cima. Hacia arriba los tests son más lentos, frágiles y caros; hacia abajo, más rápidos y baratos.</desc>
+  <rect x="0" y="0" width="760" height="420" rx="16" fill="#ffffff"/>
+  <defs>
+    <marker id="punta" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+  </defs>
+
+  <!-- E2E (cima) -->
+  <polygon points="340,28 440,140 240,140" fill="#f4a3a3" stroke="#c0392b" stroke-width="2"/>
+  <text x="340" y="106" text-anchor="middle" font-size="20" font-weight="700" fill="#5c1a14">E2E</text>
+  <text x="340" y="127" text-anchor="middle" font-size="13" fill="#5c1a14">UI y API</text>
+
+  <!-- Integración (centro) -->
+  <polygon points="240,148 440,148 510,262 170,262" fill="#f7d58b" stroke="#b7860b" stroke-width="2"/>
+  <text x="340" y="203" text-anchor="middle" font-size="20" font-weight="700" fill="#4d3700">Integración</text>
+  <text x="340" y="226" text-anchor="middle" font-size="13" fill="#4d3700">varios componentes juntos</text>
+
+  <!-- Unitarios (base) -->
+  <polygon points="170,270 510,270 590,390 90,390" fill="#9fdcb0" stroke="#1e8449" stroke-width="2"/>
+  <text x="340" y="328" text-anchor="middle" font-size="20" font-weight="700" fill="#0f3d20">Unitarios</text>
+  <text x="340" y="351" text-anchor="middle" font-size="13" fill="#0f3d20">un componente aislado</text>
+
+  <!-- Herramientas del curso -->
+  <text x="20" y="88" font-size="12.5" fill="#333">Cypress, Playwright,</text>
+  <text x="20" y="104" font-size="12.5" fill="#333">TestRestTemplate</text>
+  <text x="20" y="200" font-size="12.5" fill="#333">@WebMvcTest,</text>
+  <text x="20" y="216" font-size="12.5" fill="#333">@DataJpaTest</text>
+  <text x="20" y="322" font-size="12.5" fill="#333">JUnit, Jasmine</text>
+  <line x1="150" y1="96" x2="262" y2="96" stroke="#999" stroke-dasharray="3 3"/>
+  <line x1="130" y1="208" x2="200" y2="208" stroke="#999" stroke-dasharray="3 3"/>
+  <line x1="122" y1="318" x2="140" y2="318" stroke="#999" stroke-dasharray="3 3"/>
+
+  <!-- Ejes -->
+  <line x1="615" y1="380" x2="615" y2="50" stroke="#555" stroke-width="2" marker-end="url(#punta)"/>
+  <text x="630" y="60" font-size="13" font-weight="700" fill="#333">Más lentos,</text>
+  <text x="630" y="76" font-size="13" font-weight="700" fill="#333">frágiles y caros</text>
+  <text x="630" y="362" font-size="13" font-weight="700" fill="#333">Más rápidos</text>
+  <text x="630" y="378" font-size="13" font-weight="700" fill="#333">y baratos</text>
+  <text x="630" y="208" font-size="12.5" fill="#555">Más tests</text>
+  <text x="630" y="224" font-size="12.5" fill="#555">hacia la base</text>
+</svg>

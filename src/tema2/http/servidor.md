@@ -5,10 +5,10 @@ En una comunicación HTTP, los servidores permanecen a la escucha de peticiones 
 
 1. Desde el terminal ejecuta:
    ```bash
-   nc -l -s 0.0.0.0 -p 8080
+   nc -l 8080
    ```
 
-1. En un navegador web abre o refresca [`http://localhost:8080`](http://localhost:8080) si estás usando **Docker**. En caso de usar **Codespaces** utiliza la URL que se indica al ejecutar el comando anterior en el terminal[^1].
+1. En un navegador web abre o refresca [`http://localhost:8080`](http://localhost:8080) si usas el terminal de tu ordenador. En caso de usar **Codespaces** utiliza la URL que se indica al ejecutar el comando anterior en el terminal[^1].
 
 1. Vuelve al terminal y comprueba que ha llegado la petición.
 
@@ -27,7 +27,7 @@ En una comunicación HTTP, los servidores permanecen a la escucha de peticiones 
    HTTP/1.0 200 OK
    Content-Type: text/plain
    Content-Length: 9
-   Content-Disposition: attachment; filename="respuesta.txt"
+   Content-Disposition: attachment; filename="response.txt"
 
    Respuesta
    ```
@@ -97,4 +97,4 @@ En una comunicación HTTP, los servidores permanecen a la escucha de peticiones 
 
    > **❓ Pregunta:** _Explica las diferencias en las peticiones recibidas con y sin `method="post"`._
 
-[^1]: Otra alternativa al Docker y el Codespace es [instalar Nmap](https://nmap.org/download) en tu propio ordenador. Una vez instalado, el comando a ejecutar desde el CMD de Windows es `ncat -l 8080` y desde el terminal de Mac/Linux `nc -l 8080`. En el navegador usarás [http://localhost:8080](http://localhost:8080).
+[^1]: Si no tienes `nc` en tu ordenador, otra alternativa es [instalar Nmap](https://nmap.org/download). Una vez instalado, el comando a ejecutar desde el CMD de Windows es `ncat -l 8080`. En el navegador usarás [http://localhost:8080](http://localhost:8080).

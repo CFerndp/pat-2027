@@ -6,7 +6,7 @@
 Los arrays son también objetos y pueden contener tipos primitivos y objetos mezclados en su interior:
 
 ```js
-const array = [1.2, true, {campo: 'a'}, [1, 2]];
+const array = [1.2, true, {field: 'a'}, [1, 2]];
 array[0] = '1er elemento modificado';
 array.push('elemento nuevo añadido al final');
 

@@ -6,24 +6,24 @@
 Para probar sólo las entidades y sus repositorios, se utiliza la anotación `@DataJpaTest` que automáticamente configura una BD en memoria cuyos datos se resetean en cada test.
 
 ```java
-@DataJpaTest class RepoOperacionTest {
-  @Autowired RepoOperacion repoOperacion;
+@DataJpaTest class OperationRepositoryTest {
+  @Autowired OperationRepository operationRepository;
 
   @Test void jpaTest() {
     // Given ...
-    Usuario usuario = new Usuario();
-    usuario.id = 1L;
-    Contador contador = new Contador();
-    contador.id = 200L;
-    Operacion operacion = new Operacion();
-    operacion.tipo = "creación";
-    operacion.fecha = Timestamp.from(Instant.now());
-    operacion.contador = contador;
-    operacion.usuario = usuario;
+    User user = new User();
+    user.id = 1L;
+    Counter counter = new Counter();
+    counter.id = 200L;
+    Operation operation = new Operation();
+    operation.type = "creación";
+    operation.date = Timestamp.from(Instant.now());
+    operation.counter = counter;
+    operation.user = user;
     // When ...
     DataIntegrityViolationException error = null;
     try { 
-      repoOperacion.save(operacion); 
+      operationRepository.save(operation); 
     } catch (DataIntegrityViolationException e) { error = e; }
     // Then ...
     assertNotNull(error);

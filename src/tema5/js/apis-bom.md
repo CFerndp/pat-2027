@@ -3,7 +3,7 @@
 
 ### <abbr title="Browser Object Model">BOM</abbr>
 
-Es la interfaz con el que JavaScript interacciona con el navegador. Está compuesto por [varias APIs](https://developer.mozilla.org/en-US/docs/Web/API/Window). Estas son algunas de ellas que puedes probar en la consola JavaScript del navegador:
+Es la interfaz con la que JavaScript interactúa con el **navegador**, más allá del documento: todo lo que cuelga del objeto [`window`](https://developer.mozilla.org/en-US/docs/Web/API/Window) salvo `document`. Empezamos por algunas APIs sencillas que puedes probar en la consola JavaScript del navegador, y en las páginas siguientes se ven las de [HTTP](apis-http.md), [almacenamiento](apis-almacenamiento.md) y [webcam](apis-webcam.md).
 
 #### URL ventana actual
 
