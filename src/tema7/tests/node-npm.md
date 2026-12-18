@@ -24,10 +24,15 @@ node --version     # v26.15.0
 npm --version      # 11.21.3
 ```
 
-Prueba a ejecutar JavaScript sin navegador:
+Prueba a ejecutar JavaScript sin navegador. Crea un fichero `hello.js` con este contenido:
+
+```js
+console.log('Hola desde Node', 2 + 3);
+```
+
+Y ejecútalo desde la terminal, en la misma carpeta:
 
 ```bash
-echo "console.log('Hola desde Node', 2 + 3)" > hello.js
 node hello.js      # Hola desde Node 5
 ```
 

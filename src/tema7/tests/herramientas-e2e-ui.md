@@ -49,7 +49,7 @@ Y las comprobaciones más habituales, todas con `await expect(...)`:
 
 #### El proyecto de tests
 
-Los tests E2E del proyecto MVC viven en `src/test/e2e`, que es un pequeño proyecto de npm:
+Los tests E2E se guardan dentro del proyecto MVC, en `src/test/e2e`, como un pequeño proyecto de npm independiente. [Descarga el proyecto inicial](./files/frontend-e2e.zip) y descomprímelo en `src/test/e2e` de tu proyecto MVC:
 
 ```text
 src/test/e2e/
@@ -58,8 +58,7 @@ src/test/e2e/
 ├── playwright.config.js  ← URL de la aplicación, navegadores...
 ├── .gitignore            ← node_modules/, test-results/, playwright-report/
 └── tests/
-    ├── contact.spec.js
-    └── stats.spec.js
+    └── (aquí irán tus *.spec.js)
 ```
 
 ```json
@@ -90,7 +89,8 @@ export default defineConfig({
   workers: 1,
   // En la CI se reintenta una vez para distinguir fallos reales de fallos puntuales
   retries: process.env.CI ? 1 : 0,
-  reporter: 'html',
+  // Resultado en la terminal + informe HTML que se abre con `npx playwright show-report`
+  reporter: [['list'], ['html', { open: 'never' }]],
   use: {
     // La aplicación MVC tiene que estar arrancada antes de lanzar los tests
     baseURL: process.env.BASE_URL ?? 'http://localhost:8080',
@@ -109,16 +109,15 @@ Para ejecutarlos, arranca el proyecto MVC y, en otra terminal:
 
 ```bash
 cd src/test/e2e
-npm install                          # descarga @playwright/test
-npx playwright install --with-deps   # descarga los navegadores (solo la primera vez)
-npx playwright test                  # ejecuta todos los tests en los 3 navegadores
-npx playwright test --project=chromium   # solo en Chromium, más rápido
-npx playwright test --ui             # interfaz gráfica: ver cada paso y repetir tests
-npx playwright show-report           # informe HTML del último resultado
+npm install                              # descarga @playwright/test
+npx playwright install chromium          # descarga Chromium (solo la primera vez)
+npx playwright test --project=chromium   # ejecuta los tests en Chromium
+npx playwright test --ui                 # interfaz gráfica: ver cada paso y repetir tests
+npx playwright show-report               # informe HTML del último resultado
 ```
 
 ```text
-$ npx playwright test --project=chromium --reporter=list
+$ npx playwright test --project=chromium
 Running 4 tests using 1 worker
 
   ✓  1 [chromium] › tests/contact.spec.js:8:3 › Formulario de contacto › al enviar datos correctos muestra feedback positivo
@@ -129,7 +128,9 @@ Running 4 tests using 1 worker
   4 passed
 ```
 
-> **❓ Ejercicio 1:** _Instala el proyecto `src/test/e2e` del proyecto MVC como se indica arriba. Crea en `tests/contact.spec.js` el test anterior, arranca el proyecto MVC en IntelliJ y ejecútalo con `npx playwright test --project=chromium`. Implementa un test adicional que valide el comportamiento cuando se introduce un email incorrecto._
+> 🔍 **Nota:** _Para probar también en Firefox y WebKit, descarga todos los navegadores con `npx playwright install` y ejecuta `npx playwright test` sin `--project`. En Linux, WebKit necesita librerías del sistema que se instalan con `npx playwright install --with-deps` (pide permisos de administrador y solo funciona en algunas distribuciones, como Ubuntu o Debian)._
+
+> **❓ Ejercicio 1:** _Descomprime el [proyecto inicial](./files/frontend-e2e.zip) en `src/test/e2e` de tu proyecto MVC (el del formulario de contacto de [Validaciones SSR](../../tema6/backend/spring-validaciones-ssr.md)) e instálalo como se indica arriba. Crea en `tests/contact.spec.js` el test anterior, arranca el proyecto MVC en IntelliJ y ejecútalo con `npx playwright test --project=chromium`. Implementa un test adicional que valide el comportamiento cuando se introduce un email incorrecto._
 
 > **❓ Ejercicio 2:** _[Descarga este frontend](./files/frontend.zip) que utiliza el API de contadores. Para desplegarlo junto al API, copia su contenido en el directorio de recursos estáticos del proyecto MVC. Arranca el proyecto MVC en IntelliJ, [abre](http://localhost:8080/index.html) dicha web en el navegador, inicia sesión con uno de los usuarios del API e interacciona con ella. Implementa un test de Playwright para probar alguna de sus funcionalidades._
 
