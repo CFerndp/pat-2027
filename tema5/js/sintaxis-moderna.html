@@ -227,7 +227,7 @@ Da error, porque <code>copy</code> es <code>const</code>.</li>
 </blockquote>
 <h4 id="módulos"><a class="header" href="#módulos">Módulos</a></h4>
 <p>Los ficheros JS cargados con <code>&lt;script type="module"&gt;</code> pueden <strong>exportar</strong> e <strong>importar</strong> funciones de otros ficheros, en lugar de compartir variables globales:</p>
-<pre><code class="language-js">// fichero contadores.js
+<pre><code class="language-js">// fichero counters.js
 export function increment(value) { return value + 1; }
 </code></pre>
 <pre><code class="language-html">&lt;script type="module"&gt;
@@ -235,6 +235,19 @@ export function increment(value) { return value + 1; }
   console.log(increment(1));
 &lt;/script&gt;
 </code></pre>
+<p>Los módulos tienen su propio ámbito y necesitan un servidor http: lo explicamos en <a href="apis.html#m%C3%B3dulos">cómo cargar JS</a>.</p>
+<h4 id="también-existe"><a class="header" href="#también-existe">También existe</a></h4>
+<p>No hace falta dominarlos, pero conviene saber que existen antes de programarlos a mano:</p>
+<div class="table-wrapper"><table><thead><tr><th>Qué</th><th>Ejemplo</th><th>Resultado</th></tr></thead><tbody>
+<tr><td><code>at()</code>: posición desde el final con negativos</td><td><code>[10, 20, 30].at(-1)</code></td><td><code>30</code></td></tr>
+<tr><td><code>toSorted()</code>: ordena sin modificar el original (también <code>toReversed()</code>)</td><td><code>[3, 1, 2].toSorted()</code></td><td><code>[1, 2, 3]</code></td></tr>
+<tr><td><code>findLast()</code>: el último que cumple la condición</td><td><code>[1, 5, 8, 3].findLast(n =&gt; n &gt; 4)</code></td><td><code>8</code></td></tr>
+<tr><td><code>Object.groupBy()</code>: agrupa por una clave</td><td><code>Object.groupBy(users, user =&gt; user.role)</code></td><td><code>{ admin: [...], user: [...] }</code></td></tr>
+<tr><td><code>structuredClone()</code>: copia en profundidad</td><td><code>structuredClone({ nested: { x: 1 } })</code></td><td>un objeto nuevo, también <code>nested</code></td></tr>
+<tr><td><code>Intl.NumberFormat</code>: números y monedas según el idioma</td><td><code>new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(12345.5)</code></td><td><code>'12.345,50 €'</code></td></tr>
+<tr><td><code>Intl.DateTimeFormat</code>: fechas según el idioma</td><td><code>new Intl.DateTimeFormat('es-ES', { dateStyle: 'long' }).format(new Date(2027, 0, 15))</code></td><td><code>'15 de enero de 2027'</code></td></tr>
+</tbody></table>
+</div>
 <blockquote>
 <p><strong>❓ Ejercicio:</strong> <em>En la consola JavaScript, reescribe esta función usando desestructuración en el parámetro, <code>??</code> y propagación: <code>function create(data) { const name = data.name !== undefined &amp;&amp; data.name !== null ? data.name : 'anónimo'; return Object.assign({}, data, {name: name, created: Date.now()}); }</code>.</em></p>
 </blockquote>

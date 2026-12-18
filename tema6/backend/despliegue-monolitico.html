@@ -186,6 +186,31 @@
 <p><strong>💡 Concepto:</strong> Un monolito no es un error de diseño: es más sencillo de desarrollar, probar, desplegar y depurar. Para la mayoría de aplicaciones nuevas, un <strong>monolito modular</strong> (bien dividido internamente en módulos) es el punto de partida recomendado, y se extraen microservicios solo cuando hay una necesidad clara.</p>
 </blockquote>
 <p><object type="image/svg+xml" data="./files/img/monolith.excalidraw.svg" width="100%"></object></p>
+<h4 id="desplegar-el-proyecto-mvc"><a class="header" href="#desplegar-el-proyecto-mvc">Desplegar el proyecto MVC</a></h4>
+<p>Una aplicación Spring Boot se despliega como un único <strong>jar ejecutable</strong>, que lleva dentro el código, todas sus librerías y el servidor web (<a href="jakarta.html">embebido</a>):</p>
+<ol>
+<li>
+<p>Se empaqueta con Maven (ejecuta también los tests):</p>
+<pre><code class="language-bash">./mvnw package
+</code></pre>
+<p>El resultado es <code>target/mvc-0.0.1-SNAPSHOT.jar</code> (el nombre sale del <code>artifactId</code> y la <code>version</code> del <code>pom.xml</code>).</p>
+</li>
+<li>
+<p>En el servidor solo hace falta Java 25 para arrancarlo:</p>
+<pre><code class="language-bash">java -jar target/mvc-0.0.1-SNAPSHOT.jar
+</code></pre>
+</li>
+<li>
+<p>La configuración de cada entorno no se toca dentro del jar: se pasa con <a href="spring-configuracion.html">variables de entorno</a>, que tienen prioridad sobre los ficheros de propiedades. Por ejemplo, para usar el perfil <code>prd</code> con su propio secreto JWT y puerto:</p>
+<pre><code class="language-bash">SPRING_PROFILES_ACTIVE=prd JWT_SECRET=un-secreto-aleatorio-de-al-menos-32-bytes SERVER_PORT=8081 \
+  java -jar target/mvc-0.0.1-SNAPSHOT.jar
+</code></pre>
+</li>
+</ol>
+<p>En la práctica, ese jar no se suele copiar a mano a un servidor: se sube a una plataforma como servicio (PaaS) como Heroku, Render, Fly.io, Azure App Service o Google Cloud Run, que lo arranca, le pasa las variables de entorno, reparte el tráfico entre sus réplicas y lo reinicia si falla (consultando su <a href="despliegue-monitorizacion-actuator.html">endpoint de salud</a>).</p>
+<blockquote>
+<p>🔍 <strong>Nota:</strong> <em>Por defecto, Tomcat atiende cada petición en un hilo del sistema operativo, y el número de hilos limita cuántas peticiones simultáneas puede esperar (por ejemplo, a la BD o a otro API). Con Java 21 o superior, <code>spring.threads.virtual.enabled=true</code> hace que use <strong>hilos virtuales</strong>, mucho más ligeros, y el mismo monolito aguanta muchas más peticiones concurrentes sin cambiar el código.</em></p>
+</blockquote>
 
                     </main>
 

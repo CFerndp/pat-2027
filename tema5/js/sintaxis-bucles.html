@@ -195,6 +195,19 @@ console.log(array);
 <blockquote>
 <p><strong>❓ Ejercicio 2:</strong> <em>Utilizando <code>continue</code> haz que el <code>for</code> anterior solo añada elementos a partir del número 5.</em></p>
 </blockquote>
+<p>Para recorrer los elementos de un array sin manejar índices, se usa <code>for...of</code>, o los métodos de los arrays que reciben una función:</p>
+<pre><code class="language-js">const fruits = ['manzana', 'pera', 'uva'];
+for (const fruit of fruits) {
+  console.log(fruit);
+}
+fruits.forEach((fruit, index) =&gt; console.log(index, fruit)); // ejecuta la función con cada elemento
+
+const doubled = [1, 2, 3, 4].map(n =&gt; n * 2);           // [2, 4, 6, 8]: un array nuevo transformado
+const even = [1, 2, 3, 4].filter(n =&gt; n % 2 === 0);     // [2, 4]: solo los que cumplen la condición
+</code></pre>
+<blockquote>
+<p>🔍 <strong>Nota:</strong> <em><code>break</code> y <code>continue</code> funcionan en <code>for</code> y <code>for...of</code>, pero no dentro de <code>forEach</code>, <code>map</code> o <code>filter</code>.</em></p>
+</blockquote>
 
                     </main>
 

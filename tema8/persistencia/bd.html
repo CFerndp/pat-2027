@@ -183,12 +183,13 @@
 <p>Dependiendo de la naturaleza de los datos y su aplicación, se utilizan diferentes tipos de bases de datos. Los dos principales son las relacionales y NoSQL.</p>
 <div class="table-wrapper"><table><thead><tr><th></th><th>Relacionales</th><th>NoSQL</th></tr></thead><tbody>
 <tr><td><strong>Datos</strong></td><td>Para guardar la información estructuradamente en tablas, filas y columnas predefinidas.</td><td>Permiten guardar datos heterogéneos sin una estructura fija predeterminada.</td></tr>
-<tr><td><strong>Reglas</strong></td><td>Permiten establecer restricciones y relaciones entre sus datos.</td><td>No se definen relaciones o restricciones en sus datos.</td></tr>
-<tr><td><a href="spring-data-transacciones.html"><strong>Transacciones</strong></a></td><td>Aseguran la integridad de sus datos durante las transacciones.</td><td>No aseguran totalmente la integridad. A cambio, son capaces de manejar grandes volúmenes de datos.</td></tr>
+<tr><td><strong>Reglas</strong></td><td>Permiten establecer restricciones y relaciones entre sus datos, que la propia BD hace cumplir.</td><td>En general no hay claves ajenas ni restricciones entre colecciones: es la aplicación la que mantiene la coherencia (salvo en las de grafos, cuyo modelo son precisamente las relaciones<sup class="footnote-reference" id="fr-4-1"><a href="#footnote-4">1</a></sup>).</td></tr>
+<tr><td><a href="spring-data-transacciones.html"><strong>Transacciones</strong></a></td><td>Aseguran la integridad de sus datos durante las transacciones.</td><td>Muchas priorizan la escalabilidad y la disponibilidad, y garantizan menos (por ejemplo, la atomicidad solo dentro de un documento). Otras sí tienen transacciones ACID, como MongoDB desde la versión 4.</td></tr>
 <tr><td><strong>Lenguaje</strong></td><td>Utilizan <a href="sql.html">SQL</a> para gestionar sus datos.</td><td>Cada proveedor define su propio lenguaje para interactuar con sus datos.</td></tr>
-<tr><td><strong>Ejemplos</strong></td><td>Oracle, PostgreSQL, MySQL, SQL Server.</td><td>MongoDB, Elasticsearch<sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">1</a></sup>, Redis<sup class="footnote-reference" id="fr-2-1"><a href="#footnote-2">2</a></sup>, Prometheus<sup class="footnote-reference" id="fr-3-1"><a href="#footnote-3">3</a></sup>, Neo4J<sup class="footnote-reference" id="fr-4-1"><a href="#footnote-4">4</a></sup>.</td></tr>
+<tr><td><strong>Ejemplos</strong></td><td>PostgreSQL, MySQL, Oracle, SQL Server.</td><td>MongoDB, Elasticsearch<sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">2</a></sup>, Redis/Valkey<sup class="footnote-reference" id="fr-2-1"><a href="#footnote-2">3</a></sup>, InfluxDB<sup class="footnote-reference" id="fr-3-1"><a href="#footnote-3">4</a></sup>, Neo4j<sup class="footnote-reference" id="fr-4-2"><a href="#footnote-4">1</a></sup>.</td></tr>
 </tbody></table>
 </div>
+<p>Hoy la frontera es menos nítida: <a href="https://www.postgresql.org/">PostgreSQL</a>, la opción relacional más habitual por defecto en proyectos nuevos, también guarda documentos JSON con el tipo <code>JSONB</code>, series temporales con la extensión TimescaleDB, o vectores con la extensión <a href="https://github.com/pgvector/pgvector">pgvector</a><sup class="footnote-reference" id="fr-5-1"><a href="#footnote-5">5</a></sup>. Por eso, muchas aplicaciones empiezan con una BD relacional y solo añaden una NoSQL cuando tienen una necesidad concreta.</p>
 <blockquote>
 <p><strong>🧠 Autoevaluación:</strong> Necesitas guardar pedidos con sus líneas y clientes, garantizando que un pedido nunca apunte a un cliente inexistente. ¿Qué tipo de BD encaja mejor?</p>
 <ul>
@@ -201,17 +202,20 @@ Series temporales</li>
 </ul>
 </blockquote>
 <hr>
-<ol class="footnote-definition"><li id="footnote-1">
+<ol class="footnote-definition"><li id="footnote-4">
+<p>Basada en grafos: guarda entidades (nodos) y las relaciones entre ellas como datos de primer nivel, para generar recomendaciones, optimizar flujos, detectar patrones o anomalías, etc. <a href="#fr-4-1">↩</a> <a href="#fr-4-2">↩2</a></p>
+</li>
+<li id="footnote-1">
 <p>Optimizada para búsquedas de texto en sus contenidos. <a href="#fr-1-1">↩</a></p>
 </li>
 <li id="footnote-2">
-<p>Base de datos de clave-valor, suelen usarse como cachés distribuidas guardando datos que previamente fueron costosos de recuperar de otras fuentes. <a href="#fr-2-1">↩</a></p>
+<p>Bases de datos de clave-valor en memoria, suelen usarse como cachés distribuidas guardando datos que previamente fueron costosos de recuperar de otras fuentes. <a href="https://valkey.io/">Valkey</a> es la alternativa de código abierto a Redis que mantiene la Linux Foundation. <a href="#fr-2-1">↩</a></p>
 </li>
 <li id="footnote-3">
-<p>Especializadas en guardar datos conteniendo una marca de tiempo, permiten analizar y visualizar el comportamiento con el tiempo de servidores, sensores, precios, clima, etc. <a href="#fr-3-1">↩</a></p>
+<p>Especializadas en guardar datos conteniendo una marca de tiempo (series temporales), permiten analizar y visualizar el comportamiento con el tiempo de servidores, sensores, precios, clima, etc. Otro ejemplo es TimescaleDB, sobre PostgreSQL. <a href="#fr-3-1">↩</a></p>
 </li>
-<li id="footnote-4">
-<p>Basada en grafos que representan relaciones entre entidades, para generar recomendaciones, optimizar flujos, detectar patrones o anomalías, etc. <a href="#fr-4-1">↩</a></p>
+<li id="footnote-5">
+<p>Las <strong>BD vectoriales</strong> guardan vectores numéricos (<em>embeddings</em>) que representan el significado de un texto o una imagen, y buscan los más parecidos a uno dado. Son la base de muchas aplicaciones de IA, por ejemplo para buscar los documentos que se pasan como contexto a un modelo de lenguaje (RAG). <a href="#fr-5-1">↩</a></p>
 </li>
 </ol>
                     </main>

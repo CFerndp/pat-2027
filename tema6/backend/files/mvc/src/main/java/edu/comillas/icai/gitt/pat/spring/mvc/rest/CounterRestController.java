@@ -18,14 +18,13 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 @RestController
 public class CounterRestController {
 
-    private final Map<String, CounterDto> counters = new HashMap<>();
+    private final Map<String, CounterDto> counters = new ConcurrentHashMap<>();
 
     @PostMapping("/api/counters/{name}")
     @ResponseStatus(HttpStatus.CREATED)
@@ -40,10 +39,10 @@ public class CounterRestController {
         if (result != null && result.hasErrors()) {
             throw new InvalidCounterException(result);
         }
-        if (counters.containsKey(newCounter.name())) {
+        // putIfAbsent comprueba e inserta en una sola operación atómica
+        if (counters.putIfAbsent(newCounter.name(), newCounter) != null) {
             throw new ResponseStatusException(HttpStatus.CONFLICT);
         }
-        counters.put(newCounter.name(), newCounter);
         return newCounter;
     }
 
@@ -57,9 +56,12 @@ public class CounterRestController {
 
     @PostMapping("/api/counters/{name}/increment/{increment}")
     public CounterDto increment(@PathVariable String name, @PathVariable Integer increment) {
-        CounterDto currentCounter = find(name);
-        CounterDto incrementedCounter = new CounterDto(name, currentCounter.total() + increment);
-        counters.put(name, incrementedCounter);
+        // computeIfPresent lee y actualiza en una sola operación atómica: no se pierden incrementos concurrentes
+        CounterDto incrementedCounter = counters.computeIfPresent(name,
+                (key, current) -> new CounterDto(key, current.total() + increment));
+        if (incrementedCounter == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
         return incrementedCounter;
     }
 
@@ -81,9 +83,10 @@ public class CounterRestController {
     }
 
     private CounterDto find(String name) {
-        if (!counters.containsKey(name)) {
+        CounterDto counter = counters.get(name);
+        if (counter == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
-        return counters.get(name);
+        return counter;
     }
 }

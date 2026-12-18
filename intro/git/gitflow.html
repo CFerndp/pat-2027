@@ -192,7 +192,7 @@
 <li>
 <p>Desde el terminal del Codespace anterior teclea:</p>
 <pre><code class="language-bash">cd /workspaces/ci-cd
-git checkout -b feat/add-body
+git switch -c feat/add-body
 </code></pre>
 </li>
 <li>
@@ -210,13 +210,13 @@ git push origin feat/add-body
 </li>
 <li>
 <p>Desde el terminal del Codespace teclea:</p>
-<pre><code class="language-bash">git checkout main
+<pre><code class="language-bash">git switch main
 git pull origin main
 </code></pre>
 </li>
 </ol>
 <blockquote>
-<p><strong>❓ Pregunta:</strong> <em>¿Para qué han valido los comandos <code>git checkout -b</code>, <code>git checkout</code> y <code>git pull</code>? ¿Cuáles son los beneficios de usar este flujo de trabajo en el contexto de un desarrollo colaborativo?</em></p>
+<p><strong>❓ Pregunta:</strong> <em>¿Para qué han valido los comandos <code>git switch -c</code>, <code>git switch</code> y <code>git pull</code>? ¿Cuáles son los beneficios de usar este flujo de trabajo en el contexto de un desarrollo colaborativo?</em></p>
 <details><summary><em>Diagrama de git y Gitflow</em></summary><br>
 <object type="image/svg+xml" data="./files/git.excalidraw.svg" width="100%"></object>
 </details>
@@ -259,9 +259,9 @@ En una rama nueva creada desde <code>main</code>, que se integra mediante una Pu
 <p>Así viaja un cambio desde que se pide hasta que llega a los clientes:</p>
 <ol>
 <li><strong>La tarea.</strong> En el gestor de tareas (Jira, GitHub Issues...) hay una tarea <code>PAT-12: añadir login</code>. La desarrolladora crea una rama con ese identificador desde <code>develop</code>:
-<pre><code class="language-bash">git checkout develop
+<pre><code class="language-bash">git switch develop
 git pull origin develop
-git checkout -b feature/PAT-12-login
+git switch -c feature/PAT-12-login
 </code></pre>
 </li>
 <li><strong>El trabajo.</strong> Hace commits pequeños con mensajes claros (<code>feat: add login form</code>) y los sube con <code>git push</code>.</li>

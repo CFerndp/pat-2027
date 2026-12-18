@@ -181,7 +181,7 @@
                         <h1 id="html"><a class="header" href="#html">HTML</a></h1>
 <h2 id="multimedia"><a class="header" href="#multimedia">Multimedia</a></h2>
 <h3 id="imagen"><a class="header" href="#imagen">Imagen</a></h3>
-<p>Realiza, de una en una, las siguientes modificaciones sobre la etiqueta <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img"><code>&lt;img&gt;</code></a> del siguiente HTML:</p>
+<p>Realiza, de una en una, las siguientes modificaciones sobre la etiqueta <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img"><code>&lt;img&gt;</code></a> del siguiente HTML:</p>
 <div class="codepen" data-prefill="{}" data-height="300" data-theme-id="light" data-default-tab="html,result" data-editable="true" style="opacity:0">
 <pre data-lang="html">&lt;body>
 &lt;p>
@@ -207,6 +207,8 @@ Texto antes &lt;img src="URL image (absoluta o relativa)"> Texto después
 <blockquote>
 <p><strong>❓ Pregunta:</strong> <em>¿Qué efecto tiene sobre la imagen el cambiar las dimensiones del elemento <code>img</code>?</em></p>
 </blockquote>
+<p>El atributo <code>alt</code> es, sobre todo, una cuestión de <strong>accesibilidad</strong>: es lo que leen los lectores de pantalla y lo que usan los buscadores para saber qué hay en la imagen. Debe describir lo que la imagen aporta ("Logotipo de Wikipedia"), no "imagen" o el nombre del fichero. Si la imagen es puramente decorativa, se pone <code>alt=""</code> (vacío) para que el lector de pantalla la salte; omitir el atributo es un error.</p>
+<p>Indicar <code>width</code> y <code>height</code> también tiene una ventaja aunque luego CSS cambie el tamaño: el navegador conoce la <strong>proporción</strong> de la imagen antes de descargarla y le reserva el hueco, así el texto no "salta" cuando la imagen termina de cargar.</p>
 
                     </main>
 

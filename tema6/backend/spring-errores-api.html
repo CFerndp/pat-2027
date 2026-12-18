@@ -220,16 +220,17 @@ public List&lt;FieldErrorDto&gt; invalidCounter(InvalidCounterException ex) {
 </code></pre>
 </li>
 <li>
-<p>Añade esta clase para controlar globalmente todos los errores de tipo <code>ResponseStatusException</code>:</p>
+<p>Añade esta clase para controlar globalmente todos los errores de tipo <code>ResponseStatusException</code>. La propia excepción ya trae el cuerpo de error en formato <a href="#problemdetail"><code>ProblemDetail</code></a> (<code>ex.getBody()</code>), con su código de estado:</p>
 <pre><code class="language-java">@ControllerAdvice
 public class GlobalExceptionHandler {
   @ResponseBody
   @ExceptionHandler(ResponseStatusException.class)
-  public ResponseEntity handleStatusException(ResponseStatusException ex) {
-    return new ResponseEntity&lt;&gt;(ex.getStatusCode());
+  public ProblemDetail handleStatusException(ResponseStatusException ex) {
+    return ex.getBody();
   }
 }
 </code></pre>
+<p>Por ejemplo, un contador que no existe responde <code>404</code> con <code>Content-Type: application/problem+json</code> y el cuerpo <code>{"status":404,"title":"Not Found"}</code>.</p>
 </li>
 </ol>
 <blockquote>
@@ -257,14 +258,22 @@ public ProblemDetail invalidCounter(InvalidCounterException ex) {
   return problem;
 }
 </code></pre>
-<p>Y su respuesta:</p>
+<p>Y su respuesta a <code>POST /api/counters</code> con <code>{"name": "", "total": 0}</code> (<code>Content-Type: application/problem+json</code>):</p>
 <pre><code class="language-json">{
-  "title": "Contador incorrecto",
-  "status": 400,
   "detail": "Hay campos incorrectos en el contador",
+  "status": 400,
+  "title": "Contador incorrecto",
   "errors": [ { "error": "must not be blank", "field": "name", "rejectedValue": "" } ]
 }
 </code></pre>
+<p>Los campos que no se rellenan no se envían: <code>type</code> vale por defecto <code>about:blank</code> (el error no tiene una página que lo documente) y se omite, igual que <code>instance</code>.</p>
+<p>Los errores que genera el propio Spring MVC (una URL que no existe, un método no soportado...) se pueden devolver en el mismo formato con esta propiedad:</p>
+<pre><code class="language-properties">spring.mvc.problemdetails.enabled=true
+</code></pre>
+<p>Con ella, <code>PUT /api/counters</code> responde <code>405</code> con <code>{"detail":"Method 'PUT' is not supported.","status":405,"title":"Method Not Allowed"}</code>, y una URL inexistente <code>404</code> con <code>{"detail":"No static resource api/nope.","status":404,"title":"Not Found"}</code>, en lugar del JSON propio de Spring Boot (<code>timestamp</code>, <code>status</code>, <code>error</code>, <code>path</code>).</p>
+<blockquote>
+<p>🔍 <strong>Nota:</strong> <em>Esa propiedad afecta a toda la aplicación: las URL inexistentes también devuelven JSON al navegador, en lugar de la <a href="spring-errores-ssr.html">página de error SSR</a> <code>error/404.html</code>. Por eso el proyecto MVC, que tiene las dos partes, no la activa.</em></p>
+</blockquote>
 <blockquote>
 <p><strong>🧠 Autoevaluación:</strong> ¿Qué ventaja tiene devolver los errores en formato ProblemDetail?</p>
 <ul>
@@ -277,7 +286,7 @@ Evita que se produzcan errores en el servidor.</li>
 </ul>
 </blockquote>
 <blockquote>
-<p><strong>❓ Ejercicio 4:</strong> <em>Cambia <code>invalidCounter</code> y <code>GlobalExceptionHandler</code> para que devuelvan <code>ProblemDetail</code> (en el segundo, <code>ResponseStatusException</code> ya tiene uno: <code>ex.getBody()</code>). Comprueba con Postman que el <code>Content-Type</code> de las respuestas de error es <code>application/problem+json</code>.</em></p>
+<p><strong>❓ Ejercicio 4:</strong> <em>Cambia <code>invalidCounter</code> para que devuelva <code>ProblemDetail</code>. Comprueba con Postman que el <code>Content-Type</code> de todas las respuestas de error del API de contadores (<code>400</code>, <code>404</code> y <code>409</code>) es <code>application/problem+json</code>. Después, activa <code>spring.mvc.problemdetails.enabled=true</code> y compara la respuesta a <code>PUT /api/counters</code> (<code>405</code>) y a una URL inexistente con y sin la propiedad.</em></p>
 </blockquote>
 
                     </main>

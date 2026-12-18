@@ -185,12 +185,12 @@
 <p>Hay 3 formas de escuchar eventos sobre un elemento HTML, todas ellas pasando una función JavaScript que recibirá los datos del evento cuando se produzca:</p>
 <ol>
 <li>
-<p>Indicando dicha función en el HTML del elemento, en el atributo asociado al evento:</p>
+<p>(Forma antigua) Indicando dicha función en el HTML del elemento, en el atributo asociado al evento:</p>
 <pre><code class="language-html">&lt;button id="button" type="button" onclick="clickedMe()"&gt;Botón&lt;/button&gt;
 </code></pre>
 </li>
 <li>
-<p>O, asignándola a ese atributo pero utilizando el API del DOM:</p>
+<p>(Forma antigua) O, asignándola a ese atributo pero utilizando el API del DOM:</p>
 <pre><code class="language-js">const button = document.getElementById('button');
 const clickedMe = (event) =&gt; button.textContent = `Click nº ${event.detail}`;
 button.onclick = clickedMe;
@@ -200,8 +200,12 @@ button.onclick = clickedMe;
 <p>O, utilizando la función <code>addEventListener</code> sobre el elemento del DOM:</p>
 <pre><code class="language-js">button.addEventListener('click', clickedMe);
 </code></pre>
+<p>Admite un tercer parámetro con opciones; por ejemplo, <code>{ once: true }</code> quita el <em>listener</em> automáticamente tras la primera ejecución: <code>button.addEventListener('click', clickedMe, { once: true })</code>.</p>
 </li>
 </ol>
+<blockquote>
+<p><strong>💡 Concepto:</strong> Usa siempre <code>addEventListener</code>. Permite registrar varios <em>listeners</em> para el mismo evento (asignar <code>onclick</code> sustituye al anterior), separa el HTML del JavaScript y funciona con <a href="apis.html#m%C3%B3dulos">módulos</a>, donde las funciones no son globales y el HTML no puede llamarlas desde <code>onclick="..."</code>. Las dos primeras formas las verás en código antiguo.</p>
+</blockquote>
 <blockquote>
 <p><strong>❓ Ejercicio 1:</strong> <em>Utilizando la consola JavaScript del navegador, haz que al pulsar sobre el título "Registro" de esta página, se ejecute la función <code>clickedMe</code> anterior.</em></p>
 </blockquote>

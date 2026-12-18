@@ -187,11 +187,11 @@
 <p>La librería <a href="https://springdoc.org/">springdoc</a> genera la descripción OpenAPI a partir del propio código de los controladores, y la publica junto con una web interactiva (Swagger UI) para probar el API.</p>
 <ol>
 <li>
-<p>Añade esta dependencia al proyecto MVC:</p>
+<p>Añade esta dependencia al proyecto MVC. Lleva <code>&lt;version&gt;</code> porque Spring Boot no la gestiona (ver <a href="maven.html">Maven</a>):</p>
 <pre><code class="language-xml">&lt;dependency&gt;
   &lt;groupId&gt;org.springdoc&lt;/groupId&gt;
   &lt;artifactId&gt;springdoc-openapi-starter-webmvc-ui&lt;/artifactId&gt;
-  &lt;version&gt;3.2.1&lt;/version&gt;
+  &lt;version&gt;3.3.0&lt;/version&gt;
 &lt;/dependency&gt;
 </code></pre>
 </li>
@@ -199,7 +199,7 @@
 <p>Arranca la aplicación y abre:</p>
 <ul>
 <li><a href="http://localhost:8080/v3/api-docs"><code>/v3/api-docs</code></a>: la descripción OpenAPI en JSON.</li>
-<li><a href="http://localhost:8080/swagger-ui/index.html"><code>/swagger-ui/index.html</code></a>: la documentación interactiva.</li>
+<li><a href="http://localhost:8080/swagger-ui.html"><code>/swagger-ui.html</code></a>: la documentación interactiva (redirige a <code>/swagger-ui/index.html</code>).</li>
 </ul>
 </li>
 <li>

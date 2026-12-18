@@ -180,8 +180,8 @@
                     <main>
                         <h1 id="html"><a class="header" href="#html">HTML</a></h1>
 <h2 id="vulnerabilidades"><a class="header" href="#vulnerabilidades">Vulnerabilidades</a></h2>
-<p><strong>HTML Injection</strong> consiste en introducir código HTML malicioso en un formulario o parámetro de la URL que luego será utilizado como contenido en la propia web<sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">1</a></sup>. El código malicioso puede consistir en añadir código HTML/JavaScript<sup class="footnote-reference" id="fr-2-1"><a href="#footnote-2">2</a></sup> para robar las cookies de sesión. Otro uso malicioso, que no usa JavaScript, es inyectar un <code>iframe</code>, que simula la página de sesión caducada de una web legítima, para que la víctima introduzca nuevamente sus credenciales (que llegarán al servidor del atacante en el que está alojada).</p>
-<p>A continuación vamos a demostrar la vulnerabilidad en una página que procesa el envío de un formulario<sup class="footnote-reference" id="fr-3-1"><a href="#footnote-3">3</a></sup>:</p>
+<p><strong>HTML Injection</strong> consiste en introducir código HTML malicioso en un formulario o parámetro de la URL que luego será utilizado como contenido en la propia web<sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">1</a></sup>. Cuando lo inyectado es JavaScript<sup class="footnote-reference" id="fr-2-1"><a href="#footnote-2">2</a></sup> se llama <strong>XSS</strong> (<em>Cross-Site Scripting</em>): el script se ejecuta en el navegador de la víctima con los permisos de la web legítima y puede, por ejemplo, robar sus cookies de sesión. Otro uso malicioso, que no necesita JavaScript, es inyectar un <code>iframe</code> que simula la página de "sesión caducada" de la web legítima para que la víctima vuelva a escribir sus credenciales, que llegarán al servidor del atacante (es un tipo de <em>phishing</em>)<sup class="footnote-reference" id="fr-4-1"><a href="#footnote-4">3</a></sup>.</p>
+<p>A continuación vamos a demostrar la vulnerabilidad en una página que procesa el envío de un formulario<sup class="footnote-reference" id="fr-3-1"><a href="#footnote-3">4</a></sup>:</p>
 <iframe src="./files/form-xss.html" width="100%" height="165" style="background:white;"></iframe>
 <ol>
 <li>Envía un comentario normal.</li>
@@ -197,12 +197,23 @@
 <blockquote>
 <p><strong>❓ Pregunta:</strong> <em>¿Con qué cosa que ya hemos visto se podría arreglar esta vulnerabilidad?</em></p>
 </blockquote>
+<details><summary>Defensas actuales (mira después de responder)</summary>
+<p>Las defensas actuales se combinan entre sí:</p>
+<ul>
+<li><strong>Escapar</strong> siempre el contenido que viene del usuario al generar el HTML (los motores de plantillas como Thymeleaf lo hacen por defecto) y, en JavaScript, insertarlo con <code>textContent</code> en lugar de <code>innerHTML</code> (lo veremos en el tema de JavaScript).</li>
+<li>La cabecera HTTP <strong><code>Content-Security-Policy</code></strong> (CSP), que indica al navegador de qué orígenes puede cargar scripts, marcos, etc., y bloquea los scripts en línea como el <code>onerror</code> anterior.</li>
+<li>El atributo <strong><code>sandbox</code></strong> en los <code>iframe</code> que muestran contenido de terceros.</li>
+</ul>
+</details>
 <hr>
 <ol class="footnote-definition"><li id="footnote-1">
 <p>Para que eso ocurra la aplicación web debe almacenar el contenido malicioso del atacante y/o servirlo a otros usuarios víctimas. <a href="#fr-1-1">↩</a></p>
 </li>
 <li id="footnote-2">
 <p>Usando los eventos de un elemento HTML o insertando una sección <code>&lt;script&gt;</code>. <a href="#fr-2-1">↩</a></p>
+</li>
+<li id="footnote-4">
+<p>No hay que confundirlo con el <em>clickjacking</em>, en el que el atacante carga la web legítima en un <code>iframe</code> transparente encima de su propia página para que la víctima pulse en ella sin saberlo. Contra el <em>clickjacking</em> se usa la cabecera <code>Content-Security-Policy: frame-ancestors</code>, que vimos en el apartado de marcos. <a href="#fr-4-1">↩</a></p>
 </li>
 <li id="footnote-3">
 <p>El ejemplo usa una web estática que no es capaz de almacenar datos ni utiliza credenciales para su acceso, por lo que no se produce ningún riesgo. Un uso práctico de la vulnerabilidad requiere de una aplicación web real (bancos, foros, redes sociales, etc.). <a href="#fr-3-1">↩</a></p>

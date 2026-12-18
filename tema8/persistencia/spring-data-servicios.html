@@ -200,8 +200,8 @@
 </ul>
 <p>Para el caso del API de contadores, si quisiéramos registrar las operaciones realizadas, necesitaríamos: ❶ saber quién hace la operación (entidad <code>User</code>), ❷ realizar la operación (entidad <code>Counter</code>), ❸ registrar la operación (entidad <code>Operation</code>). Por ejemplo, un método del servicio que <strong>reinicia</strong> un contador a cero quedaría así; cada paso usa un repositorio distinto:</p>
 <pre><code class="language-java">public Counter reset(String name, User user) {    // ❶ el usuario ya viene autenticado
-  Counter counter = counterRepository.findByName(name);       // ❷ leer el contador...
-  if (counter == null) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+  Counter counter = counterRepository.findByName(name)        // ❷ leer el contador...
+      .orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.NOT_FOUND));
   counter.total = 0L;
   counterRepository.save(counter);                                 //    ...y guardarlo modificado
 
@@ -209,7 +209,7 @@
   operation.counterId = counter.id;
   operation.userId = user.id;
   operation.type = "RESET";
-  operation.date = Timestamp.from(Instant.now());
+  operation.date = Instant.now();
   operationRepository.save(operation);
   return counter;
 }

@@ -10,7 +10,7 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @DataJpaTest
 class JdbcTemplateTest {
@@ -29,13 +29,7 @@ class JdbcTemplateTest {
     @Test void protectedCodeSqlInjectionTest() {
         String parameterizedSql = "SELECT * FROM USERS WHERE CREDENTIALS = ?";
 
-        EmptyResultDataAccessException userNotFoundError = null;
-        Map<String, Object> authenticatedUser = null;
-        try {
-            authenticatedUser = jdbc.queryForMap(parameterizedSql, maliciousUserCredentials);
-        } catch (EmptyResultDataAccessException e) { userNotFoundError = e; }
-
-        assertNull(authenticatedUser);
-        assertNotNull(userNotFoundError);
+        assertThrows(EmptyResultDataAccessException.class,
+                () -> jdbc.queryForMap(parameterizedSql, maliciousUserCredentials));
     }
 }

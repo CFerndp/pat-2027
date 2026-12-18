@@ -198,7 +198,7 @@ public record CreateCounterRequest(String name, Long total) { }
 </code></pre>
 <pre><code class="language-java">// Salida: lo que el cliente PUEDE ver
 public record CounterResponse(String name, Long total) {
-  public static CounterResponse de(Counter counter) {
+  public static CounterResponse from(Counter counter) {
     return new CounterResponse(counter.name(), counter.total());
   }
 }
@@ -217,18 +217,18 @@ public record CounterResponse(String name, Long total) {
       "anonymous",          // lo decide el servidor, no el cliente
       Instant.now());
     counters.put(counter.name(), counter);
-    return CounterResponse.de(counter);
+    return CounterResponse.from(counter);
   }
 
   @GetMapping("/api/v2/counters/{name}")
   public CounterResponse read(@PathVariable String name) {
-    return CounterResponse.de(counters.get(name));
+    return CounterResponse.from(counters.get(name));
   }
 }
 </code></pre>
 </li>
 </ol>
-<p>El mapeo se ha puesto en un método estático del DTO de salida (<code>CounterResponse.de</code>), así queda en un único sitio y es fácil de encontrar.</p>
+<p>El mapeo se ha puesto en un método estático del DTO de salida (<code>CounterResponse.from</code>), así queda en un único sitio y es fácil de encontrar.</p>
 <blockquote>
 <p>🔍 <strong>Nota:</strong> <em>Como el DTO de entrada define qué acepta el API, también es donde se declara <strong>qué valores son válidos</strong> (nombre obligatorio, total no negativo...). Lo verás en <a href="spring-validaciones-api.html">Validaciones</a>.</em></p>
 </blockquote>

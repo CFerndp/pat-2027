@@ -1,63 +1,74 @@
 package edu.comillas.icai.gitt.pat.spring.mvc.rest;
 
 import edu.comillas.icai.gitt.pat.spring.mvc.security.LoginController;
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.resttestclient.TestRestTemplate;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
+import org.springframework.test.web.servlet.client.RestTestClient;
 
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT)
+// RANDOM_PORT: arranca el servidor en un puerto libre, así el test no choca con otra aplicación en el 8080
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@AutoConfigureRestTestClient
 class CounterRestControllerE2ETest {
 
-    private final TestRestTemplate restTemplate = new TestRestTemplate();
-    private final HttpHeaders headers = new HttpHeaders();
+    @Autowired
+    private RestTestClient client;   // ya apunta a http://localhost:<puerto aleatorio>
+
+    private String token;
 
     @BeforeEach
-    public void login() {
-        LoginController.Token token = restTemplate.postForObject(
-                "http://localhost:8080/api/login",
-                new LoginController.Credentials("admin", "password"),
-                LoginController.Token.class);
-        headers.setBearerAuth(token.token());
-        headers.setContentType(MediaType.APPLICATION_JSON);
+    void login() {
+        token = client.post().uri("/api/login")
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(new LoginController.Credentials("admin", "password"))
+                .exchange()
+                .expectStatus().isOk()
+                .expectBody(LoginController.Token.class)
+                .returnResult().getResponseBody().token();
     }
 
     @Test
-    public void existingCounterTest() {
+    void existingCounterTest() {
         // Given ...
         String counter = "{\"name\":\"visits\",\"total\":0}";
-        restTemplate.exchange(
-                "http://localhost:8080/api/counters", HttpMethod.POST,
-                new HttpEntity<>(counter, headers), String.class);
+        client.post().uri("/api/counters")
+                .headers(headers -> headers.setBearerAuth(token))
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(counter)
+                .exchange();
         // When ...
-        ResponseEntity<String> response = restTemplate.exchange(
-                "http://localhost:8080/api/counters/visits",
-                HttpMethod.GET, new HttpEntity<>(headers), String.class);
+        client.get().uri("/api/counters/visits")
+                .headers(headers -> headers.setBearerAuth(token))
+                .exchange()
         // Then ...
-        Assertions.assertEquals(HttpStatus.OK, response.getStatusCode());
-        Assertions.assertEquals(counter, response.getBody());
+                .expectStatus().isOk()
+                .expectBody().json(counter);
     }
 
     @Test
-    public void nonExistingCounterTest() {
-        ResponseEntity<Void> response = restTemplate.exchange(
-                "http://localhost:8080/api/counters/does-not-exist",
-                HttpMethod.GET, new HttpEntity<>(headers), Void.class);
-        Assertions.assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
+    void nonExistingCounterTest() {
+        client.get().uri("/api/counters/does-not-exist")
+                .headers(headers -> headers.setBearerAuth(token))
+                .exchange()
+                .expectStatus().isNotFound();
     }
 
     @Test
-    public void noTokenTest() {
-        ResponseEntity<Void> response = restTemplate.exchange(
-                "http://localhost:8080/api/counters/visits",
-                HttpMethod.GET, HttpEntity.EMPTY, Void.class);
-        Assertions.assertEquals(HttpStatus.UNAUTHORIZED, response.getStatusCode());
+    void noTokenTest() {
+        client.get().uri("/api/counters/visits")
+                .exchange()
+                .expectStatus().isUnauthorized();
+    }
+
+    @Test
+    void wrongPasswordTest() {
+        client.post().uri("/api/login")
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(new LoginController.Credentials("admin", "wrong"))
+                .exchange()
+                .expectStatus().isUnauthorized();
     }
 }

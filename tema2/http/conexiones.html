@@ -186,8 +186,9 @@
 <p>Desde el terminal teclea:</p>
 <pre><code class="language-bash">telnet httpbin.org 80
 </code></pre>
-<p>y cuando se conecte pega este contenido (las <strong>2</strong> líneas)<sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">1</a></sup>:</p>
+<p>y cuando se conecte pega este contenido (las <strong>3</strong> líneas)<sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">1</a></sup>:</p>
 <pre><code class="language-http">HEAD /html HTTP/1.0
+Host: httpbin.org
 
 </code></pre>
 <blockquote>
@@ -195,21 +196,21 @@
 </blockquote>
 </li>
 <li>
-<p>El servidor contesta con un <code>OK</code> y unas cabeceras de respuesta sin cuerpo. Vuelve a hacer el <strong>paso 1</strong> pero esta vez pon <code>HTTP/1.1</code>.</p>
+<p>El servidor contesta con un <code>OK</code> y unas cabeceras de respuesta sin cuerpo. Vuelve a hacer el <strong>paso 1</strong> pero esta vez pon <code>HTTP/1.1</code> y quita la línea <code>Host</code>.</p>
 </li>
 <li>
-<p>La respuesta esta vez es <code>Bad Request</code> porque esta versión obliga a enviar la cabecera <code>Host</code><sup class="footnote-reference" id="fr-2-1"><a href="#footnote-2">2</a></sup>. Repite el <strong>paso 1</strong> con esta petición:</p>
+<p>La respuesta esta vez es <code>Bad Request</code> porque esta versión obliga a enviar la cabecera <code>Host</code><sup class="footnote-reference" id="fr-2-1"><a href="#footnote-2">2</a></sup> (HTTP/1.0 no la exigía, pero hoy muchos servidores, como <code>httpbin.org</code>, también la piden en 1.0). Repite el <strong>paso 1</strong> con esta petición:</p>
 <pre><code class="language-http">HEAD /html HTTP/1.1
 Host: httpbin.org
 
 </code></pre>
-<p>El servidor responde <code>OK</code> pero ahora el comando <code>telnet</code> no termina, continúa conectado. En HTTP 1.0 la conexión la cierra el servidor inmediatamente tras enviar la respuesta (ver <code>Connection: close</code> de esa respuesta), mientras que en HTTP 1.1 se mantiene abierta (ver <code>Connection: keep-alive</code> de esa respuesta) a la espera de nuevas peticiones.</p>
+<p>El servidor responde <code>OK</code> pero ahora el comando <code>telnet</code> no termina, continúa conectado. En HTTP 1.0 la conexión la cierra el servidor inmediatamente tras enviar la respuesta (ver <code>Connection: close</code> de esa respuesta), mientras que en HTTP 1.1 se mantiene abierta por defecto (no hace falta ninguna cabecera) a la espera de nuevas peticiones.</p>
 <blockquote>
-<p>🔍 <strong>Nota:</strong> <em>Si esperamos unos segundos más, el comando <code>telnet</code> termina porque la conexión la cierra el servidor. Por un lado, las conexiones TCP son costosas de establecer por lo que interesa mantenerlas abiertas si seguidamente se va a hacer otra petición. Pero por otro lado, mantener una conexión consume recursos del servidor que no puede malgastar con un cliente que no envía datos.</em></p>
+<p>🔍 <strong>Nota:</strong> <em>Si esperamos un rato, el comando <code>telnet</code> termina porque la conexión la cierra el servidor. Por un lado, las conexiones TCP son costosas de establecer por lo que interesa mantenerlas abiertas si seguidamente se va a hacer otra petición. Pero por otro lado, mantener una conexión consume recursos del servidor que no puede malgastar con un cliente que no envía datos.</em></p>
 </blockquote>
 </li>
 <li>
-<p>Para saber cuál es el timeout por defecto del servidor, espera a que acabe este comando:</p>
+<p>Para saber cuál es el timeout por defecto del servidor, ejecuta este comando, pega la petición del <strong>paso 3</strong> y espera a que acabe:</p>
 <pre><code class="language-bash">time telnet httpbin.org 80
 </code></pre>
 <blockquote>
@@ -220,7 +221,7 @@ Host: httpbin.org
 <p>Hasta ahora hemos usado el puerto TCP 80 que es el de por defecto para conexiones HTTP. El puerto por defecto para conexiones seguras es 443. Repite el <strong>paso 1</strong> usando ese puerto.</p>
 </li>
 <li>
-<p>El servidor nos responde con error porque espera que enviemos los mensajes de negociación de TLS para cifrar la comunicación antes de enviar nada. Repite el <strong>paso 1</strong> usando <code>openssl</code> en lugar de <code>telnet</code><sup class="footnote-reference" id="fr-3-1"><a href="#footnote-3">3</a></sup>:</p>
+<p>El servidor cierra la conexión sin responder porque espera que enviemos los mensajes de negociación de TLS para cifrar la comunicación antes de enviar nada. Repite el <strong>paso 1</strong> usando <code>openssl</code> en lugar de <code>telnet</code><sup class="footnote-reference" id="fr-3-1"><a href="#footnote-3">3</a></sup>:</p>
 <pre><code class="language-bash">openssl s_client -state -connect httpbin.org:443
 </code></pre>
 <blockquote>

@@ -223,6 +223,13 @@ Solo si tiene más de mil usuarios.</li>
 </div>
 <p>Una <strong>traza</strong> es el recorrido completo de una petición, y se compone de <strong>spans</strong>: cada uno es un paso (una llamada HTTP, una consulta a la BD…) con su inicio, su duración y el span que lo originó. Para seguir una petición entre microservicios, cada uno reenvía al siguiente un identificador de traza en la cabecera HTTP <code>traceparent</code><sup class="footnote-reference" id="fr-4-1"><a href="#footnote-4">4</a></sup>. Así, aunque una petición atraviese cinco servicios, se puede ver entera en una sola línea de tiempo.</p>
 <p>El flujo habitual es: la aplicación se instrumenta con una librería o un agente de OpenTelemetry (en Java, sin cambiar el código), envía sus datos a un <strong>collector</strong>, y este los reparte a las herramientas de almacenamiento y visualización (Jaeger para trazas, Prometheus para métricas, ELK para logs, o servicios en la nube).</p>
+<p>En Spring Boot, las métricas y trazas se generan con <a href="https://micrometer.io/">Micrometer</a>, que ya está incluido en <a href="despliegue-monitorizacion-actuator.html">Actuator</a>, y se envían en formato OpenTelemetry añadiendo una dependencia:</p>
+<pre><code class="language-xml">&lt;dependency&gt;
+  &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+  &lt;artifactId&gt;spring-boot-starter-opentelemetry&lt;/artifactId&gt;
+&lt;/dependency&gt;
+</code></pre>
+<p>Por defecto envía los datos a un collector en <code>http://localhost:4318</code>. Si en lugar de eso se quiere que Prometheus lea directamente las métricas de la aplicación, se añade la dependencia <code>io.micrometer:micrometer-registry-prometheus</code> y Actuator publica el endpoint <code>/actuator/prometheus</code> con todas las métricas en el formato de texto de Prometheus (por ejemplo, <code>http_server_requests_seconds_count{method="POST",status="200",uri="/api/login"} 1</code>).</p>
 <blockquote>
 <p><strong>🧠 Autoevaluación:</strong> Un usuario se queja de que una petición tarda 3 segundos. La petición pasa por tres microservicios y una BD. ¿Qué señal te ayuda a encontrar dónde se pierde el tiempo?</p>
 <ul>
@@ -248,7 +255,7 @@ Se puede cambiar la herramienta que almacena y muestra los datos sin modificar l
 </blockquote>
 <hr>
 <ol class="footnote-definition"><li id="footnote-1">
-<p>Por ejemplo, mediante el uso de <a href="https://www.elastic.co/es/what-is/elk-stack">ELK</a>. <a href="#fr-1-1">↩</a></p>
+<p>Por ejemplo, mediante el uso de <a href="https://www.elastic.co/es/elastic-stack/">ELK</a>. <a href="#fr-1-1">↩</a></p>
 </li>
 <li id="footnote-2">
 <p>Por ejemplo, mediante el uso de <a href="https://prometheus.io/">Prometheus</a>. <a href="#fr-2-1">↩</a></p>

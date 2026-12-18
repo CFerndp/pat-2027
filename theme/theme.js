@@ -32,7 +32,7 @@
 
   // Add Codepen.io fill embeds script
   const script = document.createElement('script');
-  script.src = "https://static.codepen.io/assets/embed/ei.js";
+  script.src = "https://public.codepenassets.com/embed/index.js";
   document.body.appendChild(script);
 
 

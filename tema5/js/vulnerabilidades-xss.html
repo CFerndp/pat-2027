@@ -194,11 +194,15 @@
 </blockquote>
 <p>Para prevenir el XSS:</p>
 <ol>
-<li>Usar <a href="../../tema5/js/apis-dom-creacion.html#innerHTML"><code>textContent</code></a> para escapar el contenido introducido por los usuarios antes de mostrarlo.</li>
+<li>Usar <a href="../../tema5/js/apis-dom-creacion.html#innerHTML"><code>textContent</code></a> en lugar de <code>innerHTML</code> para mostrar el contenido introducido por los usuarios: lo trata como texto, nunca como HTML.</li>
 <li>No utilizar el <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval"><code>eval</code></a> de JavaScript.</li>
 <li>Configurar las cookies de sesión para que sean <a href="../../tema2/http/cookies.html#httponly"><code>HttpOnly</code></a>, de modo que no estarán presentes en el <code>document.cookie</code>.</li>
 <li>Nunca guardar credenciales en el <a href="../../tema5/js/apis-almacenamiento-webstorage.html">Web Storage</a>.</li>
+<li>Enviar desde el servidor la cabecera <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP"><code>Content-Security-Policy</code></a> (CSP), que indica al navegador de dónde puede cargar scripts. Por ejemplo, <code>Content-Security-Policy: script-src 'self'</code> solo permite los ficheros JS del propio origen y bloquea los scripts y atributos <code>onerror="..."</code> escritos dentro del HTML, como el del ejemplo anterior. Otro motivo para usar <code>addEventListener</code> en ficheros <code>.js</code>.</li>
 </ol>
+<blockquote>
+<p>🔍 <strong>Nota:</strong> <em>Los navegadores están incorporando defensas nuevas: <a href="https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API">Trusted Types</a>, disponible en las versiones actuales de los navegadores principales desde 2026, obliga (activado con CSP) a pasar todo el HTML que se asigna a <code>innerHTML</code> por una función de saneado. <a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/setHTML"><code>element.setHTML(html)</code></a> inserta HTML eliminando lo peligroso (scripts, <code>onerror</code>...), pero aún no está disponible en todos los navegadores.</em></p>
+</blockquote>
 <blockquote>
 <p><strong>🧠 Autoevaluación:</strong> ¿Cuál de estas formas de mostrar un comentario escrito por un usuario es segura frente a XSS?</p>
 <ul>

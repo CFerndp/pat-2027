@@ -181,13 +181,16 @@
                         <h1 id="javascript"><a class="header" href="#javascript">JavaScript</a></h1>
 <h2 id="web-apis"><a class="header" href="#web-apis">Web APIs</a></h2>
 <h3 id="almacenamiento"><a class="header" href="#almacenamiento">Almacenamiento</a></h3>
-<p>Para guardar datos localmente (en el navegador del usuario) relacionados con una página web (dominio), se pueden usar las siguientes <a href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Client-side_web_APIs/Client-side_storage">APIs JavaScript</a>:</p>
+<p>Para guardar datos localmente (en el navegador del usuario) relacionados con una página web (su origen: esquema, host y puerto), se pueden usar las siguientes <a href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Client-side_web_APIs/Client-side_storage">APIs JavaScript</a>:</p>
 <ul>
 <li>Cookies: cuyos datos también se envían al servidor<sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">1</a></sup>.</li>
 <li>Web Storage: datos clave-valor.</li>
 <li>IndexedDB: datos estructurados<sup class="footnote-reference" id="fr-2-1"><a href="#footnote-2">2</a></sup>.</li>
 <li>Cache: especializado para trabajar sin conexión<sup class="footnote-reference" id="fr-3-1"><a href="#footnote-3">3</a></sup>.</li>
 </ul>
+<blockquote>
+<p>🔍 <strong>Nota:</strong> <em>En este curso solo usaremos Web Storage, pero conviene saber que existen las otras dos piezas de las aplicaciones web que funcionan sin conexión (<abbr title="Progressive Web App">PWA</abbr>): <a href="https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API">IndexedDB</a>, una base de datos en el navegador para guardar muchos datos estructurados (por ejemplo, mensajes pendientes de enviar), y los <a href="https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API">Service Workers</a>, scripts que se ejecutan en segundo plano, interceptan las peticiones <code>fetch</code> de la página y pueden responderlas desde la Cache cuando no hay red.</em></p>
+</blockquote>
 <hr>
 <ol class="footnote-definition"><li id="footnote-1">
 <p>Este era el procedimiento tradicional para guardar configuraciones o preferencias localmente, tuviera o no sentido que se enviaran al servidor. <a href="#fr-1-1">↩</a></p>

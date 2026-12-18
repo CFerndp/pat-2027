@@ -212,11 +212,13 @@
 </blockquote>
 </li>
 <li>
-<p>Entra en las reglas de protección de ramas del repo en Github (<code>https://github.com/{usuario}/ci-cd/settings/branches</code>) <code>➜</code> "Add classic branch protection rule" y usa estos valores (y pulsa "Create")<sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">1</a></sup>:</p>
+<p>Protege la rama <code>main</code> con un <em>ruleset</em> de Github (<code>https://github.com/{usuario}/ci-cd/settings/rules</code>) <code>➜</code> "New ruleset" <code>➜</code> "New branch ruleset" y usa estos valores (y pulsa "Create")<sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">1</a></sup>:</p>
 <ul>
-<li>Branch name pattern: <code>main</code></li>
-<li>☑️ Require a pull request before merging</li>
-<li>☑️ Require status checks to pass before merging</li>
+<li>Ruleset name: <code>main</code></li>
+<li>Enforcement status: <code>Active</code> (por defecto aparece <code>Disabled</code> y las reglas no se aplicarían)</li>
+<li>Target branches: añade como objetivo la rama por defecto (<code>main</code>)</li>
+<li>☑️ Require a pull request before merging, con "Required approvals" a <code>0</code> (como trabajas solo, no puedes aprobar tus propias PR)</li>
+<li>☑️ Require status checks to pass, y añade el check <code>html-validator</code> (el nombre del job de la CI; si no aparece en la lista, escríbelo y pulsa <code>+</code>). Si no añades ningún check, la regla no bloquea nada.</li>
 </ul>
 <blockquote>
 <p><strong>❓ Pregunta:</strong> <em>¿Qué ocurre ahora al intentar hacer cambios directamente en <code>main</code>? ¿y al hacer una PR conteniendo un cambio que no pasa la CI?</em></p>
@@ -239,7 +241,7 @@ Revisar el código a mano antes de cada versión.</li>
 </blockquote>
 <hr>
 <ol class="footnote-definition"><li id="footnote-1">
-<p>GitHub ofrece también un sistema más reciente y flexible llamado <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets">rulesets</a>, que permite configurar las mismas reglas. <a href="#fr-1-1">↩</a></p>
+<p>Los <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets">rulesets</a> son el sistema actual de Github. También existe la protección clásica de ramas (<code>https://github.com/{usuario}/ci-cd/settings/branches</code> <code>➜</code> "Add classic branch protection rule"), que permite configurar las mismas reglas. <a href="#fr-1-1">↩</a></p>
 </li>
 </ol>
                     </main>

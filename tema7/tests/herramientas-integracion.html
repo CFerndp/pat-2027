@@ -182,12 +182,14 @@
 <h2 id="herramientas"><a class="header" href="#herramientas">Herramientas</a></h2>
 <h3 id="para-integración"><a class="header" href="#para-integración">Para integración</a></h3>
 <p>Los tests de integración se realizan sobre varios componentes y, por tanto, son más lentos y está menos acotado el problema detectado por ellos. Pero a veces, es difícil aislar el código a testear unitariamente<sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">1</a></sup> o, simplemente, interesa probar el comportamiento conjunto.</p>
-<p>En el caso de Spring Boot, la dependencia <a href="https://docs.spring.io/spring-boot/reference/testing/index.html"><code>spring-boot-starter-webmvc-test</code></a> nos incluye varias librerías que nos facilitan la creación de tests unitarios y de integración. Por ejemplo, <code>@WebMvcTest</code> y <code>MockMvc</code> nos permiten probar los componentes que implementan un endpoint REST sin necesidad de levantar el servidor:</p>
+<p>En el caso de Spring Boot, la <a href="../../tema6/backend/maven.html">dependencia</a> <a href="https://docs.spring.io/spring-boot/reference/testing/index.html"><code>spring-boot-starter-webmvc-test</code></a> nos incluye varias librerías que nos facilitan la creación de tests unitarios y de integración. Por ejemplo, <code>@WebMvcTest</code> y <code>MockMvc</code> nos permiten probar los componentes que implementan un endpoint REST sin necesidad de levantar el servidor:</p>
 <pre><code class="language-java">@WebMvcTest(CounterRestController.class)
+@Import(SecurityConfig.class)
 class CounterRestControllerIntegrationTest {
   @Autowired private MockMvc mockMvc;
 
-  @Test void createCounterOkTest() throws Exception {
+  @Test @WithMockUser(roles = "ADMIN")
+  void createCounterOkTest() throws Exception {
     // Given ...
     String counter = "{\"name\":\"visits\",\"total\":0}";
     // When ...
@@ -201,12 +203,16 @@ class CounterRestControllerIntegrationTest {
   }
 }
 </code></pre>
+<p>Como el API está protegido con <a href="../../tema6/backend/spring-seguridad-autorizacion.html">Spring Security</a>, <code>@Import(SecurityConfig.class)</code> carga nuestra configuración de seguridad (<code>@WebMvcTest</code> solo carga la capa web), y <code>@WithMockUser(roles = "ADMIN")</code> ejecuta el test como si hubiera un usuario autenticado con ese rol, sin necesidad de hacer login ni de enviar un token.</p>
+<blockquote>
+<p>🔍 <strong>Nota:</strong> <em>Desde Spring Framework 6.2 existe también <code>MockMvcTester</code>, una variante de <code>MockMvc</code> que comprueba la respuesta con aserciones de <a href="https://assertj.github.io/doc/">AssertJ</a> (<code>assertThat(mockMvc.post().uri("/api/counters")...).hasStatus(HttpStatus.CREATED)</code>), sin <code>perform</code> ni <code>andExpect</code>. Para sustituir un componente por un "mock"<sup class="footnote-reference" id="fr-1-2"><a href="#footnote-1">1</a></sup> dentro del contexto de Spring se usa <code>@MockitoBean</code> (la antigua <code>@MockBean</code> ya no existe en Spring Boot 4).</em></p>
+</blockquote>
 <blockquote>
 <p><strong>❓ Ejercicio:</strong> <em>Añade la clase anterior a los tests del proyecto MVC, e implementa un test que verifique la respuesta cuando la petición de crear contador es incorrecta. Ejecuta los tests con informe de cobertura: botón derecho sobre la clase <code>CounterRestControllerIntegrationTest</code> <code>➜</code> "Run with Coverage".</em></p>
 </blockquote>
 <hr>
 <ol class="footnote-definition"><li id="footnote-1">
-<p>Para ello, se suelen utilizar "mocks" que reemplazan a los componentes de los que depende el código a probar con versiones simples que devuelven resultados controlados por el propio test. Una librería que ayuda a crear dichos "mocks" es <a href="https://site.mockito.org/">Mockito</a>. <a href="#fr-1-1">↩</a></p>
+<p>Para ello, se suelen utilizar "mocks" que reemplazan a los componentes de los que depende el código a probar con versiones simples que devuelven resultados controlados por el propio test. Una librería que ayuda a crear dichos "mocks" es <a href="https://site.mockito.org/">Mockito</a>. <a href="#fr-1-1">↩</a> <a href="#fr-1-2">↩2</a></p>
 </li>
 </ol>
                     </main>

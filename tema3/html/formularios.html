@@ -180,7 +180,7 @@
                     <main>
                         <h1 id="html"><a class="header" href="#html">HTML</a></h1>
 <h2 id="formularios"><a class="header" href="#formularios">Formularios</a></h2>
-<p>Permiten crear un <strong>interfaz de usuario para que éste envíe información al servidor</strong>. Se crean con la etiqueta <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form"><code>&lt;form&gt;</code></a>, para agrupar campos se utiliza <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/fieldset"><code>&lt;fieldset&gt;</code></a> , <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label"><code>&lt;label&gt;</code></a> para describirlos, e <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#input_types"><code>&lt;input&gt;</code></a>, <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select"><code>&lt;select&gt;</code></a> y <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea"><code>&lt;textarea&gt;</code></a> son los diferentes tipos de campos.</p>
+<p>Permiten crear un <strong>interfaz de usuario para que éste envíe información al servidor</strong>. Se crean con la etiqueta <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form"><code>&lt;form&gt;</code></a>, para agrupar campos se utiliza <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/fieldset"><code>&lt;fieldset&gt;</code></a> , <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label"><code>&lt;label&gt;</code></a> para describirlos, e <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input#input_types"><code>&lt;input&gt;</code></a>, <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/select"><code>&lt;select&gt;</code></a> y <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/textarea"><code>&lt;textarea&gt;</code></a> son los diferentes tipos de campos.</p>
 <blockquote>
 <p><strong>❓ Ejercicio:</strong> <em>Completa el siguiente HTML utilizando las etiquetas <code>&lt;input&gt;</code> del tipo adecuado, <code>&lt;select&gt;</code> y <code>&lt;textarea&gt;</code> para que el formulario tenga los siguientes controles:</em></p>
 <ol>
@@ -214,7 +214,8 @@
    &lt;label for="model_id">Modelo:&lt;/label>&lt;br>
    &lt;!-- Menú con 1 opción seleccionable de entre estas: Modelo 1, Modelo 2 y Modelo 3 --> 
   &lt;/p>
-  &lt;p>Tamaño:
+  &lt;fieldset>
+   &lt;legend>Tamaño&lt;/legend>
    &lt;ul>
     &lt;li>
      &lt;!-- Opción excluyente obligatoria -->
@@ -229,7 +230,7 @@
      &lt;label for="size-3_id">L&lt;/label>
     &lt;/li>
    &lt;/ul>
-  &lt;/p>
+  &lt;/fieldset>
   &lt;p>
    &lt;label for="color_id">Color:&lt;/label>&lt;br>
    &lt;!-- Campo de color obligatorio -->
@@ -238,7 +239,8 @@
    &lt;label for="amount_id">Cantidad:&lt;/label>&lt;br>
    &lt;!-- Campo numérico con valor mínimo 1 y máximo 5 obligatorio -->
   &lt;/p>
-  &lt;p>Extras:
+  &lt;fieldset>
+   &lt;legend>Extras&lt;/legend>
    &lt;ul>
     &lt;li>
      &lt;!-- Casilla de verificación -->
@@ -253,7 +255,7 @@
      &lt;label for="extra-3_id">Extra 3&lt;/label>
     &lt;/li>
    &lt;/ul>
-  &lt;/p>
+  &lt;/fieldset>
  &lt;/fieldset>
  &lt;fieldset>
   &lt;legend>Entrega&lt;/legend>
@@ -267,12 +269,27 @@
   &lt;/p>
  &lt;/fieldset>
  &lt;fieldset>
-  &lt;!-- Botón para enviar -->
-  &lt;!-- Botón para resetear el formulario -->
+  &lt;!-- Botón (button) para enviar -->
+  &lt;!-- Botón (button) para resetear el formulario -->
  &lt;/fieldset>
 &lt;/form>
 &lt;/body>
 </pre></div>
+</blockquote>
+<p>Para los botones es preferible <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button"><code>&lt;button&gt;</code></a> a <code>&lt;input type="submit"&gt;</code>: admite contenido HTML (texto, iconos…) y su <code>type</code> puede ser <code>submit</code> (por defecto dentro de un formulario), <code>reset</code> o <code>button</code> (no hace nada, para usarlo con JavaScript).</p>
+<p>Además del tipo y <code>required</code>, hay atributos que <strong>ayudan al usuario</strong> y que el navegador <strong>valida</strong> antes de enviar, sin escribir JavaScript:</p>
+<pre><code class="language-html">&lt;input type="email" name="email" autocomplete="email" required&gt;
+&lt;input type="text" name="name" autocomplete="name" minlength="2" maxlength="50"&gt;
+&lt;input type="text" name="zip" inputmode="numeric" pattern="[0-9]{5}" title="5 dígitos"&gt;
+&lt;button type="submit"&gt;Enviar&lt;/button&gt;
+</code></pre>
+<ul>
+<li><code>autocomplete</code> indica qué dato es (<code>name</code>, <code>email</code>, <code>tel</code>, <code>street-address</code>, <code>current-password</code>…) para que el navegador ofrezca autorrellenarlo.</li>
+<li><code>inputmode</code> elige el teclado virtual del móvil (<code>numeric</code>, <code>decimal</code>, <code>tel</code>, <code>email</code>…) sin cambiar el tipo de campo.</li>
+<li><code>minlength</code>/<code>maxlength</code>, <code>min</code>/<code>max</code> y <code>pattern</code> (una expresión regular) restringen el valor; si no se cumplen, el formulario no se envía y el navegador muestra el error.</li>
+</ul>
+<blockquote>
+<p>🔍 <strong>Nota:</strong> <em>La validación del navegador es una ayuda para el usuario, no una medida de seguridad: cualquiera puede saltársela, así que el servidor siempre debe volver a validar los datos (lo vimos en el backend).</em></p>
 </blockquote>
 <blockquote>
 <p><strong>🧠 Autoevaluación:</strong> ¿Con qué valor de <code>method</code> envía el formulario sus datos en la query de la URL?</p>

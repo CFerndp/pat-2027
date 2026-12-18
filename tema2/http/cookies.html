@@ -216,7 +216,7 @@ Set-Cookie: my-secure-cookie=value; Secure
 Set-Cookie: mi-cookie-solo-http=value; HttpOnly
 Connection: keep-alive
 Content-Type: text/html; charset=utf-8
-Content-Length: 293
+Content-Length: 295
 
 &lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;Cookies leídas por JS: &lt;code&gt;&lt;/code&gt;&lt;/p&gt;&lt;form action="/path"&gt;&lt;input type="submit" value="Envía a /path"&gt;&lt;/form&gt;&lt;script&gt;document.getElementsByTagName("code")[0].textContent=document.cookie;document.cookie="mi-cookie-de-js=value"&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
 

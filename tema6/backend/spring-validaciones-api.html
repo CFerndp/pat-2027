@@ -230,7 +230,7 @@ public CounterResponse create(@Valid @RequestBody CreateCounterRequest request) 
     throw new ResponseStatusException(HttpStatus.CONFLICT);
   Counter counter = new Counter(request.name(), request.total(), "anonymous", Instant.now());
   counters.put(counter.name(), counter);
-  return CounterResponse.de(counter);
+  return CounterResponse.from(counter);
 }
 </code></pre>
 <p>Si alguna validación falla, Spring <strong>no llega a ejecutar el método</strong> y responde <code>400 Bad Request</code>. Dentro del método ya puedes dar por hecho que el formato es correcto, y solo quedan las reglas de negocio.</p>

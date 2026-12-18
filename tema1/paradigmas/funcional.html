@@ -189,7 +189,7 @@
 console.log(max([1, 2, 3, 4, 5]));
 </code></pre>
 <blockquote>
-<p>🔍 <strong>Nota:</strong> <em><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/Reduce">documentación</a> de <code>array.reduce</code>.</em></p>
+<p>🔍 <strong>Nota:</strong> <em><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce">documentación</a> de <code>array.reduce</code>.</em></p>
 </blockquote>
 </details>
 <details><summary>Prueba aquí...</summary>
@@ -198,6 +198,16 @@ console.log(max([1, 2, 3, 4, 5]));
   height="175"
   src="https://unpkg.com/javascript-playgrounds@1.2.3/public/index.html#data=%7B%22code%22%3A%22const%20max%20%3D%20(integers)%20%3D%3E%20integers.reduce(%5Cn%20%20(accumulator%2C%20currentValue)%20%3D%3E%20accumulator%20%3C%20currentValue%20%3F%20currentValue%20%3A%20accumulator%5Cn)%3B%5Cnconsole.log(max(%5B1%2C%202%2C%203%2C%204%2C%205%5D))%3B%22%7D"></iframe></p>
 </details>
+<h4 id="en-java"><a class="header" href="#en-java">En Java</a></h4>
+<p>Java expresa el mismo cálculo con <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/package-summary.html">Streams</a>: <code>reduce</code> recibe una función (una lambda) y combina los elementos sin modificar ningún estado externo.</p>
+<pre><code class="language-java">void main() {
+    List&lt;Integer&gt; integers = List.of(1, 2, 3, 4, 5);
+    int max = integers.stream()
+        .reduce((accumulator, currentValue) -&gt; accumulator &lt; currentValue ? currentValue : accumulator)
+        .orElseThrow();
+    IO.println(max);
+}
+</code></pre>
 <blockquote>
 <p><strong>🧠 Autoevaluación:</strong> ¿Qué hace funcional a <code>integers.reduce((acc, x) =&gt; acc &lt; x ? x : acc)</code>?</p>
 <ul>

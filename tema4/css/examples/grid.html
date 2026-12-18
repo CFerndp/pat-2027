@@ -42,27 +42,21 @@
               <div>
                 <label for="user">Usuario</label>
                 <div>
-                  <input type="text" id="user" required="">
-                  <span id="inputGroupPrepend">@gmail.com</span>
+                  <input type="text" id="user" required>
+                  <span>@gmail.com</span>
                 </div>
               </div>
               <div>
-                <textarea placeholder="Añade un comentario" id="comment" style="height: 70px"></textarea>
                 <label for="comment">Comentario</label>
+                <textarea placeholder="Añade un comentario" id="comment" rows="3"></textarea>
               </div>
               <div>
-                <div>
-                  <div>
-                    <div>
-                      <input type="checkbox" value="" id="notification" checked="">
-                      <label for="notification">Notificar</label>
-                    </div>
-                    <div>
-                      <input type="checkbox" value="" id="important">
-                      <label for="important">Importante</label>
-                    </div>
-                  </div>
-                </div>
+                <input type="checkbox" id="notification" checked>
+                <label for="notification">Notificar</label>
+              </div>
+              <div>
+                <input type="checkbox" id="important">
+                <label for="important">Importante</label>
               </div>
               <div>
                 <button type="submit">Enviar</button>

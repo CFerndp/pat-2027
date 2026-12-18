@@ -215,6 +215,9 @@ fromEvent(button, "click")
 </div>
 </details>
 <blockquote>
+<p>🔍 <strong>Nota:</strong> <em>En Java, el JDK define las interfaces de los streams reactivos en <code>java.util.concurrent.Flow</code> (<code>Publisher</code>, <code>Subscriber</code>), y librerías como <a href="https://projectreactor.io/">Project Reactor</a> (<code>Flux</code>, <code>Mono</code>), la base de Spring WebFlux, ofrecen operadores similares a los de <code>rxjs</code>. Desde Java 21, los hilos virtuales permiten atender muchas peticiones concurrentes con código secuencial normal, por lo que son una alternativa a la programación reactiva cuando el objetivo es solo el rendimiento.</em></p>
+</blockquote>
+<blockquote>
 <p><strong>🧠 Autoevaluación:</strong> En el ejemplo de rxjs, ¿cuándo se ejecuta la función pasada a <code>subscribe</code>?</p>
 <ul>
 <li><input disabled="" type="checkbox"/>

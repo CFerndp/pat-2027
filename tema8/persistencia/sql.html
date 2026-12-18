@@ -260,9 +260,9 @@ DELETE FROM USERS
 <blockquote>
 <p><strong>❓ Ejercicio 1:</strong> <em>Explica qué devolvería la siguiente consulta SQL<sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">1</a></sup>:</em></p>
 <pre><code class="language-sql">SELECT USERS.EMAIL, OPERATION.TYPE, COUNTER.NAME
-FROM USERS, OPERATION, COUNTER
-WHERE USERS.ID = OPERATION.USER_ID
-AND OPERATION.COUNTER_ID = COUNTER.ID
+FROM USERS
+INNER JOIN OPERATION ON USERS.ID = OPERATION.USER_ID
+INNER JOIN COUNTER ON OPERATION.COUNTER_ID = COUNTER.ID
 ORDER BY USERS.ID;
 </code></pre>
 <details><summary><em>Diagrama...</em></summary><br>
@@ -289,7 +289,7 @@ ORDER BY USERS.ID;
 <p><object type="image/svg+xml" data="./files/img/join.excalidraw.svg" width="100%"></object></p>
 </details><hr>
 <ol class="footnote-definition"><li id="footnote-1">
-<p>Otro tipo de <code>SELECT</code> involucrando varias tablas, utiliza <code>JOIN</code> para añadir datos de otras tablas a los elementos de la tabla indicada en el <code>FROM</code>. Por ejemplo, la siguiente SQL lista todos los usuarios, hayan o no hecho operaciones (al contrario que la <code>SELECT</code> del ejercicio 1, que sólo puede mostrar los que tienen operaciones/correspondencias): <details><summary><i class="fa fa-picture-o" aria-hidden="true"></i></summary><br> <a href="#fr-1-1">↩</a></p>
+<p><code>JOIN</code> añade datos de otras tablas a los elementos de la tabla indicada en el <code>FROM</code>, emparejándolos según la condición del <code>ON</code>. Con <code>INNER JOIN</code> solo aparecen las filas que tienen correspondencia en las dos tablas (en código antiguo verás lo mismo escrito como <code>FROM USERS, OPERATION ... WHERE USERS.ID = OPERATION.USER_ID</code>). Con <code>LEFT JOIN</code> aparecen además las filas de la tabla de la izquierda que no tienen ninguna. Por ejemplo, la siguiente SQL lista todos los usuarios, hayan o no hecho operaciones (al contrario que la <code>SELECT</code> del ejercicio 1, que sólo puede mostrar los que tienen operaciones/correspondencias): <details><summary><i class="fa fa-picture-o" aria-hidden="true"></i></summary><br> <a href="#fr-1-1">↩</a></p>
 </li>
 </ol>
                     </main>

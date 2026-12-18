@@ -188,7 +188,7 @@
 <ul>
 <li><strong>Fuga de datos:</strong> se serializan todos los campos de la entidad y de sus relaciones.</li>
 <li><strong>Acoplamiento:</strong> al renombrar una columna o añadir una relación cambia el JSON y se rompen los clientes.</li>
-<li><strong>Serialización de relaciones:</strong> con relaciones bidireccionales (<code>@OneToMany</code> + <code>@ManyToOne</code>) la serialización entra en un bucle infinito, y con relaciones perezosas (<code>LAZY</code>) lanza excepciones o hace consultas a la BD sin que se note<sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">1</a></sup>.</li>
+<li><strong>Serialización de relaciones:</strong> con relaciones bidireccionales (<code>@OneToMany</code> + <code>@ManyToOne</code>) la serialización entra en un bucle infinito, y con relaciones perezosas (<code>LAZY</code>) hace consultas a la BD sin que se note o, si la sesión de JPA ya está cerrada, lanza excepciones<sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">1</a></sup>.</li>
 </ul>
 <p>La solución es que el controlador <strong>solo conozca DTO</strong>, y que el servicio haga el mapeo entidad ➜ DTO <strong>dentro de la transacción</strong>:</p>
 <pre><code>CounterController ⇄ (DTO) ⇄ CounterService ⇄ (entidades) ⇄ Repositorios
@@ -196,8 +196,8 @@
 <ol>
 <li>
 <p>Crea el DTO de salida de las operaciones en un paquete llamado "dto":</p>
-<pre><code class="language-java">public record OperationDto(String type, Timestamp date, String user, String counter) {
-  public static OperationDto de(Operation operation) {
+<pre><code class="language-java">public record OperationDto(String type, Instant date, String user, String counter) {
+  public static OperationDto from(Operation operation) {
     return new OperationDto(operation.type, operation.date,
                             operation.user.email, operation.counter.name);
   }
@@ -214,7 +214,7 @@
 <pre><code class="language-java">@Transactional(readOnly = true)
 public List&lt;OperationDto&gt; operations(String name, User user) {
   return operationRepository.findByCounterName(name).stream()
-                      .map(OperationDto::de)
+                      .map(OperationDto::from)
                       .toList();
 }
 </code></pre>
@@ -230,7 +230,7 @@ Porque los <code>record</code> no pueden usarse en los controladores.</li>
 <li><input disabled="" type="checkbox"/>
 Porque es obligatorio en Spring Data.</li>
 </ul>
-<p><em>Fuera de la transacción, acceder a una relación perezosa puede fallar. Además, con el mapeo en el servicio, un cambio en las entidades no afecta a la capa web.</em></p>
+<p><em>Con <code>spring.jpa.open-in-view=false</code> (como en el proyecto JPA), fuera de la transacción la sesión de JPA ya está cerrada y acceder a una relación perezosa lanza <code>LazyInitializationException</code>. Con el valor por defecto (<code>true</code>) funcionaría, pero con consultas ocultas durante la generación del JSON. Además, con el mapeo en el servicio, un cambio en las entidades no afecta a la capa web.</em></p>
 </blockquote>
 <blockquote>
 <p><strong>🧠 Autoevaluación:</strong> ¿Qué SQL genera Spring Data para <code>findByCounterName</code>?</p>

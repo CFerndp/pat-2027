@@ -210,12 +210,15 @@
 p {
   margin: 0 0 10px 0;
   font: 15px sans-serif;
-}
-.clearfix::after {
-  content: "";
-  clear: both;
-  display: table;
 }</pre></div>
+<p>Hoy <code>float</code> se usa casi solo para lo que ves arriba: que el texto envuelva una imagen o un recuadro. Para maquetar columnas se usan Flexbox y Grid, que veremos más adelante.</p>
+<p>Un problema típico de <code>float</code> es que el contenedor <strong>no crece</strong> para contener al elemento flotante: si el texto es más corto que el recuadro verde, este se sale por debajo del borde gris. Para que el contenedor lo englobe basta con:</p>
+<pre><code class="language-css">.container { display: flow-root; }
+</code></pre>
+<blockquote>
+<p>🔍 <strong>Nota:</strong> <em>En código antiguo verás para esto la clase <code>.clearfix</code> (un pseudo-elemento <code>::after</code> con <code>clear: both</code>). Es un truco de la época en que no existía <code>display: flow-root</code>; hoy ya no hace falta.</em></p>
+</blockquote>
+
                     </main>
 
                     <nav class="nav-wrapper" aria-label="Page navigation">

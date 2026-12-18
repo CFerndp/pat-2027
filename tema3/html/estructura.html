@@ -184,6 +184,8 @@
 <pre><code class="language-html">&lt;!DOCTYPE html&gt;
 &lt;html lang="es"&gt;
   &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
     &lt;title&gt;Título obligatorio&lt;/title&gt;
     &lt;style&gt;/* Tema 7: CSS */&lt;/style&gt;
     &lt;script&gt;/* Tema 8: JavaScript */&lt;/script&gt;
@@ -209,7 +211,7 @@ Cambia el idioma del navegador.</li>
 </blockquote>
 <hr>
 <ol class="footnote-definition"><li id="footnote-1">
-<p>Permite saber al navegador qué versión de HTML usa el documento para validar su estructura automáticamente y/o si debe activar modo de retrocompatibilidad con código antiguo. <a href="#fr-1-1">↩</a></p>
+<p><code>&lt;!DOCTYPE html&gt;</code> no indica ninguna "versión" ni hace que el navegador valide nada: solo le dice que use el <strong>modo estándar</strong>. Sin él, el navegador entra en <strong>modo de compatibilidad</strong> (<em>quirks mode</em>) e imita fallos de navegadores antiguos, con lo que el CSS se comporta de forma distinta. Las dos etiquetas <code>&lt;meta&gt;</code> (codificación y ventana gráfica) se explican en el apartado de metadatos. <a href="#fr-1-1">↩</a></p>
 </li>
 <li id="footnote-2">
 <p>El atributo con el idioma es importante para los lectores de pantalla (accesibilidad). <a href="#fr-2-1">↩</a></p>

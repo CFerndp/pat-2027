@@ -181,7 +181,7 @@
                         <h1 id="html"><a class="header" href="#html">HTML</a></h1>
 <h2 id="multimedia"><a class="header" href="#multimedia">Multimedia</a></h2>
 <h3 id="marco"><a class="header" href="#marco">Marco</a></h3>
-<p>A veces, es interesante embeber otra página web dentro de la actual para proporcionar funcionalidad desarrollada en otros servicios. Realiza, de una en una, las siguientes modificaciones sobre la etiqueta <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe"><code>&lt;iframe&gt;</code></a> del siguiente HTML:</p>
+<p>A veces, es interesante embeber otra página web dentro de la actual para proporcionar funcionalidad desarrollada en otros servicios. Realiza, de una en una, las siguientes modificaciones sobre la etiqueta <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe"><code>&lt;iframe&gt;</code></a> del siguiente HTML:</p>
 <div class="codepen" data-prefill="{}" data-height="300" data-theme-id="light" data-default-tab="html,result" data-editable="true" style="opacity:0">
 <pre data-lang="html">&lt;body>
 &lt;p>
@@ -205,9 +205,22 @@ Texto después
 <p>Añade el atributo <code>height="300"</code>.</p>
 </li>
 <li>
-<p>Cambia el valor del atributo <code>src</code> a <code>"https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe"</code><sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">1</a></sup>.</p>
+<p>Cambia el valor del atributo <code>src</code> a <code>"https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe"</code><sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">1</a></sup>.</p>
 </li>
 </ol>
+<p>Un <code>iframe</code> real debería llevar además algunos atributos:</p>
+<pre><code class="language-html">&lt;iframe src="https://www.google.com/maps/embed?pb=..." width="400" height="300"
+        title="Mapa de la ETSI ICAI"
+        loading="lazy"
+        sandbox="allow-scripts allow-same-origin"
+        allow="fullscreen"&gt;&lt;/iframe&gt;
+</code></pre>
+<ul>
+<li><code>title</code>: describe el contenido del marco para los lectores de pantalla (accesibilidad).</li>
+<li><code>loading="lazy"</code>: no lo carga hasta que el usuario se acerca a él con el scroll.</li>
+<li><code>sandbox</code>: aísla la página embebida. Vacío lo bloquea casi todo (scripts, formularios, ventanas emergentes…), y cada valor (<code>allow-scripts</code>, <code>allow-forms</code>…) devuelve un permiso concreto.</li>
+<li><code>allow</code>: indica qué funciones del navegador puede usar (<code>fullscreen</code>, <code>camera</code>, <code>geolocation</code>…).</li>
+</ul>
 <blockquote>
 <p><strong>❓ Pregunta:</strong> <em>¿Cuáles son las ventajas para los creadores al <a href="https://support.google.com/youtube/answer/171780?hl=en">incrustar su vídeo con un marco</a> en vez de añadirlo directamente con la etiqueta <code>&lt;video&gt;</code> que vimos anteriormente?</em></p>
 </blockquote>

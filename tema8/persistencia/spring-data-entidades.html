@@ -191,7 +191,7 @@
 }
 </code></pre>
 <blockquote>
-<p><strong>❓ Ejercicio 1:</strong> <em>Añade la clase anterior al proyecto JPA, en un paquete llamado "entidad". Arranca la aplicación, entra en la <a href="http://localhost:8080/h2-console">consola de la BD</a>, y explica la correspondencia entre lo que hay en BD y lo definido en la entidad.</em></p>
+<p><strong>❓ Ejercicio 1:</strong> <em>Añade la clase anterior al proyecto JPA, en un paquete llamado "entity". Arranca la aplicación, entra en la <a href="http://localhost:8080/h2-console">consola de la BD</a>, y explica la correspondencia entre lo que hay en BD y lo definido en la entidad.</em></p>
 </blockquote>
 <blockquote>
 <p><strong>❓ Ejercicio 2:</strong> <em>Añade las entidades <code>User</code> y <code>Operation</code> al proyecto JPA para que se correspondan con su esquema de BD <a href="relacionales.html">ya diseñado</a>. Comprueba el resultado en la consola de la BD, ejecutando <code>SCRIPT NODATA</code>, y señala las diferencias con respecto al <a href="sql.html">codificado manualmente</a>.</em></p>
@@ -201,8 +201,9 @@
 </blockquote>
 <blockquote>
 <p><strong>❓ Ejercicio 3:</strong> <em>Si nuestra aplicación necesitase datos iniciales en la BD, podemos añadirlos en el fichero <code>src/main/resources/data.sql</code>. Crea ese fichero con el siguiente contenido, y comprueba en la consola de la BD que se han añadido al re-arrancar la aplicación:</em></p>
-<pre><code class="language-sql">INSERT INTO users (email, credentials) VALUES ('admin@e.m', 'Basic YWRtaW5AZS5tOmFkbWlu');
-INSERT INTO users (email, credentials) VALUES ('boss@e.m', 'Basic Ym9zc0BlLm06Ym9z');
+<pre><code class="language-sql">INSERT INTO users (email, credentials, role) VALUES ('admin@e.m', 'Basic YWRtaW5AZS5tOmFkbWlu', 'ADMIN');
+INSERT INTO users (email, credentials, role) VALUES ('boss@e.m', 'Basic Ym9zc0BlLm06Ym9z', 'USER');
+INSERT INTO users (email, credentials, role) VALUES ('user@e.m', 'Basic dXNlckBlLm06dXNlcg==', 'USER');
 </code></pre>
 </blockquote>
 <blockquote>

@@ -181,8 +181,23 @@
                         <h1 id="backend"><a class="header" href="#backend">Backend</a></h1>
 <h2 id="jakarta-ee"><a class="header" href="#jakarta-ee">Jakarta EE</a></h2>
 <h3 id="estándares"><a class="header" href="#estándares">Estándares</a></h3>
-<p>Jakarta EE se compone de diferentes especificaciones (<abbr title="Java Specification Request">JSR</abbr>) para cada parte de la arquitectura: despachar las peticiones a sus endpoints<a name="mapping"></a>, validación de los datos, consultas a bases de datos, envío de mensajes asíncronos, generación de HTML, JSON, etc.</p>
-<p><object type="image/svg+xml" data="./files/img/jsrs.excalidraw.svg" width="100%"></object></p>
+<p>Jakarta EE se compone de diferentes especificaciones para cada parte de la arquitectura: despachar las peticiones a sus endpoints<a name="mapping"></a>, validación de los datos, consultas a bases de datos, envío de mensajes asíncronos, generación de HTML, JSON, etc. Cada especificación define solo el API (interfaces y anotaciones); varios productos la implementan, y una aplicación puede cambiar de implementación sin cambiar su código.</p>
+<p>Las especificaciones se aprueban mediante el <a href="https://jakarta.ee/about/jesp/">proceso de especificación de Jakarta EE</a> de la Eclipse Foundation. Hasta Java EE 8 se usaba el proceso de Oracle, en el que cada especificación era una <abbr title="Java Specification Request">JSR</abbr>; por eso aún se ven nombres antiguos como JAX-RS o JSP en muchos ejemplos.</p>
+<p><object type="image/svg+xml" data="./files/img/jakarta-specs.svg" width="100%"></object></p>
+<div class="table-wrapper"><table><thead><tr><th>Especificación (nombre actual)</th><th>Nombre antiguo</th><th>Para qué sirve</th><th>En Spring</th></tr></thead><tbody>
+<tr><td>Jakarta Servlet</td><td>Servlet API</td><td>Recibir peticiones HTTP y enviar respuestas</td><td>Base de Spring MVC</td></tr>
+<tr><td>Jakarta REST</td><td>JAX-RS</td><td>Definir endpoints REST con anotaciones</td><td>Spring usa sus propias anotaciones (<code>@GetMapping</code>...)</td></tr>
+<tr><td>Jakarta Validation</td><td>Bean Validation</td><td>Validar datos con anotaciones (<code>@NotBlank</code>...)</td><td>Se usa tal cual</td></tr>
+<tr><td>Jakarta Persistence</td><td>JPA</td><td>Guardar objetos en una base de datos relacional</td><td>Se usa tal cual (Spring Data JPA)</td></tr>
+<tr><td>Jakarta Messaging</td><td>JMS</td><td>Enviar y recibir mensajes asíncronos</td><td>Spring JMS</td></tr>
+<tr><td>Jakarta Pages / Jakarta Faces</td><td>JSP / JSF</td><td>Generar HTML en el servidor</td><td>Spring suele usar Thymeleaf</td></tr>
+<tr><td>Jakarta JSON Binding</td><td>JSON-B</td><td>Convertir objetos de/a JSON</td><td>Spring usa Jackson</td></tr>
+<tr><td>Jakarta CDI</td><td>CDI</td><td><a href="jakarta-di.html">Inyección de dependencias</a></td><td>Spring usa su propio contenedor</td></tr>
+</tbody></table>
+</div>
+<blockquote>
+<p>🔍 <strong>Nota:</strong> <em>JDBC, el API para conectarse a una base de datos, no es parte de Jakarta EE sino de Java SE.</em></p>
+</blockquote>
 
                     </main>
 

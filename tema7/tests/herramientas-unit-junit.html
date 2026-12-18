@@ -182,9 +182,11 @@
 <h2 id="herramientas"><a class="header" href="#herramientas">Herramientas</a></h2>
 <h3 id="para-unitarios"><a class="header" href="#para-unitarios">Para unitarios</a></h3>
 <p>Los tests unitarios, además de avisar rápidamente de que los cambios están rompiendo el comportamiento requerido, también sirven para documentar los requisitos: cada test describe un caso que el código debe cumplir.</p>
-<p>En Java, la librería estándar es <a href="https://junit.org/">JUnit</a>. Viene incluida en los proyectos de Spring Boot (con la dependencia <code>spring-boot-starter-test</code> o <code>spring-boot-starter-webmvc-test</code>), y los tests se guardan en <code>src/test/java</code>, en el mismo paquete que la clase que prueban.</p>
+<p>En Java, la librería estándar es <a href="https://junit.org/">JUnit</a>. Viene incluida en los proyectos de Spring Boot (con la dependencia <code>spring-boot-starter-test</code> o <code>spring-boot-starter-webmvc-test</code>; ver <a href="../../tema6/backend/maven.html">Maven</a>), y los tests se guardan en <code>src/test/java</code>, en el mismo paquete que la clase que prueban.</p>
 <p>Por ejemplo, este test define los requisitos del juego <a href="https://es.wikipedia.org/wiki/Fizz_buzz">FizzBuzz</a>: para cada número se devuelve <code>"Fizz"</code> si es múltiplo de 3, <code>"Buzz"</code> si es múltiplo de 5, <code>"FizzBuzz"</code> si lo es de ambos y, si no, el propio número:</p>
-<pre><code class="language-java">class FizzBuzzTest {
+<pre><code class="language-java">import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class FizzBuzzTest {
 
   @Test
   void returnsTheNumberIfNotMultipleOf3Or5() {
@@ -210,7 +212,7 @@
 </code></pre>
 <ul>
 <li><code>@Test</code> marca cada método como un test independiente, y su nombre explica el requisito que comprueba.</li>
-<li><code>assertEquals(expected, actual)</code> hace que el test falle si los dos valores no coinciden.</li>
+<li><code>assertEquals(expected, actual)</code> hace que el test falle si los dos valores no coinciden. Es un método estático de la clase <code>Assertions</code> de JUnit; el <code>import static</code> permite escribirlo sin el prefijo <code>Assertions.</code>.</li>
 <li><code>@ParameterizedTest</code> ejecuta el mismo test con varios datos de entrada: aquí, cada línea de <code>@CsvSource</code> es un caso distinto.</li>
 </ul>
 <blockquote>

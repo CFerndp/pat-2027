@@ -188,7 +188,12 @@
 <li><code>input</code> y <code>keyup</code></li>
 <li><code>submit</code></li>
 </ul>
-<p>Hay muchas más clases de eventos, no todos relacionados con la interacción del usuario. Cada API tiene sus propios <a href="https://developer.mozilla.org/en-US/docs/Web/Events">eventos</a>. Por ejemplo, el evento <code>load</code> se dispara cuando la página se ha cargado completamente (y todos los elementos están disponibles en el DOM), el <code>unload</code> antes de abandonar la página, etc.</p>
+<p>Hay muchas más clases de eventos, no todos relacionados con la interacción del usuario. Cada API tiene sus propios <a href="https://developer.mozilla.org/en-US/docs/Web/Events">eventos</a>. Por ejemplo, en la carga y salida de la página:</p>
+<ul>
+<li><code>DOMContentLoaded</code> (en <code>document</code>): el HTML ya está leído y el DOM completo, aunque falten imágenes u hojas de estilo. Es el momento habitual para empezar a manipular el DOM.</li>
+<li><code>load</code> (en <code>window</code>): se dispara después, cuando además han terminado de cargar todos los recursos (imágenes, CSS, iframes...).</li>
+<li><code>pagehide</code> y <code>visibilitychange</code>: cuando el usuario abandona la página o cambia de pestaña. Sirven, por ejemplo, para guardar datos pendientes. El antiguo <code>unload</code> está obsoleto: no es fiable (sobre todo en móviles) y los navegadores lo están retirando.</li>
+</ul>
 <p>Además, un evento no se queda en el elemento donde ocurre: sube por todos sus antepasados. Esta <a href="apis-eventos-propagacion.html">propagación en burbuja</a> es clave para entender qué listeners se ejecutan.</p>
 
                     </main>

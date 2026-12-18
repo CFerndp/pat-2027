@@ -184,6 +184,9 @@
 <blockquote>
 <p><strong>💡 Concepto:</strong> En la programación declarativa se describe <strong>qué</strong> resultado se quiere y se deja al lenguaje o a la librería decidir <strong>cómo</strong> obtenerlo. HTML, CSS y SQL son lenguajes declarativos que usaremos en la asignatura.</p>
 </blockquote>
+<p>Java es un lenguaje imperativo, pero sus Streams permiten un estilo declarativo: se indica qué se quiere (la suma de los precios) sin escribir el bucle:</p>
+<pre><code class="language-java">int total = prices.stream().mapToInt(Integer::intValue).sum();
+</code></pre>
 <blockquote>
 <p><strong>🧠 Autoevaluación:</strong> ¿Cuál de estas parejas son lenguajes declarativos?</p>
 <ul>

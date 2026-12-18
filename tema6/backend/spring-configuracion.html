@@ -197,6 +197,17 @@
 <p>Para leer las propiedades anteriores en el código se utiliza la anotación <code>@Value</code>. Por ejemplo, el siguiente código inyectaría <code>value</code> en <code>propertyAbc</code> si la propiedad <code>a.b.c=value</code> se hubiera cargado de los ficheros de propiedades al arrancar:</p>
 <pre><code class="language-java">@Value("${a.b.c}") private String propertyAbc;
 </code></pre>
+<p>Cuando hay varias propiedades relacionadas, es más cómodo agruparlas en un <code>record</code> anotado con <code>@ConfigurationProperties</code>, indicando su prefijo. Spring rellena cada campo con la propiedad del mismo nombre (y convierte los tipos):</p>
+<pre><code class="language-properties">jwt.secret=change-this-secret-to-a-random-one-of-32-bytes-or-more
+jwt.minutes=60
+</code></pre>
+<pre><code class="language-java">@ConfigurationProperties("jwt")
+public record JwtProperties(String secret, long minutes) { }
+</code></pre>
+<p>El record se registra con <code>@EnableConfigurationProperties(JwtProperties.class)</code> en una clase de configuración, y a partir de ahí se inyecta como cualquier otro bean (<code>jwtProperties.minutes()</code>).</p>
+<p>Además de los ficheros, Spring lee las propiedades de las <strong>variables de entorno</strong>, y estas tienen prioridad. El nombre de la variable es el de la propiedad en mayúsculas, cambiando los puntos por <code>_</code>: la variable <code>JWT_SECRET</code> sobrescribe <code>jwt.secret</code>, y <code>SERVER_PORT</code> sobrescribe <code>server.port</code>. Así, el mismo jar se configura distinto en cada entorno sin tocar sus ficheros, y los secretos no se guardan en el repositorio:</p>
+<pre><code class="language-bash">JWT_SECRET=otro-secreto-de-al-menos-32-bytes-de-longitud java -jar target/mvc-0.0.1-SNAPSHOT.jar
+</code></pre>
 <blockquote>
 <p><strong>❓ Ejercicio 1:</strong> <em>Externaliza alguna configuración del código del proyecto MVC.</em></p>
 </blockquote>

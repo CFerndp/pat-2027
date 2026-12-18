@@ -2,7 +2,6 @@ package edu.comillas.icai.gitt.pat.spring.mvc.security;
 
 import java.util.Map;
 import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -33,9 +32,16 @@ public class LoginController {
         "user", new UserProfile("Ana Pérez", "ana@pat.icai", "marketing", List.of("counters:read")),
         "admin", new UserProfile("Luis Gómez", "luis@pat.icai", "it", List.of("counters:read", "counters:write", "counters:delete")));
 
-    @Autowired AuthenticationManager authenticationManager;
-    @Autowired JwtEncoder jwtEncoder;
-    @Value("${jwt.minutes}") long minutes;
+    private final AuthenticationManager authenticationManager;
+    private final JwtEncoder jwtEncoder;
+    private final long minutes;
+
+    public LoginController(AuthenticationManager authenticationManager, JwtEncoder jwtEncoder,
+                           @Value("${jwt.minutes}") long minutes) {
+        this.authenticationManager = authenticationManager;
+        this.jwtEncoder = jwtEncoder;
+        this.minutes = minutes;
+    }
 
     @PostMapping("/api/login")
     public Token login(@RequestBody Credentials credentials) {

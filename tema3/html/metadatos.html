@@ -185,10 +185,31 @@
 <li>La codificación de caracteres usada</li>
 <li>Los estilos asociados<sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">1</a></sup></li>
 <li>Los scripts necesarios<sup class="footnote-reference" id="fr-2-1"><a href="#footnote-2">2</a></sup></li>
-<li>Las palabras claves para indexar el documento por los buscadores<sup class="footnote-reference" id="fr-3-1"><a href="#footnote-3">3</a></sup></li>
+<li>La descripción que muestran los buscadores y las redes sociales al compartir el enlace<sup class="footnote-reference" id="fr-3-1"><a href="#footnote-3">3</a></sup></li>
+<li>El icono de la pestaña y el color de la interfaz del navegador en el móvil</li>
 <li>La configuración de la ventana gráfica del navegador, etc.</li>
 </ul>
-<p>A continuación vemos un par de ejemplos de metadatos.</p>
+<p>Un <code>head</code> actual típico se parece a este:</p>
+<pre><code class="language-html">&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Tienda de bicis&lt;/title&gt;
+  &lt;!-- Texto bajo el título en los resultados de los buscadores --&gt;
+  &lt;meta name="description" content="Bicis de montaña y de paseo con envío gratis."&gt;
+  &lt;!-- Open Graph: título e imagen de la tarjeta al compartir en redes y mensajería --&gt;
+  &lt;meta property="og:title" content="Tienda de bicis"&gt;
+  &lt;meta property="og:image" content="https://example.com/img/share.png"&gt;
+  &lt;!-- Color de la barra del navegador en el móvil --&gt;
+  &lt;meta name="theme-color" content="#0b7285"&gt;
+  &lt;!-- Icono de la pestaña (favicon) --&gt;
+  &lt;link rel="icon" href="/favicon.svg" type="image/svg+xml"&gt;
+  &lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;/head&gt;
+</code></pre>
+<blockquote>
+<p>🔍 <strong>Nota:</strong> <em>Quizá veas en webs antiguas <code>&lt;meta name="keywords" content="..."&gt;</code>. Los buscadores lo ignoran desde hace años porque se abusaba de él, así que no merece la pena añadirlo.</em></p>
+</blockquote>
+<p>A continuación vemos en detalle dos de ellos: la codificación y la ventana gráfica.</p>
 <hr>
 <ol class="footnote-definition"><li id="footnote-1">
 <p>Mediante la etiqueta <code>&lt;link&gt;</code> o <code>&lt;style&gt;</code>. <a href="#fr-1-1">↩</a></p>
@@ -197,7 +218,7 @@
 <p>Mediante la etiqueta <code>&lt;script&gt;</code>. <a href="#fr-2-1">↩</a></p>
 </li>
 <li id="footnote-3">
-<p>Mediante las etiquetas <code>&lt;title&gt;</code> y <code>&lt;meta&gt;</code> con la descripción y la configuración para los robots indexadores. <a href="#fr-3-1">↩</a></p>
+<p>Mediante <code>&lt;title&gt;</code>, <code>&lt;meta name="description"&gt;</code> y las etiquetas <code>og:*</code> del protocolo <a href="https://ogp.me/">Open Graph</a>. Con <code>&lt;meta name="robots"&gt;</code> se puede además pedir a los buscadores que no indexen la página. <a href="#fr-3-1">↩</a></p>
 </li>
 </ol>
                     </main>

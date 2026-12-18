@@ -232,7 +232,7 @@ List&lt;Counter&gt; greaterThan(@Param("min") Long min);
 List&lt;Counter&gt; greaterThan(@Param("min") Long min);
 </code></pre>
 </li>
-<li><strong><code>JdbcTemplate</code></strong>: sin ORM. Se escribe el SQL y se decide cómo convertir cada fila, por ejemplo a un <a href="spring-data-dto.html">DTO</a> que no es ninguna entidad:
+<li><strong><code>JdbcTemplate</code></strong> (o su versión más moderna y fluida, <code>JdbcClient</code>): sin ORM. Se escribe el SQL y se decide cómo convertir cada fila, por ejemplo a un <a href="spring-data-dto.html">DTO</a> que no es ninguna entidad:
 <pre><code class="language-java">public record RankingDto(String counter, long operations) {}
 
 @Autowired JdbcTemplate jdbc;
@@ -270,10 +270,10 @@ Añadir una entidad <code>Report</code> con su tabla.</li>
 <p>Dado que JDBC es un interfaz/contrato, una aplicación Java podría funcionar con diferentes BD relacionales (Oracle, PostgreSQL, etc.) con solo cambiar su "driver" JDBC. En la práctica, cada motor de BD usa un dialecto de SQL diferente que hace que sean necesarios cambios en el código de la aplicación. <a href="#fr-1-1">↩</a></p>
 </li>
 <li id="footnote-2">
-<p>Antes se llamaba <em>Java Persistence API</em>; desde 2019 es <em>Jakarta Persistence</em>, y por eso sus anotaciones están en el paquete <code>jakarta.persistence</code>. <a href="#fr-2-1">↩</a></p>
+<p>Antes se llamaba <em>Java Persistence API</em>. Al pasar Java EE a la Fundación Eclipse (Jakarta EE) se renombró a <em>Jakarta Persistence</em>, y desde su versión 3.0 (2020) sus anotaciones están en el paquete <code>jakarta.persistence</code> en lugar de <code>javax.persistence</code>. <a href="#fr-2-1">↩</a></p>
 </li>
 <li id="footnote-3">
-<p><a href="https://en.wikipedia.org/wiki/EclipseLink">EclipseLink</a> es la implementación de referencia, aunque la más popular es <a href="https://hibernate.org/orm/">Hibernate</a>. <a href="#fr-3-1">↩</a></p>
+<p>La más popular es <a href="https://hibernate.org/orm/">Hibernate</a>, que es la que usa Spring Boot por defecto. Otra conocida es <a href="https://eclipse.dev/eclipselink/">EclipseLink</a>. <a href="#fr-3-1">↩</a></p>
 </li>
 </ol>
                     </main>

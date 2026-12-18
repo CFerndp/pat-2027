@@ -192,7 +192,7 @@
 <tr><td><strong>Hash lento con sal (BCrypt, Argon2)</strong></td><td>Cada intento es costoso, y una misma contraseña da hashes diferentes en cada usuario</td></tr>
 </tbody></table>
 </div>
-<p>Spring proporciona estos algoritmos en la librería <code>spring-security-crypto</code>, sin necesidad de configurar todo Spring Security:</p>
+<p>Spring proporciona estos algoritmos en la librería <code>spring-security-crypto</code>, sin necesidad de configurar todo Spring Security (ver <a href="../../tema6/backend/maven.html">Maven</a>):</p>
 <pre><code class="language-xml">&lt;dependency&gt;
   &lt;groupId&gt;org.springframework.security&lt;/groupId&gt;
   &lt;artifactId&gt;spring-security-crypto&lt;/artifactId&gt;
@@ -202,6 +202,11 @@
 String hash = encoder.encode("admin");   // $2a$10$6LS6VEXiczf7ZR9HpI3fe.vS21DNLT...
 boolean ok = encoder.matches("admin", hash);   // true
 </code></pre>
+<p>Usamos BCrypt por sencillez, y sigue siendo aceptable, pero la <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">guía de OWASP</a> recomienda hoy en primer lugar <strong>Argon2id</strong> (en Spring, <code>Argon2PasswordEncoder</code>, que necesita además la librería Bouncy Castle). Dos detalles más:</p>
+<ul>
+<li>BCrypt solo tiene en cuenta los primeros <strong>72 bytes</strong> de la contraseña: el resto se ignoraría, y dos contraseñas con el mismo principio serían equivalentes. Por eso, en Spring Security 7 <code>encode</code> lanza una <code>IllegalArgumentException</code> si la contraseña los supera (aunque <code>matches</code> sigue comparando solo los 72 primeros). Conviene limitar su longitud al validar el alta.</li>
+<li>En aplicaciones reales se suele usar <code>PasswordEncoderFactories.createDelegatingPasswordEncoder()</code>, que guarda delante de cada hash el algoritmo usado (<code>{bcrypt}$2a$10$...</code>). Así se puede cambiar de algoritmo más adelante (por ejemplo, a Argon2id) sin invalidar las contraseñas ya guardadas.</li>
+</ul>
 <blockquote>
 <p><strong>🧠 Autoevaluación:</strong> Se llama dos veces a <code>encoder.encode("admin")</code>. ¿Qué ocurre?</p>
 <ul>
@@ -219,8 +224,9 @@ La segunda vez lanza una excepción.</li>
 <ol>
 <li><em>Añade la dependencia anterior y genera con <code>encoder.encode</code> el hash de cada contraseña de <code>data.sql</code>. Sustituye con ellos los valores de la columna <code>credentials</code>.</em></li>
 <li><em>Añade <code>User findByEmail(String email)</code> a <code>UserRepository</code>.</em></li>
-<li><em>Cambia <code>authenticate</code> en <code>CounterService</code> para que: decodifique la cabecera <code>Authorization</code> (<code>Base64.getDecoder()</code>), separe el email y la contraseña por <code>:</code>, busque el usuario por email, y compruebe la contraseña con <code>encoder.matches</code>.</em></li>
-<li><em>Comprueba que el test E2E con el usuario <code>admin@e.m</code> sigue funcionando, y que en la <a href="http://localhost:8080/h2-console">consola de la BD</a> ya no se pueden leer las contraseñas.</em></li>
+<li><em>Cambia <code>authenticate</code> en <code>CounterService</code> para que: quite el prefijo <code>Basic </code> de la cabecera <code>Authorization</code>, decodifique el resto (<code>Base64.getDecoder()</code>), separe el email y la contraseña por <code>:</code>, busque el usuario por email, y compruebe la contraseña con <code>encoder.matches</code>.</em></li>
+<li><em>Adapta <code>UserController</code> para que todo siga funcionando con hash: en <code>login</code>, autentica con el mismo método <code>authenticate</code> del servicio en lugar de <code>findByCredentials</code>; en <code>signup</code>, decodifica la cabecera igual que en el paso 3 y guarda en <code>credentials</code> el hash de la contraseña (<code>encoder.encode(password)</code>), no la cabecera.</em></li>
+<li><em>Comprueba que el test E2E con el usuario <code>admin@e.m</code> sigue funcionando, que puedes dar de alta un usuario nuevo y hacer login con él desde la página de la aplicación, y que en la <a href="http://localhost:8080/h2-console">consola de la BD</a> ya no se pueden leer las contraseñas.</em></li>
 </ol>
 </blockquote>
 

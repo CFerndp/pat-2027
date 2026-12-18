@@ -1,0 +1,414 @@
+<!DOCTYPE HTML>
+<html lang="es" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Maven - Programación de aplicaciones telemáticas</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Ejercicios y prácticas">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon.svg">
+        <link rel="shortcut icon" href="../../favicon.png">
+        <link rel="stylesheet" href="../../css/variables.css">
+        <link rel="stylesheet" href="../../css/general.css">
+        <link rel="stylesheet" href="../../css/chrome.css">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../theme/theme.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Programación de aplicaciones telemáticas</h1>
+
+                    <div class="right-buttons">
+                        <a href="https://github.com/CFerndp/pat-2027" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+                        <a href="https://github.com/CFerndp/pat-2027/edit/main/src/tema6/backend/maven.md" title="Suggest an edit" aria-label="Suggest an edit" rel="edit">
+                            <i id="git-edit-button" class="fa fa-edit"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="backend"><a class="header" href="#backend">Backend</a></h1>
+<h2 id="maven"><a class="header" href="#maven">Maven</a></h2>
+<p>Ningún proyecto se programa desde cero: a lo largo del curso usarás librerías para crear APIs web, validar datos, proteger endpoints, acceder a bases de datos o documentar el API. Alguien tiene que descargarlas, en la versión correcta y con todo lo que ellas a su vez necesitan. De eso se encarga <strong>Maven</strong>.</p>
+<blockquote>
+<p><strong>💡 Concepto:</strong> <a href="https://maven.apache.org/">Maven</a> es la herramienta de <strong>construcción</strong> y <strong>gestión de dependencias</strong> de Java. Lees en un fichero, el <code>pom.xml</code>, qué librerías necesita tu proyecto; Maven las descarga de un repositorio público, compila tu código, ejecuta los tests y empaqueta la aplicación, siempre con los mismos comandos.</p>
+</blockquote>
+<h3 id="el-pomxml"><a class="header" href="#el-pomxml">El <code>pom.xml</code></a></h3>
+<p>Cada proyecto Maven tiene en su raíz un fichero <code>pom.xml</code> (<em>Project Object Model</em>). Este es un resumen del proyecto MVC del curso:</p>
+<pre><code class="language-xml">&lt;project&gt;
+  &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+
+  &lt;!-- ❶ El "padre": Spring Boot fija las versiones de cientos de librerías --&gt;
+  &lt;parent&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
+    &lt;version&gt;4.2.1&lt;/version&gt;
+  &lt;/parent&gt;
+
+  &lt;!-- ❷ Las coordenadas de TU proyecto --&gt;
+  &lt;groupId&gt;edu.comillas.icai.gitt.pat.spring&lt;/groupId&gt;
+  &lt;artifactId&gt;mvc&lt;/artifactId&gt;
+  &lt;version&gt;0.0.1-SNAPSHOT&lt;/version&gt;
+
+  &lt;properties&gt;
+    &lt;java.version&gt;25&lt;/java.version&gt;
+  &lt;/properties&gt;
+
+  &lt;!-- ❸ Las librerías que necesita --&gt;
+  &lt;dependencies&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+      &lt;artifactId&gt;spring-boot-starter-webmvc&lt;/artifactId&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+      &lt;artifactId&gt;spring-boot-starter-test&lt;/artifactId&gt;
+      &lt;scope&gt;test&lt;/scope&gt;
+    &lt;/dependency&gt;
+  &lt;/dependencies&gt;
+
+  &lt;!-- ❹ Plugins: cómo se construye (aquí, un jar ejecutable) --&gt;
+  &lt;build&gt;
+    &lt;plugins&gt;
+      &lt;plugin&gt;
+        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+        &lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt;
+      &lt;/plugin&gt;
+    &lt;/plugins&gt;
+  &lt;/build&gt;
+&lt;/project&gt;
+</code></pre>
+<p>Cada librería (y cada proyecto) se identifica con tres <strong>coordenadas</strong>:</p>
+<div class="table-wrapper"><table><thead><tr><th>Coordenada</th><th>Qué es</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td><code>groupId</code></td><td>Organización, como un paquete Java al revés.</td><td><code>org.springframework.boot</code></td></tr>
+<tr><td><code>artifactId</code></td><td>Nombre de la librería.</td><td><code>spring-boot-starter-webmvc</code></td></tr>
+<tr><td><code>version</code></td><td>Versión concreta.</td><td><code>4.2.1</code></td></tr>
+</tbody></table>
+</div>
+<p>Se suelen escribir juntas, separadas por <code>:</code>, por ejemplo <code>com.google.guava:guava:33.8.0-jre</code>.</p>
+<h3 id="de-dónde-salen-las-librerías"><a class="header" href="#de-dónde-salen-las-librerías">De dónde salen las librerías</a></h3>
+<p><object type="image/svg+xml" data="./files/img/maven-flujo.svg" width="100%" style="max-width:820px"></object></p>
+<ol>
+<li>Maven lee las dependencias del <code>pom.xml</code>.</li>
+<li>Las busca primero en tu <strong>repositorio local</strong>, la carpeta <code>~/.m2/repository</code> de tu ordenador.</li>
+<li>Si no están, las descarga de <strong><a href="https://central.sonatype.com/">Maven Central</a></strong>, el repositorio público donde se publican casi todas las librerías Java, y las guarda en <code>~/.m2</code> para la próxima vez.</li>
+</ol>
+<p>Por eso la primera compilación de un proyecto tarda (descarga cientos de ficheros) y las siguientes son rápidas. La carpeta <code>~/.m2</code> se comparte entre todos tus proyectos: si dos proyectos usan la misma versión de una librería, se descarga una sola vez.</p>
+<h3 id="dependencias-transitivas"><a class="header" href="#dependencias-transitivas">Dependencias transitivas</a></h3>
+<p>Las librerías también usan otras librerías. Si tu proyecto depende de <code>spring-boot-starter-validation</code>, Maven descarga también todo lo que éste necesita, y lo que necesitan esas, etc. Son las <strong>dependencias transitivas</strong>. Puedes ver el árbol completo con:</p>
+<pre><code class="language-bash">./mvnw dependency:tree
+</code></pre>
+<pre><code class="language-text">edu.comillas.icai.gitt.pat.spring:mvc:jar:0.0.1-SNAPSHOT
+\- org.springframework.boot:spring-boot-starter-validation:jar:4.2.1:compile
+   \- org.springframework.boot:spring-boot-validation:jar:4.2.1:compile
+      +- org.apache.tomcat.embed:tomcat-embed-el:jar:11.0.30:compile
+      \- org.hibernate.validator:hibernate-validator:jar:9.1.6.Final:compile
+         \- jakarta.validation:jakarta.validation-api:jar:3.1.1:compile
+</code></pre>
+<p>Una sola línea en el <code>pom.xml</code> ha traído Hibernate Validator, que es quien de verdad comprueba las anotaciones como <code>@NotBlank</code>. El proyecto MVC completo declara diez dependencias, pero acaba usando más de cien.</p>
+<h3 id="spring-boot-starters-y-versiones-gestionadas"><a class="header" href="#spring-boot-starters-y-versiones-gestionadas">Spring Boot: starters y versiones gestionadas</a></h3>
+<p>Si te fijas, las dependencias de Spring del <code>pom.xml</code> <strong>no llevan <code>&lt;version&gt;</code></strong>. Las fija el padre <code>spring-boot-starter-parent</code>: cada versión de Spring Boot trae una lista de versiones de librerías que se han probado juntas. Así no tienes que averiguar qué versión de Hibernate Validator funciona con qué versión de Spring.</p>
+<ul>
+<li>Los <strong>starters</strong> (<code>spring-boot-starter-*</code>) son dependencias "paquete": cada una agrupa todo lo necesario para una funcionalidad. Las que irás añadiendo en el curso:</li>
+</ul>
+<div class="table-wrapper"><table><thead><tr><th>Starter</th><th>Para qué</th><th>Lo verás en</th></tr></thead><tbody>
+<tr><td><code>spring-boot-starter-webmvc</code></td><td>Controladores, API REST, servidor Tomcat embebido</td><td><a href="spring-mvc.html">Spring MVC</a></td></tr>
+<tr><td><code>spring-boot-starter-thymeleaf</code></td><td>Plantillas HTML (SSR)</td><td><a href="spring-mvc-ssr.html">SSR</a></td></tr>
+<tr><td><code>spring-boot-starter-validation</code></td><td><code>@Valid</code>, <code>@NotBlank</code>...</td><td><a href="spring-validaciones.html">Validaciones</a></td></tr>
+<tr><td><code>spring-boot-starter-security-oauth2-resource-server</code></td><td>Seguridad con JWT</td><td><a href="spring-seguridad.html">Seguridad</a></td></tr>
+<tr><td><code>spring-boot-starter-restclient</code></td><td>Llamar a otras APIs con <code>RestClient</code></td><td><a href="spring-cliente.html">Cliente HTTP</a></td></tr>
+<tr><td><code>spring-boot-starter-actuator</code></td><td>Salud y métricas</td><td><a href="despliegue-monitorizacion-actuator.html">Spring Actuator</a></td></tr>
+<tr><td><code>spring-boot-starter-test</code></td><td>JUnit, Mockito, AssertJ (<code>scope</code> test)</td><td><a href="../../tema7/tests/herramientas-unit-junit.html">Tests</a></td></tr>
+<tr><td><code>spring-boot-starter-data-jpa</code></td><td>Acceso a bases de datos con JPA</td><td><a href="../../tema8/persistencia/spring-data.html">Spring Data</a></td></tr>
+<tr><td><code>spring-boot-starter-flyway</code></td><td>Migraciones de base de datos</td><td><a href="../../tema8/persistencia/spring-data-migraciones.html">Migraciones</a></td></tr>
+</tbody></table>
+</div>
+<ul>
+<li>Las librerías que <strong>no</strong> gestiona Spring Boot sí necesitan <code>&lt;version&gt;</code>. Por ejemplo, la de <a href="spring-openapi.html">OpenAPI</a> (<code>springdoc-openapi-starter-webmvc-ui</code>). Si la olvidas, Maven se niega a construir:</li>
+</ul>
+<pre><code class="language-text">[ERROR] 'dependencies.dependency.version' for com.google.guava:guava:jar is missing.
+</code></pre>
+<h3 id="Ámbitos-scope"><a class="header" href="#Ámbitos-scope">Ámbitos (<code>scope</code>)</a></h3>
+<p>No todas las dependencias se necesitan siempre:</p>
+<div class="table-wrapper"><table><thead><tr><th><code>scope</code></th><th>Disponible en</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td><code>compile</code> (por defecto)</td><td>Código, tests y el jar final</td><td><code>spring-boot-starter-webmvc</code></td></tr>
+<tr><td><code>test</code></td><td>Solo en <code>src/test</code>; no va al jar</td><td><code>spring-boot-starter-test</code></td></tr>
+<tr><td><code>runtime</code></td><td>Al ejecutar, pero no al compilar</td><td>El driver de la base de datos (<code>h2</code>)</td></tr>
+</tbody></table>
+</div>
+<h3 id="comandos"><a class="header" href="#comandos">Comandos</a></h3>
+<p>Los proyectos que genera Spring Boot traen el <strong>wrapper</strong> <code>mvnw</code> (<code>mvnw.cmd</code> en Windows): un pequeño script que descarga la versión correcta de Maven la primera vez. No hace falta instalar Maven; todo el equipo usa la misma versión.</p>
+<pre><code class="language-bash">./mvnw compile            # Descarga dependencias y compila src/main
+./mvnw test               # Compila y ejecuta los tests
+./mvnw package            # Tests + crea el jar en target/
+./mvnw spring-boot:run    # Arranca la aplicación
+./mvnw dependency:tree    # Muestra el árbol de dependencias
+</code></pre>
+<p>Cada comando ejecuta una <strong>fase</strong> y todas las anteriores: <code>package</code> incluye <code>compile</code> y <code>test</code>. Para saltarse los tests (solo si sabes por qué): <code>./mvnw package -DskipTests</code>.</p>
+<blockquote>
+<p>🔍 <strong>Nota:</strong> <em>En IntelliJ, tras editar el <code>pom.xml</code> aparece un icono de Maven flotante ("Load Maven Changes"): púlsalo para que el IDE descargue las dependencias nuevas. También tienes la pestaña "Maven" a la derecha, con todas las fases para ejecutarlas con doble clic.</em></p>
+</blockquote>
+<h3 id="añadir-una-dependencia-paso-a-paso"><a class="header" href="#añadir-una-dependencia-paso-a-paso">Añadir una dependencia, paso a paso</a></h3>
+<p>Imagina que quieres convertir nombres de contador como <code>pageVisits</code> en <code>page-visits</code>. La librería <a href="https://github.com/google/guava">Guava</a> de Google ya lo hace:</p>
+<ol>
+<li><strong>Búscala</strong> en <a href="https://central.sonatype.com/artifact/com.google.guava/guava">Maven Central</a> y copia el fragmento de la pestaña "Maven" con la última versión.</li>
+<li><strong>Pégala</strong> dentro de <code>&lt;dependencies&gt;</code> en el <code>pom.xml</code>. Como Spring Boot no gestiona Guava, lleva versión:
+<pre><code class="language-xml">&lt;dependency&gt;
+  &lt;groupId&gt;com.google.guava&lt;/groupId&gt;
+  &lt;artifactId&gt;guava&lt;/artifactId&gt;
+  &lt;version&gt;33.8.0-jre&lt;/version&gt;
+&lt;/dependency&gt;
+</code></pre>
+</li>
+<li><strong>Recarga</strong> Maven en IntelliJ (o ejecuta <code>./mvnw compile</code>).</li>
+<li><strong>Úsala</strong>:
+<pre><code class="language-java">import com.google.common.base.CaseFormat;
+
+String slug = CaseFormat.LOWER_CAMEL.to(CaseFormat.LOWER_HYPHEN, "pageVisits");   // "page-visits"
+</code></pre>
+</li>
+</ol>
+<p>Para una dependencia de Spring Boot es igual, pero sin <code>&lt;version&gt;</code>. Es lo que harás en el apartado de <a href="spring-validaciones.html">Validaciones</a> con <code>spring-boot-starter-validation</code>.</p>
+<blockquote>
+<p><strong>🧠 Autoevaluación:</strong> ¿Por qué <code>spring-boot-starter-validation</code> no lleva <code>&lt;version&gt;</code> en el <code>pom.xml</code>?</p>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Porque Maven siempre descarga la última versión.</li>
+<li><input disabled="" type="checkbox" checked=""/>
+Porque el padre <code>spring-boot-starter-parent</code> fija una versión probada con el resto de Spring.</li>
+<li><input disabled="" type="checkbox"/>
+Porque los starters no tienen versión.</li>
+</ul>
+<p><em>Si no hay padre que la gestione (como con Guava o springdoc), la versión es obligatoria y Maven da error si falta.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>🧠 Autoevaluación:</strong> Añades JUnit con <code>&lt;scope&gt;test&lt;/scope&gt;</code>. ¿Qué ocurre?</p>
+<ul>
+<li><input disabled="" type="checkbox"/>
+No se puede usar en ninguna parte.</li>
+<li><input disabled="" type="checkbox" checked=""/>
+Se puede usar en <code>src/test</code>, pero no en <code>src/main</code> ni se incluye en el jar.</li>
+<li><input disabled="" type="checkbox"/>
+Se incluye en el jar para poder ejecutar los tests en producción.</li>
+</ul>
+</blockquote>
+<blockquote>
+<p><strong>🧠 Autoevaluación:</strong> Clonas el proyecto de un compañero y ejecutas <code>./mvnw test</code> sin tener Maven instalado. ¿Qué pasa?</p>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Falla: hay que instalar Maven antes.</li>
+<li><input disabled="" type="checkbox" checked=""/>
+El wrapper descarga Maven y después las dependencias que falten en <code>~/.m2</code>.</li>
+<li><input disabled="" type="checkbox"/>
+Falla: las dependencias deberían estar subidas al repo.</li>
+</ul>
+<p><em>Igual que <code>node_modules</code> en npm, las librerías no se suben a git: se descargan a partir del <code>pom.xml</code>.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>❓ Ejercicio:</strong> <em>En el proyecto que generaste en <a href="spring-mvc.html">Spring MVC</a>, ejecuta <code>./mvnw dependency:tree</code> y busca qué servidor web embebido trae <code>spring-boot-starter-webmvc</code>. Después añade Guava como se explica arriba y usa <code>CaseFormat</code> en un endpoint <code>GET /api/slug?name=pageVisits</code> que devuelva <code>page-visits</code>. ¿Qué error da Maven si quitas la <code>&lt;version&gt;</code>?</em></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../tema6/backend/jakarta-di.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../../tema6/backend/spring.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../tema6/backend/jakarta-di.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../../tema6/backend/spring.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr.min.js"></script>
+        <script src="../../mark.min.js"></script>
+        <script src="../../searcher.js"></script>
+
+        <script src="../../clipboard.min.js"></script>
+        <script src="../../highlight.js"></script>
+        <script src="../../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../theme/theme.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

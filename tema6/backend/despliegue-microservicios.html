@@ -188,12 +188,23 @@
 <li>Evitar que los problemas en un microservicio afecten al resto del sistema, el cual puede seguir dando el servicio básico.</li>
 </ul>
 <p><object type="image/svg+xml" data="./files/img/microservices.excalidraw.svg" width="100%"></object></p>
+<p>Pero esas ventajas tienen un coste, porque lo que antes eran llamadas a métodos dentro de un proceso pasan a ser llamadas por la red:</p>
+<ul>
+<li><strong>Latencia</strong>: cada llamada entre servicios añade milisegundos (y una petición puede encadenar varias).</li>
+<li><strong>Consistencia</strong>: cada microservicio tiene su propia base de datos, así que ya no hay una transacción que abarque todo. Los datos de distintos servicios pueden estar desincronizados durante un tiempo, y hay que diseñar qué pasa si una operación falla a medias.</li>
+<li><strong>Operación</strong>: hay que desplegar, versionar, configurar y <a href="despliegue-monitorizacion.html">monitorizar</a> decenas de procesos en lugar de uno.</li>
+<li><strong>Resiliencia</strong>: la red y los demás servicios fallan, así que cada llamada necesita <a href="spring-cliente.html#timeouts">timeouts</a>, reintentos (solo en operaciones que se puedan repetir sin efectos dobles) y un <em>circuit breaker</em><sup class="footnote-reference" id="fr-3-1"><a href="#footnote-3">3</a></sup>, que deja de llamar durante un rato a un servicio que está fallando para no saturarlo ni bloquearse esperándolo.</li>
+</ul>
+<p>Por eso suele empezarse con un <a href="despliegue-monolitico.html">monolito</a> y extraer microservicios solo cuando una parte lo necesita de verdad.</p>
 <hr>
 <ol class="footnote-definition"><li id="footnote-1">
 <p>Para ello se suelen empaquetar en <a href="https://es.wikipedia.org/wiki/Virtualizaci%C3%B3n_a_nivel_de_sistema_operativo">contenedores</a> y desplegar en plataformas que gestionan el hardware, como <a href="https://kubernetes.io/">Kubernetes</a>. <a href="#fr-1-1">↩</a></p>
 </li>
 <li id="footnote-2">
 <p>Pero manteniendo la definición de sus APIs ("contratos" con el resto de servicios y clientes). <a href="#fr-2-1">↩</a></p>
+</li>
+<li id="footnote-3">
+<p>Ver la explicación del patrón de <a href="https://martinfowler.com/bliki/CircuitBreaker.html">Martin Fowler</a>. En Java se suele implementar con librerías como <a href="https://resilience4j.readme.io/">Resilience4j</a>. <a href="#fr-3-1">↩</a></p>
 </li>
 </ol>
                     </main>

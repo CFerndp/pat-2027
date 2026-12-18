@@ -187,10 +187,11 @@
 <pre><code class="language-bash">telnet httpbin.org 80
 </code></pre>
 <pre><code class="language-http">GET /anything?param1=?&amp;#=&amp;param2=value2 HTTP/1.0
+Host: httpbin.org
 
 </code></pre>
 <blockquote>
-<p><strong>❓ Pregunta:</strong> <em>¿Qué problema puede causar el valor del primer parámetro? ¿qué ocurre cuando mandas <code>GET /anything?param1=%3F%26%23%3D&amp;param2=value2 HTTP/1.0</code>?</em></p>
+<p><strong>❓ Pregunta:</strong> <em>¿Qué problema puede causar el valor del primer parámetro? ¿qué ocurre cuando mandas <code>GET /anything?param1=%3F%26%23%3D&amp;param2=value2 HTTP/1.0</code> (manteniendo la línea <code>Host</code>)?</em></p>
 </blockquote>
 <blockquote>
 <p>🔍 <strong>Nota:</strong> <em><a href="https://httpbin.org">httpbin.org</a> es un servicio para jugar con diversas funcionalidades de HTTP. La petición a <code>/anything</code>, por ejemplo, nos responde con lo que le ha llegado en la petición.</em></p>
@@ -199,6 +200,7 @@
 <li>
 <p><code>POST</code> permite enviar datos al servidor. Vuelve a hacer el <strong>paso 1</strong> con este otro contenido:</p>
 <pre><code class="language-http">POST /anything HTTP/1.0
+Host: httpbin.org
 Content-Length: 5
 
 12345
@@ -209,8 +211,10 @@ Content-Length: 5
 </blockquote>
 </li>
 <li>
-<p>Si no sabemos el tamaño de los datos que queremos mandar, se puede enviar la información por partes de tamaño conocido<sup class="footnote-reference" id="fr-3-1"><a href="#footnote-3">3</a></sup>. Prueba esta otra petición:</p>
-<pre><code class="language-http">POST /anything HTTP/1.0
+<p>Si no sabemos el tamaño de los datos que queremos mandar, se puede enviar la información por partes de tamaño conocido<sup class="footnote-reference" id="fr-3-1"><a href="#footnote-3">3</a></sup>. Esto solo existe a partir de HTTP/1.1. Prueba esta otra petición:</p>
+<pre><code class="language-http">POST /anything HTTP/1.1
+Host: httpbin.org
+Connection: close
 Transfer-Encoding: chunked
 
 9
@@ -236,11 +240,8 @@ otra parte
 </blockquote>
 </li>
 <li>
-<p>Hasta ahora, hemos usado HTTP 1.0 y 1.1. HTTP 2 y 3 son protocolos binarios y HTTP/3 no usa TCP por lo que no podemos probarlo con <code>telnet</code>. Además, no todos los clientes y servidores los implementan por lo que para usarlos se necesita negociar el protocolo previamente mediante HTTP o TLS. Ejecuta los siguientes comandos:</p>
-<pre><code class="language-bash"># Negociación vía HTTP/1.1:
-curl http://httpbin.org/anything -d "12345" -v --http2
-# Negociación vía TLS/ALPN:
-curl https://httpbin.org/anything -d "12345" -v --http2
+<p>Hasta ahora, hemos usado HTTP 1.0 y 1.1. HTTP 2 y 3 son protocolos binarios y HTTP/3 no usa TCP por lo que no podemos probarlo con <code>telnet</code>. Además, no todos los clientes y servidores los implementan por lo que para usarlos se necesita negociar el protocolo previamente. En la práctica, HTTP/2 se usa sobre conexiones seguras y se negocia durante el saludo TLS (ALPN). Ejecuta el siguiente comando y busca en la salida las líneas que contienen <code>ALPN</code> y <code>HTTP/2</code>:</p>
+<pre><code class="language-bash">curl https://httpbin.org/anything -d "12345" -v --http2
 </code></pre>
 </li>
 </ol>
@@ -266,7 +267,7 @@ En la cabecera <code>Host</code>.</li>
 <p>Cada "chunk" se envía indicando primero su longitud en hexadecimal y después su contenido en una nueva línea. Para finalizar se envía un "chunk" vacío: <code>0\r\n\r\n</code>. <a href="#fr-3-1">↩</a></p>
 </li>
 <li id="footnote-4">
-<p><code>Content-Type</code> es la cabecera que indica el tipo de datos que se envían. Se utilizan <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types#important_mime_types_for_web_developers">MIME types</a> para identificarlos. Además, puede venir acompañada de la codificación de caracteres utilizada en los datos. Por ejemplo, para las peticiones que hemos hecho usaríamos <code>Content-Type: text/plain; charset=utf-8</code>. <a href="#fr-4-1">↩</a></p>
+<p><code>Content-Type</code> es la cabecera que indica el tipo de datos que se envían. Se utilizan <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/MIME_types#important_mime_types_for_web_developers">MIME types</a> para identificarlos. Además, puede venir acompañada de la codificación de caracteres utilizada en los datos. Por ejemplo, para las peticiones que hemos hecho usaríamos <code>Content-Type: text/plain; charset=utf-8</code>. <a href="#fr-4-1">↩</a></p>
 </li>
 </ol>
                     </main>

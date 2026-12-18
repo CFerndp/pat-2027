@@ -180,10 +180,18 @@
                     <main>
                         <h1 id="backend"><a class="header" href="#backend">Backend</a></h1>
 <h2 id="jakarta-ee"><a class="header" href="#jakarta-ee">Jakarta EE</a></h2>
-<p>Cada lenguaje de programación define su propia arquitectura de aplicaciones web. <a href="https://en.wikipedia.org/wiki/Jakarta_EE">Jakarta Enterprise Edition</a> es la definida por la comunidad Java. Añade a la edición Java Standard funcionalidades extra para poder ejecutar aplicaciones en un servidor.</p>
+<p>Cada lenguaje de programación define su propia arquitectura de aplicaciones web. <a href="https://jakarta.ee/specifications/platform/11/">Jakarta Enterprise Edition</a> es la definida por la comunidad Java (antes se llamaba Java EE, y desde 2017 la gestiona la Eclipse Foundation; Spring Boot 4 se basa en Jakarta EE 11). Añade a la edición Java Standard (Java SE) funcionalidades extra para poder ejecutar aplicaciones en un servidor.</p>
 <p><object type="image/svg+xml" data="./files/img/jakarta-ee.excalidraw.svg" width="100%"></object></p>
 <p>Este entorno de ejecución permite tratar concurrentemente varias peticiones y respuestas, dirigirlas a las  aplicaciones MVC desplegadas en él, y que las excepciones en cada una no afecten al resto.</p>
 <p><object type="image/svg+xml" data="./files/img/concurrencia.excalidraw.svg" width="100%"></object></p>
+<p>Hay dos formas de montar ese entorno de ejecución:</p>
+<div class="table-wrapper"><table><thead><tr><th></th><th>Servidor de aplicaciones</th><th>Servidor embebido (Spring Boot)</th></tr></thead><tbody>
+<tr><td><strong>Qué se instala</strong></td><td>Un servidor (WildFly, GlassFish, Tomcat...) en el que se despliegan una o varias aplicaciones empaquetadas como <code>.war</code></td><td>Nada: el servidor (Tomcat por defecto) va dentro de la propia aplicación</td></tr>
+<tr><td><strong>Qué se ejecuta</strong></td><td>Un proceso del servidor con varias aplicaciones dentro</td><td>Un jar ejecutable (<code>java -jar app.jar</code>): un proceso por aplicación</td></tr>
+<tr><td><strong>Quién elige versiones</strong></td><td>El servidor fija las versiones de las librerías Jakarta EE</td><td>Cada aplicación elige las suyas</td></tr>
+</tbody></table>
+</div>
+<p>Hoy lo más habitual es el servidor embebido: cada aplicación es independiente, se arranca igual en el portátil que en producción y encaja con el <a href="despliegue-monolitico.html">despliegue</a> en contenedores o plataformas en la nube.</p>
 
                     </main>
 

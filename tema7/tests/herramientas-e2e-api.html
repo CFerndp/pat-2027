@@ -184,38 +184,47 @@
 <h4 id="api"><a class="header" href="#api">API</a></h4>
 <p>Para interfaces REST, existen herramientas gráficas como Postman que permiten probar manual y <a href="https://medium.com/better-practices/from-manual-to-automated-testing-the-roadblocks-and-the-journey-6333dfacc5ae">automáticamente</a>. Spring Boot también facilita hacer tests E2E levantando automáticamente el servidor. Como el API está protegido con <a href="../../tema6/backend/spring-seguridad-autenticacion.html">JWT</a>, el test hace primero login para obtener un token:</p>
 <blockquote>
-<p>🔍 <strong>Nota:</strong> <em>Desde Spring Boot 4, <code>TestRestTemplate</code> está en un módulo aparte. Añade al <code>pom.xml</code> las dependencias <code>spring-boot-restclient</code> y <code>spring-boot-resttestclient</code> (grupo <code>org.springframework.boot</code>) con <code>&lt;scope&gt;test&lt;/scope&gt;</code>.</em></p>
+<p>🔍 <strong>Nota:</strong> <em><code>RestTestClient</code> (de Spring Framework 7) sustituye a <code>TestRestTemplate</code>, que está basado en el antiguo <code>RestTemplate</code>. Viene incluido en la dependencia <code>spring-boot-starter-webmvc-test</code> del proyecto.</em></p>
 </blockquote>
-<pre><code class="language-java">@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT)
+<pre><code class="language-java">@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@AutoConfigureRestTestClient
 class CounterRestControllerE2ETest {
-  private final TestRestTemplate restTemplate = new TestRestTemplate();
-  private final HttpHeaders headers = new HttpHeaders();
+  @Autowired RestTestClient client;
+  String token;
 
-  @BeforeEach public void login() {
-    LoginController.Token token = restTemplate.postForObject(
-      "http://localhost:8080/api/login",
-      new LoginController.Credentials("admin", "password"),
-      LoginController.Token.class);
-    headers.setBearerAuth(token.token());
-    headers.setContentType(MediaType.APPLICATION_JSON);
+  @BeforeEach void login() {
+    token = client.post().uri("/api/login")
+      .contentType(MediaType.APPLICATION_JSON)
+      .body(new LoginController.Credentials("admin", "password"))
+      .exchange()
+      .expectStatus().isOk()
+      .expectBody(LoginController.Token.class)
+      .returnResult().getResponseBody().token();
   }
 
-  @Test public void existingCounterTest() {
+  @Test void existingCounterTest() {
     // Given ...
     String counter = "{\"name\":\"visits\",\"total\":0}";
-    restTemplate.exchange(
-      "http://localhost:8080/api/counters", HttpMethod.POST,
-      new HttpEntity&lt;&gt;(counter, headers), String.class);
+    client.post().uri("/api/counters")
+      .headers(headers -&gt; headers.setBearerAuth(token))
+      .contentType(MediaType.APPLICATION_JSON)
+      .body(counter)
+      .exchange();
     // When ...
-    ResponseEntity&lt;String&gt; response = restTemplate.exchange(
-      "http://localhost:8080/api/counters/visits",
-      HttpMethod.GET, new HttpEntity&lt;&gt;(headers), String.class);
+    client.get().uri("/api/counters/visits")
+      .headers(headers -&gt; headers.setBearerAuth(token))
+      .exchange()
     // Then ...
-    Assertions.assertEquals(HttpStatus.OK, response.getStatusCode());
-    Assertions.assertEquals(counter, response.getBody());
+      .expectStatus().isOk()
+      .expectBody().json(counter);
   }
 }
 </code></pre>
+<ul>
+<li><code>RANDOM_PORT</code> arranca el servidor en un puerto libre cualquiera, así el test no choca con la aplicación si ya la tienes arrancada en el 8080.</li>
+<li><code>@AutoConfigureRestTestClient</code> prepara un <code>RestTestClient</code> que ya apunta a ese puerto, por eso las URL son relativas (<code>/api/counters</code>).</li>
+<li><code>RestTestClient</code> hace la petición (<code>exchange()</code>) y comprueba la respuesta encadenando expectativas: <code>expectStatus()</code> para el código y <code>expectBody()</code> para el contenido.</li>
+</ul>
 <blockquote>
 <p><strong>❓ Ejercicio:</strong> <em>Añade la clase anterior a los tests del proyecto MVC, e implementa un test que verifique la respuesta cuando se intenta recuperar un contador no existente, y otro que la verifique cuando no se envía token. Vuelve a ejecutar los tests con informe de cobertura para ver si ha aumentado.</em></p>
 </blockquote>

@@ -182,7 +182,7 @@
 <h2 id="diseño-adaptable"><a class="header" href="#diseño-adaptable">Diseño adaptable</a></h2>
 <h3 id="media-queries"><a class="header" href="#media-queries">Media queries</a></h3>
 <p>Además de hacer diseños que se adaptan al espacio disponible, hay situaciones en las que es mejor tener un diseño con diferente disposición de los contenidos. Por ejemplo: para pantallas muy grandes o muy pequeñas, cuando el dispositivo está en una orientación diferente, si la pantalla es táctil, etc.</p>
-<p>Para ello se utilizan "media queries" que aplican ciertas reglas CSS solo si se cumple la condición indicada: <code>@media (condición) { reglas CSS ... }</code>. Hay varias <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Media_Queries/Using_media_queries">condiciones</a>, las más utilizadas son <code>min-width</code> y <code>max-width</code> que consultan el ancho actual de la ventana gráfica de la página.</p>
+<p>Para ello se utilizan "media queries" que aplican ciertas reglas CSS solo si se cumple la condición indicada: <code>@media (condición) { reglas CSS ... }</code>. Hay varias <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using">condiciones</a>, la más utilizada es el ancho actual de la ventana gráfica de la página, que se escribe con la <strong>sintaxis de rango</strong>: <code>(width &lt;= 400px)</code>, <code>(width &gt;= 60rem)</code> o <code>(40rem &lt;= width &lt;= 60rem)</code>. En código antiguo verás la forma equivalente <code>(max-width: 400px)</code> y <code>(min-width: 60rem)</code>.</p>
 <div class="codepen" data-prefill="{}" data-height="350" data-theme-id="light" data-default-tab="css,result" data-editable="true" style="opacity:0">
   <pre data-lang="html">&lt;body>
   &lt;header class="header">Cabecera&lt;/header>
@@ -203,7 +203,7 @@
   text-align: center;
   font: 12px sans-serif;
 }
-@media (max-width: 400px) {
+@media (width <= 400px) {
   body {
     grid-template-columns: 1fr;
     grid-template-areas:
@@ -243,6 +243,19 @@ body * {
 </blockquote>
 <blockquote>
 <p>🔍 <strong>Nota:</strong> <em>Para probar las media queries puedes modificar el ancho de la ventana del navegador manualmente o usar las herramientas para desarrolladores: Botón derecho <code>➜</code> "Inspeccionar" <code>➜</code> "Diseño adaptable" o "Barra de herramientas de dispositivos" (icono de móvil/tablet).</em></p>
+</blockquote>
+<p>Las media queries también consultan <strong>preferencias del usuario</strong> configuradas en su sistema operativo:</p>
+<pre><code class="language-css">/* El usuario ha elegido el tema oscuro */
+@media (prefers-color-scheme: dark) {
+  body { background: #111; color: #eee; }
+}
+/* El usuario ha pedido reducir las animaciones (mareos, epilepsia...) */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+</code></pre>
+<blockquote>
+<p>🔍 <strong>Nota:</strong> <em>Puedes simular estas preferencias sin cambiar tu sistema: en las herramientas para desarrolladores de Chrome, menú <code>⋮</code> ➜ "More tools" ➜ "Rendering" ➜ "Emulate CSS media feature prefers-color-scheme".</em></p>
 </blockquote>
 
                     </main>

@@ -188,27 +188,31 @@
   try {
     const response = await fetch('URL', {
       method: 'POST',
-      mode: 'cors',
       headers: {'Accept': 'application/json', 'Content-Type': 'application/json'},
       body: JSON.stringify({body: 'request'}),
     });
-    if (response.ok) {
-      const object = await response.json();
-      console.log('Respuesta OK:', object);
-      return object;
-    } else {
-      console.log('Respuesta KO:', response.status);
-      throw response;
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
     }
+    const object = await response.json();
+    console.log('Respuesta OK:', object);
+    return object;
   } catch (error) {
     console.error('Error inesperado:', error);
     throw error;
   }
 }
+// Una función async siempre devuelve una promesa, así que quien la llama también espera:
 const responseObject = await request();
 </code></pre>
 <blockquote>
-<p><strong>❓ Ejercicio:</strong> <em>Cambia el código del ejemplo anterior para que en utilice <code>async</code> y <code>await</code>.</em></p>
+<p>⚠️ <strong>Importante</strong>: <em><code>await</code> solo se puede usar dentro de una función <code>async</code>... salvo en la consola del navegador y en los <a href="apis.html#m%C3%B3dulos">módulos</a> (<code>&lt;script type="module"&gt;</code>), donde se permite a nivel superior, como en la última línea. En un <code>&lt;script&gt;</code> clásico esa línea da <code>SyntaxError</code>: usa <code>request().then(object =&gt; ...)</code> o llámala desde otra función <code>async</code>.</em></p>
+</blockquote>
+<blockquote>
+<p>🔍 <strong>Nota:</strong> <em>Dos opciones de <code>fetch</code> muy útiles: <code>AbortSignal.timeout(ms)</code> cancela la petición si tarda demasiado (<code>await fetch(url, { signal: AbortSignal.timeout(5000) })</code> lanza un error a los 5 s), y <code>Promise.all</code> lanza varias peticiones a la vez y espera a todas: <code>const [a, b] = await Promise.all([fetch(url1), fetch(url2)]);</code>.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>❓ Ejercicio:</strong> <em>Cambia el código del ejemplo anterior para que utilice <code>async</code> y <code>await</code>.</em></p>
 <div class="codepen" data-height="460" data-theme-id="light" data-default-tab="js" data-editable="true" style="opacity:0" data-prefill='{}'>
  <pre data-lang="html">&lt;body>
 &lt;div class="card">
@@ -217,7 +221,7 @@ const responseObject = await request();
     &lt;div>
       &lt;h5 id="title">No tienes mensajes&lt;/h5>
       &lt;p id="message">&lt;span class="icon">💬&lt;/span>&lt;/p>
-      &lt;button id="button" type="button" onclick="refresh()">Actualizar&lt;/button>
+      &lt;button id="button" type="button">Actualizar&lt;/button>
     &lt;/div>
   &lt;/div>
   &lt;div id="status" class="footer">Sin actualizar&lt;/div>
@@ -236,7 +240,7 @@ const showMessages = function(messages) {
 }
 const showError = function(error) {
   toggleButtonState('enabled');
-  status.innerHTML = `⚠️ Error al actualizar (${error})`;
+  status.textContent = `⚠️ Error al actualizar (${error.message})`;
 }
 const showRefreshing = function() {
   toggleButtonState('disabled');
@@ -249,7 +253,17 @@ const refresh = function() {
   showRefreshing();
   request();
 }
-</pre><pre data-lang="css">html { font-size: 75%; padding: 2rem; }</pre></div></blockquote>
+button.addEventListener('click', refresh);
+</pre><pre data-lang="css">html { font-size: 75%; padding: 2rem; }</pre></div>
+</blockquote>
+<blockquote>
+<p><strong>❓ Ejercicio:</strong> <em>Consume el API de contadores del <a href="../../tema6/backend/spring-mvc-api.html">backend del curso</a>. Crea una página con un campo de texto y un botón que, usando <code>fetch</code> con <code>async</code>/<code>await</code>, pida <code>GET http://localhost:8080/api/counters/{name}</code> con el nombre escrito, y muestre a partir de la respuesta (<code>{ "name": "visits", "total": 3 }</code>) el texto <code>El valor de "visits" es: 3.</code> Ten en cuenta que:</em></p>
+<ol>
+<li><em>El API está protegido con JWT: obtén un token con <code>POST /api/login</code> (por ejemplo, desde Postman) y envíalo en la cabecera <code>Authorization: Bearer &lt;token&gt;</code>.</em></li>
+<li><em>La página se sirve desde otro origen (por ejemplo, Live Preview en <code>http://127.0.0.1:3000</code>), así que el navegador bloqueará la respuesta hasta que <a href="../../tema6/backend/spring-seguridad-cors.html">configures CORS en Spring</a>.</em></li>
+<li><em>Si la respuesta no es correcta (por ejemplo, un <code>401</code> porque el token no es válido o ha caducado), muestra un mensaje de error con el código HTTP.</em></li>
+</ol>
+</blockquote>
 
                     </main>
 

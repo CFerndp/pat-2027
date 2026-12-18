@@ -183,11 +183,11 @@
 <p>Las respuestas HTTP tienen un formato similar al de las peticiones, y están compuestas por: línea de estado (<code>HTTP/{version} {código} {descripción}</code>), cabeceras y cuerpo. Los códigos de estado se agrupan en 5 categorías: <code>1xx</code> informativo, <code>2xx</code> éxito, <code>3xx</code> redirección, <code>4xx</code> error del cliente y <code>5xx</code> error del servidor.</p>
 <ol>
 <li>
-<p>Un ejemplo de respuesta <code>1xx</code> se produce cuando se negocia el protocolo de comunicación con el servidor (como vimos en HTTP/2 o en el caso de WebSockets<sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">1</a></sup>). Usa este <code>telnet</code> para hacer la siguiente petición:</p>
-<pre><code class="language-bash">telnet demo.piesocket.com 80
+<p>Un ejemplo de respuesta <code>1xx</code> se produce cuando se cambia de protocolo de comunicación con el servidor, como en el caso de WebSockets<sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">1</a></sup>. Este servidor solo acepta conexiones seguras, así que usa <code>openssl</code> (como en el último paso de <a href="conexiones.html">Conexiones</a>) para hacer la siguiente petición:</p>
+<pre><code class="language-bash">openssl s_client -quiet -connect echo.websocket.org:443
 </code></pre>
-<pre><code class="language-http">GET /v3/channel_123 HTTP/1.1
-Host: demo.piesocket.com
+<pre><code class="language-http">GET / HTTP/1.1
+Host: echo.websocket.org
 Upgrade: websocket
 Connection: Upgrade
 Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==
@@ -200,9 +200,11 @@ Sec-WebSocket-Version: 13
 <pre><code class="language-bash">telnet httpbin.org 80
 </code></pre>
 <pre><code class="language-http">GET /image/png HTTP/1.0
+Host: httpbin.org
 
 </code></pre>
 <pre><code class="language-http">GET /gzip HTTP/1.0
+Host: httpbin.org
 
 </code></pre>
 <blockquote>
@@ -226,9 +228,11 @@ Host: github.com
 <pre><code class="language-bash">telnet httpbin.org 80
 </code></pre>
 <pre><code class="language-http">GET /basic-auth/user/pass HTTP/1.0
+Host: httpbin.org
 
 </code></pre>
 <pre><code class="language-http">GET /basic-auth/user/pass HTTP/1.0
+Host: httpbin.org
 Authorization: Basic dXNlcjpwYXNz
 
 </code></pre>
@@ -241,6 +245,7 @@ Authorization: Basic dXNlcjpwYXNz
 <pre><code class="language-bash">telnet httpbin.org 80
 </code></pre>
 <pre><code class="language-http">GET /status/503 HTTP/1.0
+Host: httpbin.org
 
 </code></pre>
 </li>

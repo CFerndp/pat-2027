@@ -184,6 +184,10 @@
 <blockquote>
 <p><strong>💡 Concepto:</strong> En la programación imperativa se describe <strong>cómo</strong> llegar al resultado: el programa es una lista de órdenes que van modificando el <strong>estado</strong> (las variables) paso a paso. Es el modelo más cercano a cómo funciona el procesador.</p>
 </blockquote>
+<p>En Java, buscar el máximo de una lista de forma imperativa consiste en ir modificando una variable paso a paso:</p>
+<pre><code class="language-java">int max = Integer.MIN_VALUE;
+for (int value : integers) if (max &lt; value) max = value;
+</code></pre>
 <blockquote>
 <p><strong>🧠 Autoevaluación:</strong> ¿Cuál de estos fragmentos sigue el estilo imperativo?</p>
 <ul>

@@ -192,7 +192,7 @@
   &lt;div class="body">
     &lt;div>
       &lt;p id="container" style="font-size:6rem;">&amp;nbsp;&lt;/p>
-      &lt;button type="button" onclick="refresh()">¡Dame un icono!&lt;/button>
+      &lt;button id="button" type="button">¡Dame un icono!&lt;/button>
     &lt;/div>
   &lt;/div>
 &lt;/div>
@@ -209,6 +209,7 @@ container.innerHTML =
 };
 // Lista de iconos (emojis)
 const icons = ['🚀', '🐱', '🐶', '🌍', '🍕', '🎸', '⚽', '📚', '💡', '🎉', '🌈', '🍎', '🚲', '🎧', '🧩', '🦊', '🐢', '🌵', '☕', '🎨'];
+document.getElementById('button').addEventListener('click', refresh);
 </pre><pre data-lang="css">body { font-family: system-ui, sans-serif; font-size: 14px; margin: 1.5rem; }
 .card { border: 1px solid #ccc; border-radius: 8px; max-width: 40rem; }
 .header, .footer { padding: .5rem 1rem; background: #f3f3f3; color: #666; }
@@ -216,7 +217,7 @@ const icons = ['🚀', '🐱', '🐶', '🌍', '🍕', '🎸', '⚽', '📚', '�
 button, input[type=submit] { padding: .4rem 1rem; border: 0; border-radius: 6px; background: #0b5ed7; color: white; cursor: pointer; }
 button:disabled { opacity: .6; }</pre></div></p>
 <blockquote>
-<p>⚠️ <strong>Importante</strong>: <em>Utilizar la propiedad <code>innerHTML</code> con <strong>textos introducidos por usuarios</strong>, abre la puertas a ataques de <a href="../../tema3/html/vulnerabilidades.html">inyección de HTML</a><a name="innerHTML"></a>. En esos casos es mejor usar <code>textContent</code> que automáticamente convierte los caracteres reservados en <a href="../../tema3/html/contenido-caracteres.html">entidades HTML</a>.</em></p>
+<p>⚠️ <strong>Importante</strong>: <em>Utilizar la propiedad <code>innerHTML</code> con <strong>textos introducidos por usuarios</strong>, abre la puerta a ataques de <a href="../../tema3/html/vulnerabilidades.html">inyección de HTML</a><a name="innerHTML"></a>. En esos casos es mejor usar <code>textContent</code> que automáticamente convierte los caracteres reservados en <a href="../../tema3/html/contenido-caracteres.html">entidades HTML</a>.</em></p>
 </blockquote>
 <ol>
 <li>

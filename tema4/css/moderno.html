@@ -1,0 +1,353 @@
+<!DOCTYPE HTML>
+<html lang="es" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>CSS moderno - Programación de aplicaciones telemáticas</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Ejercicios y prácticas">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon.svg">
+        <link rel="shortcut icon" href="../../favicon.png">
+        <link rel="stylesheet" href="../../css/variables.css">
+        <link rel="stylesheet" href="../../css/general.css">
+        <link rel="stylesheet" href="../../css/chrome.css">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../theme/theme.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Programación de aplicaciones telemáticas</h1>
+
+                    <div class="right-buttons">
+                        <a href="https://github.com/CFerndp/pat-2027" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+                        <a href="https://github.com/CFerndp/pat-2027/edit/main/src/tema4/css/moderno.md" title="Suggest an edit" aria-label="Suggest an edit" rel="edit">
+                            <i id="git-edit-button" class="fa fa-edit"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="css"><a class="header" href="#css">CSS</a></h1>
+<h2 id="css-moderno"><a class="header" href="#css-moderno">CSS moderno</a></h2>
+<p>CSS ha cambiado mucho en los últimos años. Esta página es solo un <strong>mapa</strong>: para que sepas que estas herramientas existen y las reconozcas cuando las veas. Todas funcionan ya en los navegadores actuales. Al final hay un ejemplo que las combina.</p>
+<h3 id="cascada-especificidad-y-layer"><a class="header" href="#cascada-especificidad-y-layer">Cascada, especificidad y <code>@layer</code></a></h3>
+<p>Cuando varias reglas dan valor a la misma propiedad de un elemento, el navegador decide cuál gana en este orden: primero las marcadas con <code>!important</code>, luego la <strong>capa</strong> (<code>@layer</code>), luego la <strong>especificidad</strong> del selector (<code>#id</code> &gt; <code>.clase</code> o <code>:pseudo-clase</code> &gt; <code>etiqueta</code>) y, si empatan, la que aparece <strong>la última</strong>.</p>
+<p>Las capas permiten ordenar el CSS por bloques (base, componentes, utilidades…) de modo que una capa posterior gana a otra anterior <strong>aunque su selector sea menos específico</strong>. Las reglas sin capa ganan a todas las capas.</p>
+<pre><code class="language-css">@layer base, components;                         /* orden: components gana a base */
+@layer base       { #plans button { background: gray; } }
+@layer components { button { background: green; } }  /* gana: verde */
+</code></pre>
+<h3 id="is-where-y-has"><a class="header" href="#is-where-y-has"><code>:is()</code>, <code>:where()</code> y <code>:has()</code></a></h3>
+<ul>
+<li><code>:is(h1, h2, h3) a</code> agrupa selectores: equivale a <code>h1 a, h2 a, h3 a</code>.</li>
+<li><code>:where()</code> es igual pero con especificidad <strong>cero</strong>, muy fácil de sobrescribir (útil en estilos base).</li>
+<li><code>:has()</code> es el "selector padre": elige un elemento según lo que contiene. Por ejemplo, <code>.card:has(input:checked)</code> selecciona la tarjeta que contiene una casilla marcada.</li>
+</ul>
+<h3 id="variables-y-anidamiento"><a class="header" href="#variables-y-anidamiento">Variables y anidamiento</a></h3>
+<p>CSS ya tiene variables (<code>--brand: green;</code> y <code>var(--brand)</code>) y anidamiento de reglas (con <code>&amp;</code> para referirse al selector padre). Se explican en <a href="./preprocesadores.html">Pre-procesadores</a>, junto a sus equivalentes en Sass.</p>
+<h3 id="container-queries"><a class="header" href="#container-queries">Container queries</a></h3>
+<p>Una media query pregunta por el tamaño de la <strong>ventana</strong>; una <em>container query</em> pregunta por el tamaño del <strong>contenedor</strong>. Así un componente se adapta al hueco en el que lo pongas (una columna estrecha, una barra lateral…), sin importar la pantalla:</p>
+<pre><code class="language-css">.actions { container-type: inline-size; }              /* este elemento es un contenedor */
+@container (width &lt; 12rem) { button { width: 100%; } } /* si el contenedor es estrecho */
+</code></pre>
+<h3 id="clamp"><a class="header" href="#clamp"><code>clamp()</code></a></h3>
+<p><code>clamp(mínimo, preferido, máximo)</code> da un valor fluido con límites, sin media queries. Lo viste en <a href="./responsive-unidades.html">Unidades relativas</a>.</p>
+<h3 id="modo-oscuro-color-scheme-y-light-dark"><a class="header" href="#modo-oscuro-color-scheme-y-light-dark">Modo oscuro: <code>color-scheme</code> y <code>light-dark()</code></a></h3>
+<p><code>color-scheme: light dark</code> indica que la página admite ambos temas: el navegador adapta sus propios colores (fondo, formularios, barras de scroll) a la preferencia del usuario. Con <code>light-dark(claro, oscuro)</code> eliges tú cada color sin escribir media queries:</p>
+<pre><code class="language-css">:root { color-scheme: light dark; }
+body  { background: light-dark(white, #1e1e1e); color: light-dark(#222, #eee); }
+</code></pre>
+<h3 id="colores-oklch-y-color-mix"><a class="header" href="#colores-oklch-y-color-mix">Colores: <code>oklch()</code> y <code>color-mix()</code></a></h3>
+<p><code>oklch(luminosidad croma tono)</code> describe el color como lo percibimos: si cambias solo el tono, el color parece igual de claro, lo que facilita crear paletas. <code>color-mix()</code> mezcla dos colores en la proporción que indiques:</p>
+<pre><code class="language-css">:root { --brand: oklch(55% 0.15 160); }                             /* verde */
+.card:hover { background: color-mix(in oklch, var(--brand) 20%, white); } /* verde muy claro */
+</code></pre>
+<h3 id="subgrid"><a class="header" href="#subgrid"><code>subgrid</code></a></h3>
+<p>Un elemento de una rejilla puede ser a su vez rejilla y <strong>heredar las filas o columnas de su padre</strong> con <code>subgrid</code>. Así, en varias tarjetas puestas en fila, los títulos, textos y botones quedan alineados entre sí aunque los textos tengan distinta longitud.</p>
+<hr />
+<p>En este ejemplo aparecen todas las anteriores (busca los comentarios en el CSS):</p>
+<div class="codepen" data-prefill="{}" data-height="480" data-theme-id="light" data-default-tab="css,result" data-editable="true" style="opacity:0">
+<pre data-lang="html">&lt;main id="plans" class="cards">
+  &lt;article class="card">
+    &lt;h3>Básico&lt;/h3>
+    &lt;p>Para empezar.&lt;/p>
+    &lt;div class="actions">&lt;button>Elegir&lt;/button>&lt;/div>
+  &lt;/article>
+  &lt;article class="card">
+    &lt;h3>Profesional con soporte prioritario&lt;/h3>
+    &lt;p>&lt;label>&lt;input type="checkbox"> Marca esta casilla&lt;/label>&lt;/p>
+    &lt;div class="actions">&lt;button>Elegir&lt;/button>&lt;/div>
+  &lt;/article>
+  &lt;article class="card">
+    &lt;h3>Empresa&lt;/h3>
+    &lt;p>Para organizaciones grandes con muchos equipos y necesidades especiales.&lt;/p>
+    &lt;div class="actions">&lt;button>Elegir&lt;/button>&lt;/div>
+  &lt;/article>
+&lt;/main></pre>
+<pre data-lang="css">/* @layer: el orden de las capas decide, no la especificidad */
+@layer base, components;
+@layer base {
+  :root {
+    color-scheme: light dark;          /* admite tema claro y oscuro */
+    --brand: oklch(55% 0.15 160);      /* variable con un color oklch */
+  }
+  body {
+    font-family: sans-serif;
+    background: light-dark(white, #1e1e1e);
+    color: light-dark(#222, #eee);
+  }
+  :is(h3, p) { margin: 0; }            /* :is agrupa selectores */
+  #plans button { background: gray; }  /* muy específico, pero pierde: capa anterior */
+}
+@layer components {
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 1rem;
+  }
+  .card {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;       /* filas alineadas entre tarjetas */
+    gap: .5rem;
+    padding: 1rem;
+    border: 2px solid var(--brand);
+    border-radius: .5rem;
+    /* anidamiento nativo + :has() */
+    &:has(input:checked) {
+      background: color-mix(in oklch, var(--brand) 25%, transparent);
+    }
+    h3 { font-size: clamp(1rem, 8cqi, 1.4rem); }  /* clamp con % del contenedor */
+  }
+  .actions { container-type: inline-size; }  /* contenedor para @container */
+  button {
+    background: var(--brand);          /* gana al #plans button de la capa base */
+    color: white;
+    border: 0;
+    padding: .5rem 1rem;
+    border-radius: .3rem;
+  }
+  @container (width &lt; 12rem) {
+    button { width: 100%; }            /* contenedor estrecho: botón a todo el ancho */
+  }
+}</pre></div>
+<blockquote>
+<p><strong>❓ Ejercicio:</strong> <em>En el ejemplo anterior: (1) marca la casilla y explica qué selector cambia el fondo de la tarjeta; (2) cambia el ancho de la ventana y observa cuándo los botones pasan a ocupar todo el ancho; (3) activa el tema oscuro (herramientas para desarrolladores ➜ "Rendering" ➜ <code>prefers-color-scheme: dark</code>) y comprueba qué colores cambian; (4) quita la línea de <code>subgrid</code> y fíjate en la posición de los botones.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>🧠 Autoevaluación:</strong> En <code>@layer base, components;</code>, la capa <code>base</code> tiene <code>#plans button { color: red; }</code> y la capa <code>components</code> tiene <code>button { color: blue; }</code>. ¿De qué color es el botón?</p>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Rojo, porque <code>#plans button</code> es más específico.</li>
+<li><input disabled="" type="checkbox" checked=""/>
+Azul, porque <code>components</code> se declaró después y el orden de las capas pesa más que la especificidad.</li>
+<li><input disabled="" type="checkbox"/>
+Depende de cuál de las dos reglas esté escrita más abajo en el fichero.</li>
+</ul>
+<p><em>Entre capas distintas manda el orden de las capas; la especificidad solo desempata dentro de la misma capa.</em></p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../tema4/css/preprocesadores.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../../tema5/js/js.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../tema4/css/preprocesadores.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../../tema5/js/js.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr.min.js"></script>
+        <script src="../../mark.min.js"></script>
+        <script src="../../searcher.js"></script>
+
+        <script src="../../clipboard.min.js"></script>
+        <script src="../../highlight.js"></script>
+        <script src="../../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../theme/theme.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

@@ -254,6 +254,25 @@ A ninguno: es parte de la librería estándar de JavaScript.</li>
 </code></pre>
 </li>
 </ol>
+<p>Un <code>&lt;script&gt;</code> normal <strong>para</strong> la lectura del HTML mientras se descarga y ejecuta, y solo ve los elementos que estén por encima de él. Por eso hay tres formas recomendadas de cargar un fichero JS que manipula el DOM:</p>
+<div class="table-wrapper"><table><thead><tr><th>Forma</th><th>Cuándo se ejecuta</th></tr></thead><tbody>
+<tr><td><code>&lt;script src="app.js"&gt;&lt;/script&gt;</code> al final del <code>&lt;body&gt;</code></td><td>Cuando llega a esa línea: todo el HTML anterior ya está en el DOM.</td></tr>
+<tr><td><code>&lt;script src="app.js" defer&gt;&lt;/script&gt;</code> en el <code>&lt;head&gt;</code></td><td>Se descarga en paralelo y se ejecuta cuando el HTML se ha leído entero (justo antes de <code>DOMContentLoaded</code>).</td></tr>
+<tr><td><code>&lt;script type="module" src="app.js"&gt;&lt;/script&gt;</code></td><td>Diferido como <code>defer</code>, y además es un <strong>módulo</strong>.</td></tr>
+</tbody></table>
+</div>
+<h4 id="módulos"><a class="header" href="#módulos">Módulos</a></h4>
+<p>Un fichero cargado con <code>type="module"</code>:</p>
+<ul>
+<li>Tiene su <strong>propio ámbito</strong>: sus variables y funciones no son globales (no se ven desde otros scripts ni desde atributos como <code>onclick="..."</code>).</li>
+<li>Puede usar <code>import</code> y <code>export</code> para compartir código entre ficheros (ver <a href="sintaxis-moderna.html#m%C3%B3dulos">sintaxis moderna</a>), y <code>await</code> fuera de funciones.</li>
+<li>Necesita servirse por <strong>http(s)</strong>: abriendo el HTML con doble click (<code>file://</code>) el navegador bloquea su carga. Usa un servidor local, como Live Preview de VS Code.</li>
+</ul>
+<pre><code class="language-html">&lt;script type="module" src="index.js"&gt;&lt;/script&gt;
+</code></pre>
+<blockquote>
+<p>🔍 <strong>Nota:</strong> <em>Cuando el proyecto usa librerías de npm y herramientas como Vitest, los módulos se gestionan con Node.js: lo verás en <a href="../../tema7/tests/node-npm.html">Node.js y npm</a>.</em></p>
+</blockquote>
 <blockquote>
 <p>🔍 <strong>Nota:</strong> <em>Para depurar el código JS: botón derecho <code>➜</code> "Inspeccionar" <code>➜</code> "Depurador" o "Sources". Selecciona el fichero con el código JS en el árbol de ficheros de la izquierda. Para añadir un punto de ruptura y que la ejecución se pare, marca uno de los números de línea del fichero abierto. Recarga la página si esa línea se ejecutó al cargar la página.</em></p>
 </blockquote>

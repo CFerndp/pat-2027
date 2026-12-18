@@ -202,7 +202,7 @@
   @ManyToOne(optional = false) public User user;
   @ManyToOne(optional = false) public Counter counter;
   @Column(nullable = false) public String type;
-  @Column(nullable = false) public Timestamp date;
+  @Column(nullable = false) public Instant date;
 }
 </code></pre>
 <blockquote>
@@ -225,13 +225,14 @@
 <p>Para que cada usuario pueda marcar contadores como favoritos se usa <code>@ManyToMany</code>. Con <code>@JoinTable</code> se elige el nombre de la tabla intermedia y de sus columnas:</p>
 <pre><code class="language-java">@Entity @Table(name = "users") public class User {
   // ...
-  @ManyToMany
+  @ManyToMany @JsonIgnore
   @JoinTable(name = "favorite",
       joinColumns = @JoinColumn(name = "user_id"),
       inverseJoinColumns = @JoinColumn(name = "counter_id"))
   public Set&lt;Counter&gt; favorites;
 }
 </code></pre>
+<p>Igual que <code>operations</code>, se marca con <code>@JsonIgnore</code>: el API devuelve el <code>User</code> al hacer login, y al generar ese JSON la sesión de JPA ya está cerrada, así que leer la relación perezosa fallaría (ver la nota<sup class="footnote-reference" id="fr-2-2"><a href="#footnote-2">2</a></sup>).</p>
 <p>Al arrancar, Hibernate crea esta tabla, cuya clave primaria es la pareja de claves ajenas, de modo que un mismo contador no puede ser favorito dos veces del mismo usuario:</p>
 <pre><code class="language-sql">create table favorite (
   counter_id bigint not null references counter,
@@ -277,7 +278,7 @@ Con una tabla intermedia <code>enrollment(student_id, course_id)</code>.</li>
 <p>A esta característica se le llama <a href="https://es.wikipedia.org/wiki/Integridad_referencial">integridad referencial</a>. <a href="#fr-1-1">↩</a></p>
 </li>
 <li id="footnote-2">
-<p>Las relaciones <code>@OneToMany</code> y <code>@ManyToMany</code> son <strong>perezosas</strong> (<em>lazy</em>) por defecto: la lista no se carga de la BD hasta que se accede a ella, y fuera de una transacción ese acceso falla. Es otro motivo para devolver <a href="spring-data-dto.html">DTO</a> en lugar de entidades. <a href="#fr-2-1">↩</a></p>
+<p>Las relaciones <code>@OneToMany</code> y <code>@ManyToMany</code> son <strong>perezosas</strong> (<em>lazy</em>) por defecto: la lista no se carga de la BD hasta que se accede a ella, y para eso hace falta que la sesión de JPA siga abierta. Por defecto, Spring Boot la mantiene abierta durante toda la petición HTTP (<code>spring.jpa.open-in-view=true</code>), así que el acceso funciona incluso en el controlador o al generar el JSON, pero lanzando consultas a la BD sin que se note. En el proyecto JPA lo <a href="spring-data-datasource.html">desactivamos</a> (<code>spring.jpa.open-in-view=false</code>): entonces la sesión se cierra al terminar la transacción, y acceder fuera de ella a una relación perezosa no cargada lanza <code>LazyInitializationException</code>. Es otro motivo para devolver <a href="spring-data-dto.html">DTO</a>, construidos dentro de la transacción, en lugar de entidades. <a href="#fr-2-1">↩</a> <a href="#fr-2-2">↩2</a></p>
 </li>
 </ol>
                     </main>

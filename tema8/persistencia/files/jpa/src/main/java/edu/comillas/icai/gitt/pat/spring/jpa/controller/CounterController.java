@@ -2,13 +2,10 @@ package edu.comillas.icai.gitt.pat.spring.jpa.controller;
 
 import edu.comillas.icai.gitt.pat.spring.jpa.entity.Counter;
 import edu.comillas.icai.gitt.pat.spring.jpa.entity.User;
-import edu.comillas.icai.gitt.pat.spring.jpa.repository.CounterRepository;
-import edu.comillas.icai.gitt.pat.spring.jpa.repository.UserRepository;
 import edu.comillas.icai.gitt.pat.spring.jpa.service.CounterService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.CookieValue;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,10 +15,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.server.ResponseStatusException;
-
-import java.sql.SQLException;
-import java.util.Optional;
 
 @RestController
 public class CounterController {

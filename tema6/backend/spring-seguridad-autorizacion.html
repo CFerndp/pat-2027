@@ -191,13 +191,19 @@
 <p><code>@EnableMethodSecurity</code>: en la clase de configuración de Spring Security, para habilitar la anterior anotación.</p>
 </li>
 </ul>
-<p>Con JWT, los roles viajan dentro del token en el <em>claim</em> <code>roles</code>. Por defecto Spring busca los permisos en otro <em>claim</em> (<code>scope</code>), así que hay que indicarle dónde están y que les añada el prefijo <code>ROLE_</code> que espera <code>hasRole</code>. Para ello, añade este bean a <code>SecurityConfig</code>:</p>
+<p>Con JWT, los roles viajan dentro del token en el <em>claim</em> <code>roles</code>. Por defecto Spring solo lee los permisos del <em>claim</em> <code>scope</code> (y les pone el prefijo <code>SCOPE_</code>), así que hay que indicarle también dónde están los roles y que les añada el prefijo <code>ROLE_</code> que espera <code>hasRole</code>. Para ello, añade este bean a <code>SecurityConfig</code>, que combina los dos (es el que usa el proyecto MVC y el que se explica en <a href="spring-seguridad-autenticacion.html">claims a medida</a>):</p>
 <pre><code class="language-java">@Bean public JwtAuthenticationConverter jwtAuthenticationConverter() {
   JwtGrantedAuthoritiesConverter roles = new JwtGrantedAuthoritiesConverter();
   roles.setAuthoritiesClaimName("roles");   // ["USER", "ADMIN"]
   roles.setAuthorityPrefix("ROLE_");        // ➜ ROLE_USER, ROLE_ADMIN
+  JwtGrantedAuthoritiesConverter scopes = new JwtGrantedAuthoritiesConverter();
+                                            // "counters:read" ➜ SCOPE_counters:read
   JwtAuthenticationConverter converter = new JwtAuthenticationConverter();
-  converter.setJwtGrantedAuthoritiesConverter(roles);
+  converter.setJwtGrantedAuthoritiesConverter(jwt -&gt; {
+    List&lt;GrantedAuthority&gt; authorities = new ArrayList&lt;&gt;(roles.convert(jwt));
+    authorities.addAll(scopes.convert(jwt));
+    return authorities;
+  });
   return converter;
 }
 </code></pre>

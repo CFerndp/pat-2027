@@ -186,7 +186,7 @@
 <pre><code class="language-js">const webApis = document.getElementById('web-apis');
 console.log('Antes de manipular:', webApis);
 
-webApis.style = 'color:green';
+webApis.style.color = 'green';
 webApis.textContent = 'Modificado desde JS';
 webApis.classList.add('boring');
 console.log('Después de manipular:', webApis);
@@ -202,7 +202,7 @@ console.log('Después de manipular:', webApis);
     &lt;div>
       &lt;h5 id="title">No tienes mensajes&lt;/h5>
       &lt;p id="message">&lt;span class="icon">💬&lt;/span>&lt;/p>
-      &lt;button type="button" onclick="refresh()">Actualizar&lt;/button>
+      &lt;button id="button" type="button">Actualizar&lt;/button>
     &lt;/div>
   &lt;/div>
   &lt;div id="status" class="footer">Sin actualizar&lt;/div>
@@ -218,6 +218,7 @@ const refresh = function refresh() {
   const status = document.getElementById('status');
   status.textContent = `Actualizado a las ${new Date().toLocaleTimeString()}`;
 };
+document.getElementById('button').addEventListener('click', refresh);
 </pre><pre data-lang="css">html { font-size: 75%; padding: 2rem; }</pre></div>
                     </main>
 

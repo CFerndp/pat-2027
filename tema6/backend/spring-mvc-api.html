@@ -202,7 +202,7 @@
 <li>
 <p>Crea la siguiente clase dentro del directorio con la lógica de la aplicación MVC:</p>
 <pre><code class="language-java">@RestController public class CounterRestController {
-  private final Map&lt;String, CounterDto&gt; counters = new HashMap&lt;&gt;();
+  private final Map&lt;String, CounterDto&gt; counters = new ConcurrentHashMap&lt;&gt;();
 
   @PostMapping("/api/counters")
   @ResponseStatus(HttpStatus.CREATED)
@@ -249,7 +249,7 @@ Un <code>CounterDto</code> con <code>name</code> a <code>null</code> y <code>tot
 <li><input disabled="" type="checkbox"/>
 Un <code>CounterDto</code> con <code>name</code> igual a <code>"visits"</code>, porque Spring adivina el campo.</li>
 </ul>
-<p><em>El DTO es el contrato: si el JSON no usa sus nombres, el dato no llega. En <a href="spring-validaciones-api.html">Validaciones</a> verás cómo rechazar estas peticiones con un <code>400</code>.</em></p>
+<p><em>El DTO es el contrato: si el JSON no usa sus nombres, el dato no llega. Aquí, además, el <code>ConcurrentHashMap</code> no admite claves <code>null</code>, así que la petición acaba en un <code>500</code>. En <a href="spring-validaciones-api.html">Validaciones</a> verás cómo rechazar estas peticiones con un <code>400</code>.</em></p>
 </blockquote>
 <blockquote>
 <p><strong>❓ Ejercicio 1:</strong> <em>Compila y ejecuta el proyecto desde el IDE. Utilizando <a href="https://www.postman.com/">Postman</a> u otra aplicación para hacer peticiones HTTP, prueba el API llamando a <code>http://localhost:8080/api/counters*</code> con el método, path y cuerpo correctos.</em></p>
@@ -258,7 +258,7 @@ Un <code>CounterDto</code> con <code>name</code> igual a <code>"visits"</code>, 
 <p><strong>❓ Ejercicio 2:</strong> <em>Crea un nuevo endpoint/recurso para que se pueda eliminar un contador dado utilizando la anotacion <code>@DeleteMapping</code>.</em></p>
 </blockquote>
 <blockquote>
-<p><strong>❓ Ejercicio 3:</strong> <em>¿Qué problema de concurrencia tiene el código anterior? ¿Cómo lo arreglarías?</em></p>
+<p><strong>❓ Ejercicio 3:</strong> <em>Spring atiende cada petición en un hilo distinto, por eso el <code>Map</code> es un <code>ConcurrentHashMap</code> (un <code>HashMap</code> se puede corromper con escrituras simultáneas). Aun así, ¿qué problema de concurrencia sigue teniendo <code>increment</code> si llegan dos incrementos a la vez? ¿Cómo lo arreglarías? (pista: <code>computeIfPresent</code>)</em></p>
 </blockquote>
 
                     </main>

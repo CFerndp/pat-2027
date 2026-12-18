@@ -182,7 +182,7 @@
 <h2 id="despliegue"><a class="header" href="#despliegue">Despliegue</a></h2>
 <h3 id="monitorización"><a class="header" href="#monitorización">Monitorización</a></h3>
 <h4 id="spring-actuator"><a class="header" href="#spring-actuator">Spring Actuator</a></h4>
-<p><a href="https://docs.spring.io/spring-boot/reference/actuator/index.html">Spring Actuator</a> es una dependencia que añade a la aplicación endpoints para monitorizarla. Es todo lo que necesita un monolito como el proyecto MVC: la aplicación informa ella misma de su estado, sin herramientas externas.</p>
+<p><a href="https://docs.spring.io/spring-boot/reference/actuator/index.html">Spring Actuator</a> es una dependencia que añade a la aplicación endpoints para monitorizarla. Es todo lo que necesita un monolito como el proyecto MVC: la aplicación informa ella misma de su estado, sin herramientas externas. Se añade al <code>pom.xml</code> como cualquier otra dependencia (ver <a href="maven.html">Maven</a>):</p>
 <pre><code class="language-xml">&lt;dependency&gt;
   &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
   &lt;artifactId&gt;spring-boot-starter-actuator&lt;/artifactId&gt;
@@ -190,7 +190,6 @@
 </code></pre>
 <p>Para habilitarla es necesaria esta configuración:</p>
 <pre><code class="language-properties">management.endpoints.web.exposure.include=*
-management.endpoint.health.show-components=always
 management.endpoint.health.show-details=always
 management.endpoint.health.probes.enabled=true
 </code></pre>

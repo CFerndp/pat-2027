@@ -183,11 +183,11 @@
 <h3 id="repositorios"><a class="header" href="#repositorios">Repositorios</a></h3>
 <p>Representan <strong>las operaciones</strong> de persistencia que se pueden realizar sobre las entidades. La interfaz <code>CrudRepository</code> de Spring Data JPA ya viene con las operaciones básicas para crear, leer, actualizar y borrar (<abbr title="Create Read Update Delete">CRUD</abbr>) su entidad asociada. Para ver cómo se usa, vamos a mejorar el API de contadores para que los guarde en BD:</p>
 <ol>
-<li>Crea el repositorio CRUD de la entidad <code>Counter</code> en un paquete llamado "repositorio":<a name="crud"></a>
+<li>Crea el repositorio CRUD de la entidad <code>Counter</code> en un paquete llamado "repository":<a name="crud"></a>
 <pre><code class="language-java">public interface CounterRepository extends CrudRepository&lt;Counter, Long&gt; {}
 </code></pre>
 </li>
-<li>Crea el controlador del API REST de contadores en un paquete llamado "controlador":
+<li>Crea el controlador del API REST de contadores en un paquete llamado "controller":
 <pre><code class="language-java">@RestController public class CounterController {
   @Autowired CounterRepository counterRepository;
 
@@ -210,16 +210,16 @@
 <p><strong>❓ Ejercicio 1:</strong> <em>Implementa el método <code>create</code> utilizando la operación de guardar entidad de <code>counterRepository</code><sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">1</a></sup>. Arranca la aplicación JPA y llama al endpoint del API para crear un contador. Reinicia la aplicación y vuelve a crear el mismo contador. Explica el comportamiento ayudándote de las trazas del servidor.</em></p>
 </blockquote>
 <blockquote>
-<p><strong>❓ Ejercicio 2:</strong> <em>Para implementar el método <code>read</code> necesitamos consultar por nombre, y <code>CounterRepository</code> no tiene esa consulta particular. Para añadir una, basta con crear un <a href="https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html#jpa.query-methods.query-creation">método con nombre específico</a> en el repositorio: <code>Counter findByName(String name)</code>. Añádelo a <code>CounterRepository</code> y úsalo para implementar <code>read</code>. ¿Cuál sería su <code>select</code> equivalente?</em></p>
+<p><strong>❓ Ejercicio 2:</strong> <em>Para implementar el método <code>read</code> necesitamos consultar por nombre, y <code>CounterRepository</code> no tiene esa consulta particular. Para añadir una, basta con crear un <a href="https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html#jpa.query-methods.query-creation">método con nombre específico</a> en el repositorio: <code>Optional&lt;Counter&gt; findByName(String name)</code>. Añádelo a <code>CounterRepository</code> y úsalo para implementar <code>read</code><sup class="footnote-reference" id="fr-3-1"><a href="#footnote-3">2</a></sup>. ¿Cuál sería su <code>select</code> equivalente?</em></p>
 </blockquote>
 <blockquote>
 <p><strong>❓ Ejercicio 3:</strong> <em>Implementa el método <code>increment</code>, primero leyendo (ejercicio 2), y luego guardando (ejercicio 1) la entidad <strong>incrementada</strong>.</em></p>
 </blockquote>
 <blockquote>
-<p><strong>❓ Ejercicio 4:</strong> <em>JPA permite utilizar SQL para consultas más complejas que no puedan hacerse con los mecanismos anteriores. Para implementar <code>delete</code><sup class="footnote-reference" id="fr-2-1"><a href="#footnote-2">2</a></sup>, añade el siguiente método al repositorio, y completa su "SQL" para que borre por nombre del contador: <code>@Query(value = "SQL", nativeQuery = true) @Transactional @Modifying int deleteByNameSql(String name)</code>.</em></p>
+<p><strong>❓ Ejercicio 4:</strong> <em>JPA permite utilizar SQL para consultas más complejas que no puedan hacerse con los mecanismos anteriores. Para implementar <code>delete</code><sup class="footnote-reference" id="fr-2-1"><a href="#footnote-2">3</a></sup>, añade el siguiente método al repositorio, y completa su "SQL" para que borre por nombre del contador: <code>@Query(value = "SQL", nativeQuery = true) @Transactional @Modifying int deleteByNameSql(String name)</code> (importa el <code>@Transactional</code> de Spring, <code>org.springframework.transaction.annotation.Transactional</code>).</em></p>
 </blockquote>
 <blockquote>
-<p><strong>🧠 Autoevaluación:</strong> ¿Qué hace Spring Data con el método <code>Counter findByName(String name)</code> declarado en el repositorio?</p>
+<p><strong>🧠 Autoevaluación:</strong> ¿Qué hace Spring Data con el método <code>Optional&lt;Counter&gt; findByName(String name)</code> declarado en el repositorio?</p>
 <ul>
 <li><input disabled="" type="checkbox" checked=""/>
 Genera automáticamente la consulta a partir del nombre del método.</li>
@@ -232,6 +232,9 @@ Lanza un error, porque solo existen los métodos de <code>CrudRepository</code>.
 <hr>
 <ol class="footnote-definition"><li id="footnote-1">
 <p>Su valor ha sido inyectado automáticamente por el contenedor de Spring con la implementación automática del repositorio del punto 1. <a href="#fr-1-1">↩</a></p>
+</li>
+<li id="footnote-3">
+<p><code>Optional</code> obliga a tratar el caso de que no exista ningún contador con ese nombre, en lugar de recibir un <code>null</code> que puede acabar en un <code>NullPointerException</code>. Por ejemplo, para responder 404: <code>counterRepository.findByName(name).orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.NOT_FOUND))</code>. <a href="#fr-3-1">↩</a></p>
 </li>
 <li id="footnote-2">
 <p>Para borrar por nombre, también podríamos usar la misma mecánica del ejercicio 2, pero con "delete": <code>@Transactional void deleteByName(String name)</code>. <a href="#fr-2-1">↩</a></p>

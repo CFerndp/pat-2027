@@ -180,7 +180,10 @@
                     <main>
                         <h1 id="css"><a class="header" href="#css">CSS</a></h1>
 <h2 id="pre-procesadores"><a class="header" href="#pre-procesadores">Pre-procesadores</a></h2>
-<p>Una web puede tener muchos estilos, que deberán ser consistentes cuando cambien. Para facilitar su mantenimiento, se han creado herramientas que permiten escribir las reglas de forma más modular o programática. La más usada es <a href="https://sass-lang.com/">Sass</a> que utiliza la sintaxis SCSS (<code>.scss</code>) para extender el lenguaje CSS. Los navegadores solo entienden CSS, por lo que para usar estas extensiones es necesario pre-procesar (o compilar) sus ficheros y convertirlos a CSS antes de desplegar la web<sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">1</a></sup>.</p>
+<p>Una web puede tener muchos estilos, que deberán ser consistentes cuando cambien. Para facilitar su mantenimiento, se crearon herramientas que permiten escribir las reglas de forma más modular o programática. La más usada es <a href="https://sass-lang.com/">Sass</a>, que utiliza la sintaxis SCSS (<code>.scss</code>) para extender el lenguaje CSS. Los navegadores solo entienden CSS, por lo que para usar estas extensiones es necesario pre-procesar (o compilar) sus ficheros y convertirlos a CSS antes de desplegar la web<sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">1</a></sup>.</p>
+<blockquote>
+<p><strong>💡 Concepto:</strong> <strong>Sass hoy.</strong> Durante años Sass fue casi imprescindible, pero CSS ha incorporado lo que más se usaba de él: <strong>variables</strong> (<em>custom properties</em>), <strong>anidamiento</strong>, operaciones con <code>calc()</code> y mezcla de colores con <code>color-mix()</code>. Por eso hoy es <strong>opcional</strong>: sigue presente en muchos proyectos (y lo encontrarás en el trabajo), pero en uno nuevo puedes empezar con CSS puro y añadir Sass solo si necesitas lo que únicamente él ofrece (mixins, funciones, bucles…).</p>
+</blockquote>
 <p>Algunas de las características de Sass son <strong>similares</strong> a otras de CSS:</p>
 <details><summary>Variables SCSS</summary>
 <pre><code class="language-scss">/* SCSS */
@@ -190,7 +193,8 @@ p { font: 100% $main-font; }
 </details>
 <details><summary>Variables CSS</summary>
 <pre><code class="language-css">/* CSS */
-html { --main-font: Helvetica, sans-serif; }
+/* :root es el elemento raíz (html); sus variables están disponibles en toda la página */
+:root { --main-font: Helvetica, sans-serif; }
 p { font: 100% var(--main-font); }
 </code></pre>
 </details>
@@ -210,7 +214,7 @@ nav {
 }
 </code></pre>
 <blockquote>
-<p>🔍 <strong>Nota:</strong> <em>CSS ya soporta el <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting">anidamiento</a> de forma nativa, que era uno de los principales motivos para usar Sass.</em></p>
+<p>🔍 <strong>Nota:</strong> <em>CSS ya soporta el <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Nesting">anidamiento</a> de forma nativa, que era uno de los principales motivos para usar Sass.</em></p>
 </blockquote>
 </details>
 <details><summary>Módulos SCSS</summary>
@@ -264,8 +268,21 @@ div { width: $initial-width + 2em; }
 </details>
 <details><summary>Operaciones CSS</summary>
 <pre><code class="language-css">/* CSS */
-html { --initial-width: 30em; }
+:root { --initial-width: 30em; }
 div { width: calc(var(--initial-width) + 2em); }
+</code></pre>
+</details>
+<details><summary>Colores SCSS</summary>
+<pre><code class="language-scss">/* SCSS */
+@use 'sass:color';
+$brand: darkgreen;
+.button:hover { background: color.mix($brand, white, 80%); }
+</code></pre>
+</details>
+<details><summary>Colores CSS</summary>
+<pre><code class="language-css">/* CSS */
+:root { --brand: darkgreen; }
+.button:hover { background: color-mix(in srgb, var(--brand) 80%, white); }
 </code></pre>
 </details>
 <p>Estas otras características solo son posibles gracias al <strong>pre-procesado</strong>:</p>
@@ -338,7 +355,7 @@ p {
                                 <i class="fa fa-angle-left"></i>
                             </a>
 
-                            <a rel="next prefetch" href="../../tema5/js/js.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                            <a rel="next prefetch" href="../../tema4/css/moderno.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                                 <i class="fa fa-angle-right"></i>
                             </a>
 
@@ -352,7 +369,7 @@ p {
                         <i class="fa fa-angle-left"></i>
                     </a>
 
-                    <a rel="next prefetch" href="../../tema5/js/js.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                    <a rel="next prefetch" href="../../tema4/css/moderno.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                         <i class="fa fa-angle-right"></i>
                     </a>
             </nav>

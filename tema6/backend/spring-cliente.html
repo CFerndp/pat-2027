@@ -181,26 +181,102 @@
                         <h1 id="backend"><a class="header" href="#backend">Backend</a></h1>
 <h2 id="spring"><a class="header" href="#spring">Spring</a></h2>
 <h3 id="cliente-http"><a class="header" href="#cliente-http">Cliente HTTP</a></h3>
-<p>Spring incluye un cliente HTTP (<code>RestTemplate</code>) que puede utilizarse para llamar a otros sistemas externos necesarios para completar la lógica de la aplicación. Por ejemplo, llamar a un API REST de un proveedor para hacer un pedido automáticamente en caso de que detectemos que nuestro stock está bajo.</p>
-<pre><code class="language-java">try {
-    HttpHeaders headers = new HttpHeaders();
-    headers.set("X-Custom-Header", "value");
-    ResponseEntity&lt;ResponseDto&gt; response = new RestTemplate().exchange(
-        "https://...url...", HttpMethod.GET/POST/PUT/etc,
-        new HttpEntity&lt;&gt;(new RequestDto(), headers),
-        ResponseDto.class
-    );
-    ResponseDto responseBody = response.getBody();
-} catch (HttpStatusCodeException e) {
-    logger.error("Error {} en la respuesta", e.getStatusCode());
-} catch (Exception e) {
-    logger.error("Error inesperado en la llamada del API", e);
+<blockquote>
+<p><strong>💡 Concepto:</strong> Un backend también hace de <strong>cliente</strong> de otros sistemas: llama a sus API REST para completar su propia lógica. Por ejemplo, llamar al API de un proveedor para hacer un pedido automáticamente cuando detecta que el stock está bajo. Como cualquier llamada por red, puede tardar o fallar, así que siempre hay que fijar <strong>timeouts</strong> y tratar las <strong>respuestas de error</strong>.</p>
+</blockquote>
+<p>Spring incluye para ello el cliente HTTP <code>RestClient</code><sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">1</a></sup>. Se añade con esta dependencia (ver <a href="maven.html">Maven</a>):</p>
+<pre><code class="language-xml">&lt;dependency&gt;
+  &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+  &lt;artifactId&gt;spring-boot-starter-restclient&lt;/artifactId&gt;
+&lt;/dependency&gt;
+</code></pre>
+<p>Spring Boot crea un <code>RestClient.Builder</code> ya configurado (conversión JSON, timeouts...). Lo habitual es construir con él un <code>RestClient</code> e inyectarlo donde se necesite:</p>
+<pre><code class="language-java">@Configuration
+public class HttpClientConfig {
+  @Bean
+  public RestClient httpClient(RestClient.Builder builder) {
+    return builder.build();
+  }
 }
 </code></pre>
+<p>Una llamada se escribe encadenando el método, la URL, las cabeceras y el cuerpo, y termina con <code>retrieve()</code> y el tipo de la respuesta:</p>
+<pre><code class="language-java">ResponseDto response = httpClient.post()        // o get(), put(), patch(), delete()
+    .uri("https://...url...")
+    .header("X-Custom-Header", "value")
+    .contentType(MediaType.APPLICATION_JSON)
+    .body(new RequestDto())                    // se convierte a JSON
+    .retrieve()
+    .body(ResponseDto.class);                  // el JSON de la respuesta se convierte a ResponseDto
+</code></pre>
+<h4 id="errores"><a class="header" href="#errores">Errores</a></h4>
+<p>Si la respuesta es <code>4xx</code> o <code>5xx</code>, <code>retrieve()</code> lanza una excepción: <code>HttpClientErrorException</code> (<code>4xx</code>) o <code>HttpServerErrorException</code> (<code>5xx</code>), las dos hijas de <code>RestClientResponseException</code>. Si el servidor no responde a tiempo o no se puede conectar, lanza <code>ResourceAccessException</code>:</p>
+<pre><code class="language-java">try {
+  XkcdDto xkcd = httpClient.get().uri("https://xkcd.com/info.0.json").retrieve().body(XkcdDto.class);
+} catch (RestClientResponseException e) {
+  logger.error("Error {} en la respuesta del API", e.getStatusCode());
+} catch (Exception e) {
+  logger.error("Error inesperado en la llamada del API", e);
+}
+</code></pre>
+<p>También se puede decidir qué hacer con ciertos códigos con <code>onStatus</code>, sin capturar la excepción genérica:</p>
+<pre><code class="language-java">XkcdDto xkcd = httpClient.get().uri("https://xkcd.com/{num}/info.0.json", num)
+    .retrieve()
+    .onStatus(status -&gt; status.value() == 404, (request, response) -&gt; {
+      throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No existe el cómic " + num);
+    })
+    .body(XkcdDto.class);
+</code></pre>
+<h4 id="timeouts"><a class="header" href="#timeouts">Timeouts</a></h4>
+<p>Los timeouts del <code>RestClient.Builder</code> de Spring Boot se configuran con propiedades:</p>
+<pre><code class="language-properties"># Tiempo máximo para establecer la conexión
+spring.http.clients.connect-timeout=5s
+# Tiempo máximo esperando la respuesta
+spring.http.clients.read-timeout=5s
+</code></pre>
 <blockquote>
-<p><strong>❓ Ejercicio:</strong> <em>Crea una tarea nueva en la clase <code>ScheduledTasks</code> que se ejecute una vez cada 5 minutos para imprimir en el log de la aplicación el último comic de XKCD llamando a su <a href="https://xkcd.com/info.0.json">API</a>, sólo si éste ha cambiado.</em></p>
+<p>⚠️ <strong>Importante</strong>: <em>Estas propiedades solo se aplican a los clientes creados con el <code>RestClient.Builder</code> que inyecta Spring. Un cliente creado a mano con <code>RestClient.create()</code> no las usa: si el otro servidor no responde, el hilo se queda esperando hasta que la conexión se corte.</em></p>
 </blockquote>
+<h4 id="cliente-declarativo"><a class="header" href="#cliente-declarativo">Cliente declarativo</a></h4>
+<p>En lugar de escribir cada llamada, se puede declarar una interfaz con anotaciones <code>@HttpExchange</code> (muy parecidas a las de un <code>@RestController</code>), y Spring genera su implementación:</p>
+<pre><code class="language-java">@HttpExchange
+public interface XkcdClient {
+  @GetExchange("/info.0.json")
+  XkcdDto latest();
 
+  @GetExchange("/{num}/info.0.json")
+  XkcdDto comic(@PathVariable int num);
+}
+</code></pre>
+<p>Se registra en una clase de configuración, dentro de un grupo cuya URL base se lee de las propiedades:</p>
+<pre><code class="language-java">@Configuration
+@ImportHttpServices(group = "xkcd", types = XkcdClient.class)
+public class HttpClientConfig { ... }
+</code></pre>
+<pre><code class="language-properties">spring.http.serviceclient.xkcd.base-url=https://xkcd.com
+</code></pre>
+<p>A partir de ahí, <code>XkcdClient</code> se inyecta como cualquier otro bean y se usa con <code>xkcdClient.latest()</code>. Los errores se tratan igual que con <code>RestClient</code>: por ejemplo, un <code>404</code> lanza <code>HttpClientErrorException.NotFound</code>.</p>
+<blockquote>
+<p><strong>❓ Ejercicio 1:</strong> <em>Crea una tarea nueva en la clase <code>ScheduledTasks</code> que se ejecute una vez cada 5 minutos para imprimir en el log de la aplicación el último comic de XKCD llamando a su <a href="https://xkcd.com/info.0.json">API</a> con <code>RestClient</code>, sólo si éste ha cambiado.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>🧠 Autoevaluación:</strong> El API del proveedor deja de responder (acepta la conexión pero nunca contesta). ¿Qué le pasa a una llamada hecha con el <code>RestClient</code> construido con el <code>RestClient.Builder</code> de Spring Boot y <code>spring.http.clients.read-timeout=5s</code>?</p>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Se queda esperando indefinidamente.</li>
+<li><input disabled="" type="checkbox" checked=""/>
+A los 5 segundos lanza una <code>ResourceAccessException</code>, que hay que capturar.</li>
+<li><input disabled="" type="checkbox"/>
+Devuelve <code>null</code> como cuerpo de la respuesta.</li>
+</ul>
+</blockquote>
+<blockquote>
+<p><strong>❓ Ejercicio 2:</strong> <em>Cambia la tarea anterior para que use el cliente declarativo <code>XkcdClient</code>. Añade un método que obtenga un cómic por su número y comprueba qué excepción se lanza al pedir uno que no existe (por ejemplo, el <code>999999</code>).</em></p>
+</blockquote>
+<hr>
+<ol class="footnote-definition"><li id="footnote-1">
+<p>Las versiones anteriores de Spring usaban <code>RestTemplate</code>, que está obsoleto (<em>deprecated</em>) desde Spring Framework 7.1. Lo verás en muchos ejemplos de Internet, pero en código nuevo usa <code>RestClient</code>. <a href="#fr-1-1">↩</a></p>
+</li>
+</ol>
                     </main>
 
                     <nav class="nav-wrapper" aria-label="Page navigation">

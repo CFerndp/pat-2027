@@ -182,6 +182,9 @@
 <h2 id="web-apis"><a class="header" href="#web-apis">Web APIs</a></h2>
 <h3 id="webcam"><a class="header" href="#webcam">Webcam</a></h3>
 <p>Por explorar otras de las muchas <a href="https://developer.mozilla.org/en-US/docs/Web/API">APIs Web</a> disponibles, vamos a utilizar las de la <a href="https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia">Webcam</a> y <a href="https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D">Canvas</a> para hacernos una foto.</p>
+<blockquote>
+<p>🔍 <strong>Nota:</strong> <em>Por privacidad, <code>getUserMedia</code> solo está disponible en un <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts">contexto seguro</a>: páginas servidas por HTTPS (o desde <code>localhost</code>), y siempre pide permiso al usuario. Además, dentro de un <code>iframe</code> (como este CodePen embebido) solo funciona si la página que lo contiene le concede ese permiso; si falla, ábrelo en CodePen.</em></p>
+</blockquote>
 <div class="codepen" data-height="460" data-theme-id="light" data-default-tab="js,result" data-editable="true" style="opacity:0" data-prefill='{}' data-allow="camera; display-capture; geolocation; microphone">
   <pre data-lang="html">&lt;body>
 &lt;div class="card">
@@ -234,7 +237,7 @@ const download = function() {
   link.click();
 }
 // Para alternar el botón entre foto y descarga
-photo.onclick = function() {
+photo.addEventListener('click', function() {
   const photoMode = photo.textContent.indexOf('Foto') > -1;
   photoMode ? takePhoto() : download();
   video.hidden = photoMode;
@@ -242,7 +245,7 @@ photo.onclick = function() {
   photo.innerHTML = photoMode ? 
     '💾 Descargar' : 
     '📷 Foto';
-};</pre></div>
+});</pre></div>
                     </main>
 
                     <nav class="nav-wrapper" aria-label="Page navigation">

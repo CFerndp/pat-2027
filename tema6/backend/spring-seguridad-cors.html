@@ -192,7 +192,7 @@ public class CorsConfig implements WebMvcConfigurer {
   @Override public void addCorsMappings(CorsRegistry registry) {
     registry.addMapping("/api/**")
             .allowedOrigins("http://127.0.0.1:3000")
-            .allowedMethods("GET", "POST", "DELETE");
+            .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE");
   }
 }
 </code></pre>
@@ -214,7 +214,7 @@ Solo si se configura <code>allowedMethods</code>.</li>
 </blockquote>
 <hr>
 <ol class="footnote-definition"><li id="footnote-1">
-<p>Es la <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy">política del mismo origen</a> que verás en detalle en el <a href="../../tema5/js/apis-http.html">tema de JavaScript</a>. <a href="#fr-1-1">↩</a></p>
+<p>Es la <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy">política del mismo origen</a> que verás en detalle en el <a href="../../tema5/js/apis-http.html">tema de JavaScript</a>. <a href="#fr-1-1">↩</a></p>
 </li>
 </ol>
                     </main>

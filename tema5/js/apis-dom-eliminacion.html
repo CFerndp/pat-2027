@@ -182,7 +182,7 @@
 <h2 id="web-apis"><a class="header" href="#web-apis">Web APIs</a></h2>
 <h3 id="dom"><a class="header" href="#dom">DOM</a></h3>
 <h4 id="eliminación"><a class="header" href="#eliminación">Eliminación</a></h4>
-<p>Los elementos del DOM se puede eliminar de varias formas:</p>
+<p>Los elementos del DOM se pueden eliminar de varias formas:</p>
 <pre><code class="language-js">// Eliminar un solo elemento:
 const removalTitle = document.getElementById('eliminación');
 removalTitle.remove();
@@ -196,10 +196,10 @@ sidebar.innerHTML = '';
 webApisTitle.hidden = true;
 
 // Mismo comportamiento que el anterior:
-// tituloWebApis.style = 'display:none';
+// webApisTitle.style.display = 'none';
 
 // El elemento se hace invisible y sigue ocupando su espacio:
-// tituloWebApis.style = 'visibility:hidden';
+// webApisTitle.style.visibility = 'hidden';
 </code></pre>
 <blockquote>
 <p><strong>🧠 Autoevaluación:</strong> ¿Qué diferencia hay entre <code>element.remove()</code> y <code>element.hidden = true</code>?</p>

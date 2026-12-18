@@ -190,9 +190,12 @@
 <p>Los de tipo <strong>inline</strong> no empiezan una nueva línea y crecen a lo ancho en función de su contenido (las propiedades <code>width</code> y <code>height</code> no funcionan en ellos). Ejemplos de elementos que por defecto usan este tipo: <code>a</code>, <code>strong</code>, <code>span</code>, etc.</p>
 </li>
 <li>
-<p>Los de tipo <strong>inline-block</strong> son como los anteriores pero las propiedades <code>width</code> y <code>height</code> sí funcionan. El elemento <code>img</code> tiene por defecto este comportamiento.</p>
+<p>Los de tipo <strong>inline-block</strong> son como los anteriores pero las propiedades <code>width</code> y <code>height</code> sí funcionan. Por ejemplo, el elemento <code>button</code> usa por defecto este comportamiento.</p>
 </li>
 </ol>
+<blockquote>
+<p>🔍 <strong>Nota:</strong> <em>El elemento <code>img</code> es <code>inline</code> y aun así acepta <code>width</code> y <code>height</code>. Es porque es un <strong>elemento reemplazado</strong>: su contenido (la imagen) viene de fuera del documento y tiene dimensiones propias. Lo mismo ocurre con <code>video</code> o <code>iframe</code>.</em></p>
+</blockquote>
 <p>El comportamiento por defecto de cada elemento se puede cambiar con la propiedad CSS <code>display</code>.</p>
 <div class="codepen" data-prefill="{}" data-height="410" data-theme-id="light" data-default-tab="result" data-editable="true" style="opacity:0">
 <pre data-lang="html">&lt;body>

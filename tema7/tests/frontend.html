@@ -179,7 +179,7 @@
                 <div id="content" class="content">
                     <main>
                         <h1 id="tests-de-frontend"><a class="header" href="#tests-de-frontend">Tests de frontend</a></h1>
-<p>En el <a href="tests.html">tema de tests</a> viste los tipos de tests, la pirámide de testing y cómo probar el backend con JUnit, MockMvc y <code>TestRestTemplate</code>. Ahora que ya conoces HTML, CSS y JavaScript, toca probar el frontend con los mismos niveles:</p>
+<p>En el <a href="tests.html">tema de tests</a> viste los tipos de tests, la pirámide de testing y cómo probar el backend con JUnit, MockMvc y <code>RestTestClient</code>. Ahora que ya conoces HTML, CSS y JavaScript, toca probar el frontend con los mismos niveles:</p>
 <ul>
 <li><strong>Unitarios:</strong> prueban funciones de JavaScript aisladas, sin navegador ni servidor. Usaremos <a href="https://vitest.dev/">Vitest</a>.</li>
 <li><strong>E2E de interfaz (UI):</strong> abren un navegador real, interactúan con la página como lo haría un usuario (escribir, pulsar botones) y comprueban lo que se muestra. Usaremos <a href="https://playwright.dev/">Playwright</a>. Necesitan el backend arrancado, así que prueban la aplicación completa.</li>
@@ -187,7 +187,7 @@
 <p>Las dos herramientas se ejecutan desde la terminal con <strong>Node.js</strong> y se instalan con <strong>npm</strong>, el equivalente a Maven en JavaScript. Si no los conoces, empieza por el apartado <a href="node-npm.html">Node.js y npm</a>.</p>
 <div class="table-wrapper"><table><thead><tr><th>Nivel</th><th>Backend (ya visto)</th><th>Frontend</th></tr></thead><tbody>
 <tr><td>Unitarios</td><td>JUnit + Mockito</td><td>Vitest</td></tr>
-<tr><td>E2E</td><td><code>TestRestTemplate</code> (API)</td><td>Playwright (interfaz en un navegador real)</td></tr>
+<tr><td>E2E</td><td><code>RestTestClient</code> (API)</td><td>Playwright (interfaz en un navegador real)</td></tr>
 <tr><td>Se ejecutan con</td><td><code>./mvnw test</code></td><td><code>npm test</code> / <code>npx playwright test</code></td></tr>
 </tbody></table>
 </div>

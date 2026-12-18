@@ -186,14 +186,13 @@
 <p>Con <code>then</code> configuramos una función que trata la respuesta, y con <code>catch</code> configuramos otra función que tratará posibles errores durante la recepción de la misma:</p>
 <pre><code class="language-js">fetch('URL', {
   method: 'POST',
-  mode: 'cors',
   headers: {'Accept': 'application/json', 'Content-Type': 'application/json'},
   body: JSON.stringify({body: 'request'})
 }).then(response =&gt; {
   if (response.ok) {
     return response.json();
   } else {
-    throw response.status;
+    throw new Error(`HTTP ${response.status}`);
   }
 }).then(json =&gt; {
     console.log('Respuesta OK:', json);
@@ -203,6 +202,9 @@
   // A continuación viene código que trata el error ...
 });
 </code></pre>
+<blockquote>
+<p>🔍 <strong>Nota:</strong> <em><code>fetch</code> solo rechaza la promesa (y salta al <code>catch</code>) si falla la red. Una respuesta <code>404</code> o <code>500</code> llega al <code>then</code> con <code>response.ok</code> a <code>false</code>: por eso lanzamos nosotros un <code>Error</code>. La cabecera <code>Content-Type</code> solo tiene sentido cuando la petición lleva cuerpo (<code>body</code>), como en este <code>POST</code>.</em></p>
+</blockquote>
 <div class="codepen" data-height="460" data-theme-id="light" data-default-tab="js" data-editable="true" style="opacity:0" data-prefill='{}'>
   <pre data-lang="html">&lt;body>
 &lt;div class="card">
@@ -211,7 +213,7 @@
     &lt;div>
       &lt;h5 id="title">No tienes mensajes&lt;/h5>
       &lt;p id="message">&lt;span class="icon">💬&lt;/span>&lt;/p>
-      &lt;button id="button" type="button" onclick="refresh()">Actualizar&lt;/button>
+      &lt;button id="button" type="button">Actualizar&lt;/button>
     &lt;/div>
   &lt;/div>
   &lt;div id="status" class="footer">Sin actualizar&lt;/div>
@@ -220,13 +222,12 @@
 <pre data-lang="js">const request = function() {
   fetch('https://httpbin.org/delay/4?' + new URLSearchParams({user: 'pat', language: 'es'}), {
     method: 'GET',
-    mode: 'cors',
-    headers: {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    headers: {'Accept': 'application/json'}
   }).then(response => {
     if (response.ok) {
       return response.json();
     } else {
-      throw response.status;
+      throw new Error(`HTTP ${response.status}`);
     }
   }).then(object => {
     showMessages(object);
@@ -244,7 +245,7 @@ const showMessages = function(messages) {
 }
 const showError = function(error) {
   toggleButtonState('enabled');
-  status.innerHTML = `⚠️ Error al actualizar (${error})`;
+  status.textContent = `⚠️ Error al actualizar (${error.message})`;
 }
 const showRefreshing = function() {
   toggleButtonState('disabled');
@@ -257,6 +258,7 @@ const refresh = function() {
   showRefreshing();
   request();
 }
+button.addEventListener('click', refresh);
 </pre><pre data-lang="css">body { font-family: system-ui, sans-serif; font-size: 14px; margin: 1.5rem; }
 .card { border: 1px solid #ccc; border-radius: 8px; max-width: 40rem; }
 .header, .footer { padding: .5rem 1rem; background: #f3f3f3; color: #666; }

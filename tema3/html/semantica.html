@@ -233,8 +233,34 @@ Más información sobre accesibilidad &lt;a href=""&gt;aquí&lt;/a&gt;.
 &lt;/body&gt;
 </code></pre>
 <blockquote>
-<p><strong>❓ Ejercicio:</strong> <em>Entra en <a href="https://developer.mozilla.org/en-US/docs/Learn/HTML/Introduction_to_HTML/Document_and_website_structure">esta página web</a> e identifica cada sección con alguno de los bloques semánticos anteriores.</em></p>
+<p><strong>❓ Ejercicio:</strong> <em>Entra en <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents">esta página web</a> e identifica cada sección con alguno de los bloques semánticos anteriores.</em></p>
 </blockquote>
+<h3 id="elementos-interactivos-sin-javascript"><a class="header" href="#elementos-interactivos-sin-javascript">Elementos interactivos sin JavaScript</a></h3>
+<p>HTML incluye componentes interactivos que antes había que programar:</p>
+<ul>
+<li><code>&lt;details&gt;</code> y <code>&lt;summary&gt;</code>: un bloque desplegable (acordeón).</li>
+<li><code>&lt;dialog&gt;</code>: una ventana de diálogo; si es <strong>modal</strong>, bloquea el resto de la página hasta cerrarla.</li>
+<li>El atributo <code>popover</code>: convierte cualquier elemento en una capa emergente que se cierra al pulsar fuera o con Escape.</li>
+</ul>
+<p>Los botones abren el diálogo y el <em>popover</em> con los atributos <code>commandfor</code> (id del elemento) y <code>command</code>, o con <code>popovertarget</code>:</p>
+<div class="codepen" data-prefill="{}" data-height="300" data-theme-id="light" data-default-tab="html,result" data-editable="true" style="opacity:0">
+<pre data-lang="html">&lt;details>
+  &lt;summary>¿Cuánto tarda el envío?&lt;/summary>
+  &lt;p>Entre 24 y 48 horas.&lt;/p>
+&lt;/details>
+&lt;button commandfor="confirm" command="show-modal">Borrar cuenta&lt;/button>
+&lt;dialog id="confirm">
+  &lt;p>¿Seguro que quieres borrar tu cuenta?&lt;/p>
+  &lt;!-- method="dialog" cierra el diálogo al enviar, sin ir al servidor -->
+  &lt;form method="dialog">
+    &lt;button value="cancel">Cancelar&lt;/button>
+    &lt;button value="ok">Borrar&lt;/button>
+  &lt;/form>
+&lt;/dialog>
+&lt;button popovertarget="help">Ayuda&lt;/button>
+&lt;div id="help" popover>Pulsa fuera o Escape para cerrar.&lt;/div>
+</pre>
+</div>
 <blockquote>
 <p><strong>🧠 Autoevaluación:</strong> ¿Qué etiqueta es la adecuada para el menú de navegación principal de una web?</p>
 <ul>

@@ -183,22 +183,26 @@
 <h3 id="tests"><a class="header" href="#tests">Tests</a></h3>
 <h4 id="e2e"><a class="header" href="#e2e">E2E</a></h4>
 <p>Para probar todas las capas de la aplicación levantando el servidor y configurando también una BD en memoria, se utilizan la siguientes anotaciones:</p>
-<pre><code class="language-java">@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT)
-@DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_EACH_TEST_METHOD)
+<pre><code class="language-java">@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@AutoConfigureRestTestClient
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.ANY)
 class CounterControllerTest {
-  private final TestRestTemplate restTemplate = new TestRestTemplate("admin@e.m", "admin");
+  @Autowired RestTestClient client;
 
-  @Test public void nonExistingCounterTest() {
+  @Test void nonExistingCounterTest() {
     // When ...
-    ResponseEntity&lt;Void&gt; response = restTemplate.exchange(
-      "http://localhost:8080/api/counters/does-not-exist",
-      HttpMethod.GET, HttpEntity.EMPTY, Void.class);
+    client.get().uri("/api/counters/does-not-exist")
+      .headers(headers -&gt; headers.setBasicAuth("admin@e.m", "admin"))
+      .exchange()
     // Then ...
-    Assertions.assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
+      .expectStatus().isNotFound();
   }
 }
 </code></pre>
+<ul>
+<li><code>RANDOM_PORT</code> arranca el servidor en un puerto libre, y <code>@AutoConfigureRestTestClient</code> prepara un <code>RestTestClient</code> que apunta a él (como en los <a href="../../tema7/tests/herramientas-e2e-api.html">tests E2E del API</a>).</li>
+<li><code>@AutoConfigureTestDatabase</code> sustituye la BD del fichero <code>dbdata</code> por una BD en memoria nueva, que se rellena con <code>data.sql</code> al arrancar. Así los tests no dependen de los datos que haya en tu BD de desarrollo ni los modifican.</li>
+</ul>
 
                     </main>
 

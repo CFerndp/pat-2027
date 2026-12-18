@@ -188,7 +188,7 @@
 <p>🔍 <strong>Nota:</strong> <em>Para ver este tipo de peticiones en el navegador: botón derecho <code>➜</code> "Inspeccionar" <code>➜</code> "Red" <code>➜</code> filtrar por XHR.</em></p>
 </blockquote>
 <blockquote>
-<p><strong>🧠 Autoevaluación:</strong> Una web hace <code>fetch</code> a un API de otro dominio, que responde <code>200 OK</code>, pero el código recibe un error. ¿Cuál es la causa más probable?</p>
+<p><strong>🧠 Autoevaluación:</strong> Una web hace <code>fetch</code> a un API de otro origen, que responde <code>200 OK</code>, pero el código recibe un error. ¿Cuál es la causa más probable?</p>
 <ul>
 <li><input disabled="" type="checkbox" checked=""/>
 El navegador bloquea la respuesta porque el servidor no permite ese origen con CORS.</li>
@@ -203,7 +203,7 @@ Las peticiones <code>fetch</code> solo funcionan con el mismo puerto.</li>
 <p>Frameworks como <a href="https://react.dev/">React</a> y <a href="https://angular.dev/">Angular</a>, permiten crear aplicaciones web de una sola página (<abbr title="Single Page Application">SPA</abbr>), que están basadas en esta filosofía. <a href="#fr-1-1">↩</a></p>
 </li>
 <li id="footnote-2">
-<p>Por defecto y por seguridad, los navegadores solo permiten hacer estas peticiones iniciadas por JS a URLs (dominio) de la página actual. <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS">CORS</a> permite hacer excepciones en determinados dominios a esta restricción. <a href="#fr-2-1">↩</a></p>
+<p>Por defecto y por seguridad, los navegadores aplican la <strong>política del mismo origen</strong>: el JS de una página solo puede leer las respuestas de URLs de su mismo <strong>origen</strong>, es decir, mismo esquema, host y puerto (<code>http://localhost:3000</code> y <code>http://localhost:8080</code> son orígenes distintos). Ojo: el navegador sí envía la petición a otro origen, pero bloquea que el JS lea la respuesta. <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS">CORS</a> permite que el servidor indique qué otros orígenes pueden leerlas. <a href="#fr-2-1">↩</a></p>
 </li>
 </ol>
                     </main>
