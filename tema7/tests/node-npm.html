@@ -197,9 +197,11 @@
 <pre><code class="language-bash">node --version     # v26.15.0
 npm --version      # 11.21.3
 </code></pre>
-<p>Prueba a ejecutar JavaScript sin navegador:</p>
-<pre><code class="language-bash">echo "console.log('Hola desde Node', 2 + 3)" &gt; hello.js
-node hello.js      # Hola desde Node 5
+<p>Prueba a ejecutar JavaScript sin navegador. Crea un fichero <code>hello.js</code> con este contenido:</p>
+<pre><code class="language-js">console.log('Hola desde Node', 2 + 3);
+</code></pre>
+<p>Y ejecútalo desde la terminal, en la misma carpeta:</p>
+<pre><code class="language-bash">node hello.js      # Hola desde Node 5
 </code></pre>
 <h3 id="npm-el-maven-de-javascript"><a class="header" href="#npm-el-maven-de-javascript">npm: el Maven de JavaScript</a></h3>
 <p>Un proyecto de Node se describe en un fichero <strong><code>package.json</code></strong>, que cumple el mismo papel que el <code>pom.xml</code>: nombre del proyecto, dependencias y tareas. Si ya conoces Maven, casi todo tiene equivalente:</p>

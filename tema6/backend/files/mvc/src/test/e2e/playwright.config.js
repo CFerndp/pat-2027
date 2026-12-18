@@ -7,7 +7,8 @@ export default defineConfig({
   workers: 1,
   // En la CI se reintenta una vez para distinguir fallos reales de fallos puntuales
   retries: process.env.CI ? 1 : 0,
-  reporter: 'html',
+  // Resultado en la terminal + informe HTML que se abre con `npx playwright show-report`
+  reporter: [['list'], ['html', { open: 'never' }]],
   use: {
     // La aplicación MVC tiene que estar arrancada antes de lanzar los tests
     baseURL: process.env.BASE_URL ?? 'http://localhost:8080',

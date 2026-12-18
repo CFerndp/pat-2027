@@ -218,15 +218,14 @@ test('al enviar datos correctos muestra feedback positivo', async ({ page }) =&g
 </tbody></table>
 </div>
 <h4 id="el-proyecto-de-tests"><a class="header" href="#el-proyecto-de-tests">El proyecto de tests</a></h4>
-<p>Los tests E2E del proyecto MVC viven en <code>src/test/e2e</code>, que es un pequeño proyecto de npm:</p>
+<p>Los tests E2E se guardan dentro del proyecto MVC, en <code>src/test/e2e</code>, como un pequeño proyecto de npm independiente. <a href="./files/frontend-e2e.zip">Descarga el proyecto inicial</a> y descomprímelo en <code>src/test/e2e</code> de tu proyecto MVC:</p>
 <pre><code class="language-text">src/test/e2e/
 ├── package.json          ← dependencia @playwright/test y scripts
 ├── package-lock.json
 ├── playwright.config.js  ← URL de la aplicación, navegadores...
 ├── .gitignore            ← node_modules/, test-results/, playwright-report/
 └── tests/
-    ├── contact.spec.js
-    └── stats.spec.js
+    └── (aquí irán tus *.spec.js)
 </code></pre>
 <pre><code class="language-json">{
   "name": "mvc-e2e",
@@ -252,7 +251,8 @@ export default defineConfig({
   workers: 1,
   // En la CI se reintenta una vez para distinguir fallos reales de fallos puntuales
   retries: process.env.CI ? 1 : 0,
-  reporter: 'html',
+  // Resultado en la terminal + informe HTML que se abre con `npx playwright show-report`
+  reporter: [['list'], ['html', { open: 'never' }]],
   use: {
     // La aplicación MVC tiene que estar arrancada antes de lanzar los tests
     baseURL: process.env.BASE_URL ?? 'http://localhost:8080',
@@ -268,14 +268,13 @@ export default defineConfig({
 </code></pre>
 <p>Para ejecutarlos, arranca el proyecto MVC y, en otra terminal:</p>
 <pre><code class="language-bash">cd src/test/e2e
-npm install                          # descarga @playwright/test
-npx playwright install --with-deps   # descarga los navegadores (solo la primera vez)
-npx playwright test                  # ejecuta todos los tests en los 3 navegadores
-npx playwright test --project=chromium   # solo en Chromium, más rápido
-npx playwright test --ui             # interfaz gráfica: ver cada paso y repetir tests
-npx playwright show-report           # informe HTML del último resultado
+npm install                              # descarga @playwright/test
+npx playwright install chromium          # descarga Chromium (solo la primera vez)
+npx playwright test --project=chromium   # ejecuta los tests en Chromium
+npx playwright test --ui                 # interfaz gráfica: ver cada paso y repetir tests
+npx playwright show-report               # informe HTML del último resultado
 </code></pre>
-<pre><code class="language-text">$ npx playwright test --project=chromium --reporter=list
+<pre><code class="language-text">$ npx playwright test --project=chromium
 Running 4 tests using 1 worker
 
   ✓  1 [chromium] › tests/contact.spec.js:8:3 › Formulario de contacto › al enviar datos correctos muestra feedback positivo
@@ -286,7 +285,10 @@ Running 4 tests using 1 worker
   4 passed
 </code></pre>
 <blockquote>
-<p><strong>❓ Ejercicio 1:</strong> <em>Instala el proyecto <code>src/test/e2e</code> del proyecto MVC como se indica arriba. Crea en <code>tests/contact.spec.js</code> el test anterior, arranca el proyecto MVC en IntelliJ y ejecútalo con <code>npx playwright test --project=chromium</code>. Implementa un test adicional que valide el comportamiento cuando se introduce un email incorrecto.</em></p>
+<p>🔍 <strong>Nota:</strong> <em>Para probar también en Firefox y WebKit, descarga todos los navegadores con <code>npx playwright install</code> y ejecuta <code>npx playwright test</code> sin <code>--project</code>. En Linux, WebKit necesita librerías del sistema que se instalan con <code>npx playwright install --with-deps</code> (pide permisos de administrador y solo funciona en algunas distribuciones, como Ubuntu o Debian).</em></p>
+</blockquote>
+<blockquote>
+<p><strong>❓ Ejercicio 1:</strong> <em>Descomprime el <a href="./files/frontend-e2e.zip">proyecto inicial</a> en <code>src/test/e2e</code> de tu proyecto MVC (el del formulario de contacto de <a href="../../tema6/backend/spring-validaciones-ssr.html">Validaciones SSR</a>) e instálalo como se indica arriba. Crea en <code>tests/contact.spec.js</code> el test anterior, arranca el proyecto MVC en IntelliJ y ejecútalo con <code>npx playwright test --project=chromium</code>. Implementa un test adicional que valide el comportamiento cuando se introduce un email incorrecto.</em></p>
 </blockquote>
 <blockquote>
 <p><strong>❓ Ejercicio 2:</strong> <em><a href="./files/frontend.zip">Descarga este frontend</a> que utiliza el API de contadores. Para desplegarlo junto al API, copia su contenido en el directorio de recursos estáticos del proyecto MVC. Arranca el proyecto MVC en IntelliJ, <a href="http://localhost:8080/index.html">abre</a> dicha web en el navegador, inicia sesión con uno de los usuarios del API e interacciona con ella. Implementa un test de Playwright para probar alguna de sus funcionalidades.</em></p>
