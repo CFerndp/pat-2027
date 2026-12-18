@@ -51,7 +51,7 @@ const merged = [...[1, 2], ...[3]];    // [1, 2, 3]
 Los ficheros JS cargados con `<script type="module">` pueden **exportar** e **importar** funciones de otros ficheros, en lugar de compartir variables globales:
 
 ```js
-// fichero contadores.js
+// fichero counters.js
 export function increment(value) { return value + 1; }
 ```
 
@@ -61,5 +61,21 @@ export function increment(value) { return value + 1; }
   console.log(increment(1));
 </script>
 ```
+
+Los módulos tienen su propio ámbito y necesitan un servidor http: lo explicamos en [cómo cargar JS](apis.md#módulos).
+
+#### También existe
+
+No hace falta dominarlos, pero conviene saber que existen antes de programarlos a mano:
+
+| Qué | Ejemplo | Resultado |
+|-----|---------|-----------|
+| `at()`: posición desde el final con negativos | `[10, 20, 30].at(-1)` | `30` |
+| `toSorted()`: ordena sin modificar el original (también `toReversed()`) | `[3, 1, 2].toSorted()` | `[1, 2, 3]` |
+| `findLast()`: el último que cumple la condición | `[1, 5, 8, 3].findLast(n => n > 4)` | `8` |
+| `Object.groupBy()`: agrupa por una clave | `Object.groupBy(users, user => user.role)` | `{ admin: [...], user: [...] }` |
+| `structuredClone()`: copia en profundidad | `structuredClone({ nested: { x: 1 } })` | un objeto nuevo, también `nested` |
+| `Intl.NumberFormat`: números y monedas según el idioma | `new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(12345.5)` | `'12.345,50 €'` |
+| `Intl.DateTimeFormat`: fechas según el idioma | `new Intl.DateTimeFormat('es-ES', { dateStyle: 'long' }).format(new Date(2027, 0, 15))` | `'15 de enero de 2027'` |
 
 > **❓ Ejercicio:** _En la consola JavaScript, reescribe esta función usando desestructuración en el parámetro, `??` y propagación: `function create(data) { const name = data.name !== undefined && data.name !== null ? data.name : 'anónimo'; return Object.assign({}, data, {name: name, created: Date.now()}); }`._

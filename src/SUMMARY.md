@@ -46,6 +46,7 @@
   - [Jakarta EE](tema6/backend/jakarta.md)
     - [Estándares](tema6/backend/jakarta-estandares.md)
     - [Patrón DI](tema6/backend/jakarta-di.md)
+  - [Maven](tema6/backend/maven.md)
   - [Spring](tema6/backend/spring.md)
     - [MVC](tema6/backend/spring-mvc.md)
       - [SSR](tema6/backend/spring-mvc-ssr.md)
@@ -148,6 +149,7 @@
     - [Media queries](tema4/css/responsive-mediaqueries.md)
     - [Unidades relativas](tema4/css/responsive-unidades.md)
   - [Pre-procesadores](tema4/css/preprocesadores.md)
+  - [CSS moderno](tema4/css/moderno.md)
 
 # Tema 8
 ----

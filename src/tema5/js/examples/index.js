@@ -32,15 +32,19 @@ const showLoading = function() {
 
 const showPhoto = function(url) {
   photo.src = url;
-  photo.onload = function() {
-    photo.hidden = false;
-    figure.classList.add('hidden');
-  }
-  photo.onerror = function() {
-    photo.hidden = true;
-    figure.classList.remove('animate-pulse', 'bg-gray-300', 'hidden');
-  }
 }
+
+// Se registran una sola vez; se ignoran cuando showEmpty/showLoading vacían el src
+photo.addEventListener('load', function() {
+  if (!photo.getAttribute('src')) return;
+  photo.hidden = false;
+  figure.classList.add('hidden');
+});
+photo.addEventListener('error', function() {
+  if (!photo.getAttribute('src')) return;
+  photo.hidden = true;
+  figure.classList.remove('animate-pulse', 'bg-gray-300', 'hidden');
+});
 
 const showAge = function(value) {
   age.textContent = value || 'Desconocida';
@@ -82,18 +86,21 @@ const getCountryCode = function(name) {
       return response.json();
     }
   }).then(object => {
-    getCountry(object && object.country.length && object.country[0].country_id);
+    showCountry(getCountry(object && object.country.length && object.country[0].country_id));
   }).catch(error => showCountry('Error'));
 }
 
+// El nombre del país no necesita otra petición: lo traduce el propio navegador con Intl
+const regionNames = new Intl.DisplayNames(['es'], { type: 'region' });
+
+// La bandera es un emoji formado por dos "indicadores regionales", uno por cada letra del código (ES -> 🇪🇸)
+const flag = function(code) {
+  return String.fromCodePoint(...[...code.toUpperCase()].map(letter => 0x1F1E6 + letter.charCodeAt(0) - 65));
+}
+
 const getCountry = function(code) {
-  fetch(`https://restcountries.com/v3.1/alpha/${code}?fields=name,flag`).then(response => {
-    if (response.ok) {
-      return response.json();
-    }
-  }).then(object => {
-    showCountry(object && (object.flag + " " + object.name.common));
-  }).catch(error => showCountry('Error'));
+  if (!code) return null;
+  return `${flag(code)} ${regionNames.of(code)}`;
 }
 
 const getPhoto = function(name) {
@@ -102,7 +109,7 @@ const getPhoto = function(name) {
 
 // Paso 5: añadimos el evento que dispara la obtención de datos
 
-name.onkeyup = function() {
+const search = function() {
   const searchedName = name.value;
   if (searchedName.length > 2) {
     showLoading();
@@ -119,6 +126,8 @@ name.onkeyup = function() {
   }
 }
 
+name.addEventListener('input', search);
+
 // Paso 6: ejecutamos al cargar la página con el valor que ya tuviera el campo antes de teclear
 
-name.onkeyup();
+search();

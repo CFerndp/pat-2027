@@ -11,7 +11,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.sql.Timestamp;
 import java.time.Instant;
 
 @Service
@@ -35,20 +34,18 @@ public class CounterService {
         Operation operation = new Operation();
         operation.counterId = counter.id;
         operation.userId = user.id;
-        operation.date = Timestamp.from(Instant.now());
+        operation.date = Instant.now();
         operation.type = "CREATE";
         operationRepository.save(operation);
         return counter;
     }
     public Counter read(String name, User user) {
-        Counter counter = counterRepository.findByName(name);
-        if (counter == null) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
-        }
+        Counter counter = counterRepository.findByName(name)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         Operation operation = new Operation();
         operation.counterId = counter.id;
         operation.userId = user.id;
-        operation.date = Timestamp.from(Instant.now());
+        operation.date = Instant.now();
         operation.type = "READ";
         operationRepository.save(operation);
         return counter;
@@ -59,17 +56,17 @@ public class CounterService {
         Operation operation = new Operation();
         operation.counterId = counter.id;
         operation.userId = user.id;
-        operation.date = Timestamp.from(Instant.now());
+        operation.date = Instant.now();
         operation.type = "UPDATE";
         operationRepository.save(operation);
         return counter;
     }
-    public void     delete(Counter counter, User user) {
+    public void delete(Counter counter, User user) {
         counterRepository.delete(counter);
         Operation operation = new Operation();
         operation.counterId = counter.id;
         operation.userId = user.id;
-        operation.date = Timestamp.from(Instant.now());
+        operation.date = Instant.now();
         operation.type = "DELETE";
         operationRepository.save(operation);
     }

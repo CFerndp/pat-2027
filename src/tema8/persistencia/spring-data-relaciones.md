@@ -25,7 +25,7 @@ Para definir las relaciones entre las entidades se utilizan anotaciones que sigu
   @ManyToOne(optional = false) public User user;
   @ManyToOne(optional = false) public Counter counter;
   @Column(nullable = false) public String type;
-  @Column(nullable = false) public Timestamp date;
+  @Column(nullable = false) public Instant date;
 }
 ```
 
@@ -56,13 +56,15 @@ Para que cada usuario pueda marcar contadores como favoritos se usa `@ManyToMany
 ```java
 @Entity @Table(name = "users") public class User {
   // ...
-  @ManyToMany
+  @ManyToMany @JsonIgnore
   @JoinTable(name = "favorite",
       joinColumns = @JoinColumn(name = "user_id"),
       inverseJoinColumns = @JoinColumn(name = "counter_id"))
   public Set<Counter> favorites;
 }
 ```
+
+Igual que `operations`, se marca con `@JsonIgnore`: el API devuelve el `User` al hacer login, y al generar ese JSON la sesión de JPA ya está cerrada, así que leer la relación perezosa fallaría (ver la nota[^2]).
 
 Al arrancar, Hibernate crea esta tabla, cuya clave primaria es la pareja de claves ajenas, de modo que un mismo contador no puede ser favorito dos veces del mismo usuario:
 
@@ -96,4 +98,4 @@ Para marcar un favorito basta con añadir el contador al conjunto y guardar el u
 
 [^1]: A esta característica se le llama [integridad referencial](https://es.wikipedia.org/wiki/Integridad_referencial).
 
-[^2]: Las relaciones `@OneToMany` y `@ManyToMany` son **perezosas** (_lazy_) por defecto: la lista no se carga de la BD hasta que se accede a ella, y fuera de una transacción ese acceso falla. Es otro motivo para devolver [DTO](spring-data-dto.md) en lugar de entidades.
+[^2]: Las relaciones `@OneToMany` y `@ManyToMany` son **perezosas** (_lazy_) por defecto: la lista no se carga de la BD hasta que se accede a ella, y para eso hace falta que la sesión de JPA siga abierta. Por defecto, Spring Boot la mantiene abierta durante toda la petición HTTP (`spring.jpa.open-in-view=true`), así que el acceso funciona incluso en el controlador o al generar el JSON, pero lanzando consultas a la BD sin que se note. En el proyecto JPA lo [desactivamos](spring-data-datasource.md) (`spring.jpa.open-in-view=false`): entonces la sesión se cierra al terminar la transacción, y acceder fuera de ella a una relación perezosa no cargada lanza `LazyInitializationException`. Es otro motivo para devolver [DTO](spring-data-dto.md), construidos dentro de la transacción, en lugar de entidades.

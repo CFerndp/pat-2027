@@ -7,7 +7,7 @@
 Permiten monitorizar la ejecución de la aplicación para detectar problemas. Para añadir trazas al código:
 
 ```java
-private Logger logger = LoggerFactory.getLogger(getClass());
+private static final Logger logger = LoggerFactory.getLogger(MyClass.class);  // uno por clase
 logger.error("Cuando se produce un error inesperado en la lógica que hay que revisar", exception);
 logger.warn("Cuando la lógica detecta algo que hay que mantener");
 logger.info("Información importante para hacer seguimiento de la ejecución");
@@ -23,12 +23,15 @@ logger.trace("Trazas de ayuda durante el {}", "desarrollo");
 Ejemplos de trazas:
 
 ```log
-Fecha traza         NIVEL PID  --- [  hilo] Clase/name logger : Texto de la traza
-2023-03-17T13:15:05 ERROR 7934 --- [  main] SpringApplication : Application run failed
-2023-03-17T13:27:02  WARN 8034 --- [  main] User : User.withDefaultPasswordEncoder() is considered unsafe for production and is only intended for sample applications.
-2023-03-17T13:27:06  INFO 8034 --- [  main] MvcApplication : Starting MvcApplication using Java 18.0.2.1 with PID 8034
-2023-03-17T13:33:28 DEBUG 8034 --- [exec-2] DispatcherServlet : POST "/api/counters", parameters={}
+Fecha traza                   NIVEL PID    --- [           hilo] Clase/nombre del logger        : Texto de la traza
+2026-12-18T13:22:03.284+01:00 ERROR 224744 --- [           main] o.s.b.d.LoggingFailureAnalysisReporter   : APPLICATION FAILED TO START ... Web server failed to start. Port 18457 was already in use.
+2026-12-18T13:21:13.196+01:00  WARN 222952 --- [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-18T13:21:13.155+01:00  INFO 222952 --- [           main] e.c.i.g.pat.spring.mvc.MvcApplication    : Started MvcApplication in 1.989 seconds (process running for 2.192)
+2026-12-18T13:21:13.312+01:00  INFO 222952 --- [   scheduling-1] e.c.i.g.p.s.mvc.tasks.ScheduledTasks     : XKCD: Internet Friends - Hello, internet friends.
+2026-12-18T13:22:00.830+01:00 DEBUG 224388 --- [io-18457-exec-1] o.s.web.servlet.DispatcherServlet        : POST "/api/login", parameters={}
 ```
+
+> 🔍 **Nota:** _En producción, las trazas suelen enviarse a una herramienta que las agrega y las busca. Para que esta las entienda sin interpretar el texto, Spring Boot puede escribirlas en JSON (logging estructurado) con `logging.structured.format.console=ecs` (también admite `logstash` y `gelf`)._
 
 > **🧠 Autoevaluación:** Con la configuración por defecto, ¿cuál de estas trazas no aparece en la salida?
 > - [ ] `logger.error(...)`

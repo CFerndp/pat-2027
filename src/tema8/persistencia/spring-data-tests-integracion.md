@@ -17,16 +17,12 @@ Para probar sólo las entidades y sus repositorios, se utiliza la anotación `@D
     counter.id = 200L;
     Operation operation = new Operation();
     operation.type = "creación";
-    operation.date = Timestamp.from(Instant.now());
+    operation.date = Instant.now();
     operation.counter = counter;
     operation.user = user;
-    // When ...
-    DataIntegrityViolationException error = null;
-    try { 
-      operationRepository.save(operation); 
-    } catch (DataIntegrityViolationException e) { error = e; }
-    // Then ...
-    assertNotNull(error);
+    // When ... Then ...
+    assertThrows(DataIntegrityViolationException.class,
+        () -> operationRepository.save(operation));
   }
 }
 ```

@@ -16,7 +16,7 @@ Practícalo con el repo de los apartados anteriores:
 1. Desde el terminal del Codespace anterior teclea:
    ```bash
    cd /workspaces/ci-cd
-   git checkout -b feat/add-body
+   git switch -c feat/add-body
    ```
 
 1. Desde el editor del Codespace actualiza la línea `<body><p>Hola {usuario}</p></body>` del fichero `src/index.html`.
@@ -32,11 +32,11 @@ Practícalo con el repo de los apartados anteriores:
 
 1. Desde el terminal del Codespace teclea:
    ```bash
-   git checkout main
+   git switch main
    git pull origin main
    ```
 
-> **❓ Pregunta:** _¿Para qué han valido los comandos `git checkout -b`, `git checkout` y `git pull`? ¿Cuáles son los beneficios de usar este flujo de trabajo en el contexto de un desarrollo colaborativo?_
+> **❓ Pregunta:** _¿Para qué han valido los comandos `git switch -c`, `git switch` y `git pull`? ¿Cuáles son los beneficios de usar este flujo de trabajo en el contexto de un desarrollo colaborativo?_
 > <details><summary><em>Diagrama de git y Gitflow</em></summary><br>
 > <object type="image/svg+xml" data="./files/git.excalidraw.svg" width="100%"></object>
 > </details>
@@ -78,9 +78,9 @@ Así viaja un cambio desde que se pide hasta que llega a los clientes:
 
 1. **La tarea.** En el gestor de tareas (Jira, GitHub Issues...) hay una tarea `PAT-12: añadir login`. La desarrolladora crea una rama con ese identificador desde `develop`:
    ```bash
-   git checkout develop
+   git switch develop
    git pull origin develop
-   git checkout -b feature/PAT-12-login
+   git switch -c feature/PAT-12-login
    ```
 1. **El trabajo.** Hace commits pequeños con mensajes claros (`feat: add login form`) y los sube con `git push`.
 1. **La revisión.** Abre una PR `feature/PAT-12-login ➜ develop`. La [CI](ci.md) ejecuta los tests y otra persona revisa el código. Las reglas de [protección de ramas](cicd.md) impiden mezclar si los tests fallan o falta la aprobación.

@@ -33,7 +33,7 @@ button:disabled { opacity: .6; }
 const snapshot = document.getElementById("snapshot");
 const photo = document.getElementById("photo");
 // Para alternar el botón entre foto y descarga
-photo.onclick = function() {
+photo.addEventListener('click', function() {
   try {
     const photoMode = photo.textContent.indexOf('Foto') > -1;
     photoMode ? snapshot.capturePhoto() : snapshot.downloadPhoto();
@@ -45,6 +45,6 @@ photo.onclick = function() {
     photo.innerHTML = 
       '⚠️ Pulsa en "Edit on Codepen"';
   }
-};</pre></div>
+});</pre></div>
 
 [^1]: Por ejemplo, en páginas que quieran hacer un login de usuarios basado en reconocimiento facial.

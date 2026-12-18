@@ -7,16 +7,18 @@
 
 Existen dos tipos:
 
-- `sessionStorage`: los datos se borran al cerrar el navegador.
-- `localStorage`: los datos permanecen hasta que el usuario o la aplicación JavaScript los borra.
+- `sessionStorage`: los datos son de cada **pestaña**: otra pestaña con la misma página no los ve, y se borran al cerrarla.
+- `localStorage`: los datos se comparten entre todas las pestañas del mismo origen y permanecen hasta que el usuario o la aplicación JavaScript los borra.
 
 En ambos casos:
 
 - `setItem('key', 'value')`: para guardar.
 - `getItem('key')`: para recuperar lo guardado.
-- `clear()` o `removeItem('key')` para borrar.
+- `removeItem('key')`: para borrar una clave. También existe `clear()`, que borra **todas** las del origen, incluidas las que guarden otras partes de la aplicación: úsalo con cuidado.
 
-> **❓ Ejercicio:** _En el siguiente ejemplo queremos que si el servidor falla al enviar el mensaje, que éste se guarde localmente para no perderlo y reintentar el envío en otro momento. Implementa las funciones `autoSaved` y `autoRestored` para que, respectivamente, guarden y lean el mensaje introducido por el usuario. Usa `localStorage` y el método `jsonMessage` para guardar su valor como JSON._
+Solo guardan cadenas: para guardar objetos se convierten con `JSON.stringify` y se leen con `JSON.parse`.
+
+> **❓ Ejercicio:** _En el siguiente ejemplo queremos que si el servidor falla al enviar el mensaje, que éste se guarde localmente para no perderlo y reintentar el envío en otro momento. Implementa las funciones `autoSaved` y `autoRestored` para que, respectivamente, guarden y lean el mensaje introducido por el usuario. Usa `localStorage` con la clave `storageKey`, y el método `jsonMessage` para guardar su valor como JSON._
 
 <div class="codepen" data-height="350" data-theme-id="light" data-default-tab="js,result" data-editable="true" style="opacity:0" data-prefill='{}'>
   <pre data-lang="html">&lt;form id="form" novalidate>
@@ -57,27 +59,29 @@ const serverUrl = 'https://httpbin.org/status/500';
 const title = document.getElementById('title');
 const body = document.getElementById('body');
 // EJERCICIO: funcionalidad de guardado en el local storage
+const storageKey = 'message';
 const autoSaved = () => {};
 const autoRestored = () => {};
-title.onchange = autoSaved;
-body.onchange = autoSaved;
-window.onload = function() {
+title.addEventListener('change', autoSaved);
+body.addEventListener('change', autoSaved);
+// Al terminar de cargar la página, restauramos el mensaje guardado
+window.addEventListener('load', function() {
   const message = autoRestored() || {};
   title.value = message.title || '';
   body.value = message.body || '';
-}
+});
 const jsonMessage = 
   () => JSON.stringify({title: title.value, body: body.value});
 // Funcionalidad de envío
 const send = document.getElementById('send');
 const status = document.getElementById('status');
 const form = document.getElementById('form');
-form.onsubmit = function(e) {
-  status.innerHTML = '';
+form.addEventListener('submit', function(event) {
+  event.preventDefault(); // lo enviamos nosotros con fetch, sin recargar la página
+  status.textContent = '';
   form.classList.add('validated');
   form.checkValidity() &amp;&amp; sendRequest();
-  return false;
-}
+});
 const sendRequest = async function() {
   send.innerHTML = 
     '&lt;span class="loading">&lt;/span> Enviando';
@@ -97,7 +101,7 @@ const sendRequest = async function() {
   }
 }
 const success = function() {
-  localStorage.clear();
+  localStorage.removeItem(storageKey);
   form.reset();
   status.innerHTML = 
     '✅ ¡Mensaje enviado!';

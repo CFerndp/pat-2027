@@ -12,15 +12,21 @@ Spring Security permite crear usuarios con diferentes roles, de modo que se pued
 
 - `@EnableMethodSecurity`: en la clase de configuración de Spring Security, para habilitar la anterior anotación.
 
-Con JWT, los roles viajan dentro del token en el _claim_ `roles`. Por defecto Spring busca los permisos en otro _claim_ (`scope`), así que hay que indicarle dónde están y que les añada el prefijo `ROLE_` que espera `hasRole`. Para ello, añade este bean a `SecurityConfig`:
+Con JWT, los roles viajan dentro del token en el _claim_ `roles`. Por defecto Spring solo lee los permisos del _claim_ `scope` (y les pone el prefijo `SCOPE_`), así que hay que indicarle también dónde están los roles y que les añada el prefijo `ROLE_` que espera `hasRole`. Para ello, añade este bean a `SecurityConfig`, que combina los dos (es el que usa el proyecto MVC y el que se explica en [claims a medida](spring-seguridad-autenticacion.md)):
 
 ```java
 @Bean public JwtAuthenticationConverter jwtAuthenticationConverter() {
   JwtGrantedAuthoritiesConverter roles = new JwtGrantedAuthoritiesConverter();
   roles.setAuthoritiesClaimName("roles");   // ["USER", "ADMIN"]
   roles.setAuthorityPrefix("ROLE_");        // ➜ ROLE_USER, ROLE_ADMIN
+  JwtGrantedAuthoritiesConverter scopes = new JwtGrantedAuthoritiesConverter();
+                                            // "counters:read" ➜ SCOPE_counters:read
   JwtAuthenticationConverter converter = new JwtAuthenticationConverter();
-  converter.setJwtGrantedAuthoritiesConverter(roles);
+  converter.setJwtGrantedAuthoritiesConverter(jwt -> {
+    List<GrantedAuthority> authorities = new ArrayList<>(roles.convert(jwt));
+    authorities.addAll(scopes.convert(jwt));
+    return authorities;
+  });
   return converter;
 }
 ```

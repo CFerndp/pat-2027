@@ -84,9 +84,9 @@ DELETE FROM USERS
 > **❓ Ejercicio 1:** _Explica qué devolvería la siguiente consulta SQL[^1]:_
 > ```sql
 > SELECT USERS.EMAIL, OPERATION.TYPE, COUNTER.NAME
-> FROM USERS, OPERATION, COUNTER
-> WHERE USERS.ID = OPERATION.USER_ID
-> AND OPERATION.COUNTER_ID = COUNTER.ID
+> FROM USERS
+> INNER JOIN OPERATION ON USERS.ID = OPERATION.USER_ID
+> INNER JOIN COUNTER ON OPERATION.COUNTER_ID = COUNTER.ID
 > ORDER BY USERS.ID;
 > ```
 > <details><summary><em>Diagrama...</em></summary><br>
@@ -102,7 +102,7 @@ DELETE FROM USERS
 > **❓ Ejercicio 4:** _Intenta borrar el contador `'visits'` y explica el resultado._
 
 
-[^1]: Otro tipo de `SELECT` involucrando varias tablas, utiliza `JOIN` para añadir datos de otras tablas a los elementos de la tabla indicada en el `FROM`. Por ejemplo, la siguiente SQL lista todos los usuarios, hayan o no hecho operaciones (al contrario que la `SELECT` del ejercicio 1, que sólo puede mostrar los que tienen operaciones/correspondencias): <details><summary><i class="fa fa-picture-o" aria-hidden="true"></i></summary><br>
+[^1]: `JOIN` añade datos de otras tablas a los elementos de la tabla indicada en el `FROM`, emparejándolos según la condición del `ON`. Con `INNER JOIN` solo aparecen las filas que tienen correspondencia en las dos tablas (en código antiguo verás lo mismo escrito como `FROM USERS, OPERATION ... WHERE USERS.ID = OPERATION.USER_ID`). Con `LEFT JOIN` aparecen además las filas de la tabla de la izquierda que no tienen ninguna. Por ejemplo, la siguiente SQL lista todos los usuarios, hayan o no hecho operaciones (al contrario que la `SELECT` del ejercicio 1, que sólo puede mostrar los que tienen operaciones/correspondencias): <details><summary><i class="fa fa-picture-o" aria-hidden="true"></i></summary><br>
 ```sql
 SELECT USERS.EMAIL, OPERATION.TYPE, COUNTER.NAME 
 FROM USERS 

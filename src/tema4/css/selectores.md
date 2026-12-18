@@ -63,7 +63,7 @@ La siguiente tabla no tiene ningún estilo. Vamos a ir dándole estilo utilizand
     &lt;tr>
       &lt;td>Combinados&lt;/td>
       &lt;td>&lt;code>p > span { color: red; }&lt;/code>&lt;/td>
-      &lt;td>&lt;code>&amp;lt;p>Párrafo &amp;lt;span>importante&amp;lt;span>&amp;lt;/p>&lt;/code>&lt;/td>
+      &lt;td>&lt;code>&amp;lt;p>Párrafo &amp;lt;span>importante&amp;lt;/span>&amp;lt;/p>&lt;/code>&lt;/td>
     &lt;/tr>
   &lt;/tbody>
 &lt;/table></pre>

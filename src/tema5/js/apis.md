@@ -71,4 +71,26 @@ Para que una página web cargue código JavaScript, existen dos posibilidades:
    </html>
    ```
 
+Un `<script>` normal **para** la lectura del HTML mientras se descarga y ejecuta, y solo ve los elementos que estén por encima de él. Por eso hay tres formas recomendadas de cargar un fichero JS que manipula el DOM:
+
+| Forma | Cuándo se ejecuta |
+|-------|-------------------|
+| `<script src="app.js"></script>` al final del `<body>` | Cuando llega a esa línea: todo el HTML anterior ya está en el DOM. |
+| `<script src="app.js" defer></script>` en el `<head>` | Se descarga en paralelo y se ejecuta cuando el HTML se ha leído entero (justo antes de `DOMContentLoaded`). |
+| `<script type="module" src="app.js"></script>` | Diferido como `defer`, y además es un **módulo**. |
+
+#### Módulos
+
+Un fichero cargado con `type="module"`:
+
+- Tiene su **propio ámbito**: sus variables y funciones no son globales (no se ven desde otros scripts ni desde atributos como `onclick="..."`).
+- Puede usar `import` y `export` para compartir código entre ficheros (ver [sintaxis moderna](sintaxis-moderna.md#módulos)), y `await` fuera de funciones.
+- Necesita servirse por **http(s)**: abriendo el HTML con doble click (`file://`) el navegador bloquea su carga. Usa un servidor local, como Live Preview de VS Code.
+
+```html
+<script type="module" src="index.js"></script>
+```
+
+> 🔍 **Nota:** _Cuando el proyecto usa librerías de npm y herramientas como Vitest, los módulos se gestionan con Node.js: lo verás en [Node.js y npm](../../tema7/tests/node-npm.md)._
+
 > 🔍 **Nota:** _Para depurar el código JS: botón derecho `➜` "Inspeccionar" `➜` "Depurador" o "Sources". Selecciona el fichero con el código JS en el árbol de ficheros de la izquierda. Para añadir un punto de ruptura y que la ejecución se pare, marca uno de los números de línea del fichero abierto. Recarga la página si esa línea se ejecutó al cargar la página._

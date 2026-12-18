@@ -33,9 +33,14 @@ Para que un elemento flote y los adyacentes lo envuelvan se utiliza `float` (y `
 p {
   margin: 0 0 10px 0;
   font: 15px sans-serif;
-}
-.clearfix::after {
-  content: "";
-  clear: both;
-  display: table;
 }</pre></div>
+
+Hoy `float` se usa casi solo para lo que ves arriba: que el texto envuelva una imagen o un recuadro. Para maquetar columnas se usan Flexbox y Grid, que veremos más adelante.
+
+Un problema típico de `float` es que el contenedor **no crece** para contener al elemento flotante: si el texto es más corto que el recuadro verde, este se sale por debajo del borde gris. Para que el contenedor lo englobe basta con:
+
+```css
+.container { display: flow-root; }
+```
+
+> 🔍 **Nota:** _En código antiguo verás para esto la clase `.clearfix` (un pseudo-elemento `::after` con `clear: both`). Es un truco de la época en que no existía `display: flow-root`; hoy ya no hace falta._

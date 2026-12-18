@@ -3,9 +3,9 @@
 
 ### HTTP
 
-#### XmlHttpRequest
+#### XMLHttpRequest
 
-El objeto [`XmlHttpRequest`](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest) nos permite hacer una llamada HTTP con JavaScript:
+El objeto [`XMLHttpRequest`](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest) nos permite hacer una llamada HTTP con JavaScript. Es la API original de Ajax: hoy se usa [Fetch](apis-http-fetch.md), pero la encontrarás en código antiguo:
 
 <div class="codepen" data-height="460" data-theme-id="light" data-default-tab="js" data-editable="true" style="opacity:0" data-prefill='{}'>
   <pre data-lang="html">&lt;body>
@@ -15,7 +15,7 @@ El objeto [`XmlHttpRequest`](https://developer.mozilla.org/en-US/docs/Web/API/XM
     &lt;div>
       &lt;h5 id="title">No tienes mensajes&lt;/h5>
       &lt;p id="message">&lt;span class="icon">💬&lt;/span>&lt;/p>
-      &lt;button id="button" type="button" onclick="refresh()">Actualizar&lt;/button>
+      &lt;button id="button" type="button">Actualizar&lt;/button>
     &lt;/div>
   &lt;/div>
   &lt;div id="status" class="footer">Sin actualizar&lt;/div>
@@ -28,16 +28,16 @@ El objeto [`XmlHttpRequest`](https://developer.mozilla.org/en-US/docs/Web/API/XM
   xhr.setRequestHeader('Accept', 'application/json');
   xhr.setRequestHeader('Content-Type', 'application/json');
   // Configuramos una función para tratar la respuesta cuando llegue
-  xhr.onload = () => {
+  xhr.addEventListener('load', () => {
     if (xhr.status === 200) {
       showMessages(JSON.parse(xhr.responseText));
     } else {
       showError(xhr.status, xhr.responseText);
     }
-  }
+  });
   // Ahora hacemos la petición, de forma asíncrona y en segundo plano:
   xhr.send(JSON.stringify({body: 'request'}));
-  console.log('Este log se escribe inmediatamente sin esperar a que llegue la respuesta a la peticion anterior');
+  console.log('Este log se escribe inmediatamente sin esperar a que llegue la respuesta a la petición anterior');
 }
 // Lógica para cambiar la interfaz de usuario en función
 // de la respuesta recibida:
@@ -62,6 +62,7 @@ const refresh = function() {
   showRefreshing();
   request();
 }
+button.addEventListener('click', refresh);
 </pre><pre data-lang="css">body { font-family: system-ui, sans-serif; font-size: 14px; margin: 1.5rem; }
 .card { border: 1px solid #ccc; border-radius: 8px; max-width: 40rem; }
 .header, .footer { padding: .5rem 1rem; background: #f3f3f3; color: #666; }
@@ -77,4 +78,4 @@ input[type=text], input[type=url], input[type=number], input[type=file], textare
 
 > **❓ Pregunta:** _¿Para qué crees que vale el `URLSearchParams` de la query de la URL? ¿Y las cabeceras HTTP? ([pista](../../tema2/http/peticiones.html))._
 
-> **❓ Ejercicio:** _El evento `onload` nos permite procesar la respuesta cuando llega, ya venga con un [código HTTP de éxito o de fallo](../../tema2/http/respuestas.html). Pero si la conexión TCP fallara o se produjera un timeout, no se notificaría por el evento `onload`. Cambia el dominio de la URL a uno que no exista, y comprueba el comportamiento. Para arreglar el problema, utiliza el evento `onerror`._
+> **❓ Ejercicio:** _El evento `load` nos permite procesar la respuesta cuando llega, ya venga con un [código HTTP de éxito o de fallo](../../tema2/http/respuestas.html). Pero si la conexión TCP fallara o se produjera un timeout, no se notificaría por el evento `load`. Cambia el dominio de la URL a uno que no exista, y comprueba el comportamiento. Para arreglar el problema, escucha también el evento `error`._

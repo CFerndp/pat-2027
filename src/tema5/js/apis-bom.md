@@ -8,7 +8,7 @@ Es la interfaz con la que JavaScript interactúa con el **navegador**, más all�
 #### URL ventana actual
 
 ```js
-location.reload(true);
+location.reload();
 location.href = 'https://developer.mozilla.org/en-US/docs/Web/API/Window/location';
 ```
 

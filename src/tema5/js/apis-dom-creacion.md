@@ -15,7 +15,7 @@ Se pueden crear nuevos elementos en el documento HTML (o DOM) cargado, de dos ma
      &lt;div class="body">
        &lt;div>
          &lt;p id="container" style="font-size:6rem;">&amp;nbsp;&lt;/p>
-         &lt;button type="button" onclick="refresh()">¡Dame un icono!&lt;/button>
+         &lt;button id="button" type="button">¡Dame un icono!&lt;/button>
        &lt;/div>
      &lt;/div>
    &lt;/div>
@@ -32,6 +32,7 @@ Se pueden crear nuevos elementos en el documento HTML (o DOM) cargado, de dos ma
 };
 // Lista de iconos (emojis)
 const icons = ['🚀', '🐱', '🐶', '🌍', '🍕', '🎸', '⚽', '📚', '💡', '🎉', '🌈', '🍎', '🚲', '🎧', '🧩', '🦊', '🐢', '🌵', '☕', '🎨'];
+document.getElementById('button').addEventListener('click', refresh);
 </pre><pre data-lang="css">body { font-family: system-ui, sans-serif; font-size: 14px; margin: 1.5rem; }
 .card { border: 1px solid #ccc; border-radius: 8px; max-width: 40rem; }
 .header, .footer { padding: .5rem 1rem; background: #f3f3f3; color: #666; }
@@ -39,7 +40,7 @@ const icons = ['🚀', '🐱', '🐶', '🌍', '🍕', '🎸', '⚽', '📚', '�
 button, input[type=submit] { padding: .4rem 1rem; border: 0; border-radius: 6px; background: #0b5ed7; color: white; cursor: pointer; }
 button:disabled { opacity: .6; }</pre></div>
 
-   > ⚠️ **Importante**: _Utilizar la propiedad `innerHTML` con **textos introducidos por usuarios**, abre la puertas a ataques de [inyección de HTML](../../tema3/html/vulnerabilidades.html)<a name="innerHTML"></a>. En esos casos es mejor usar `textContent` que automáticamente convierte los caracteres reservados en [entidades HTML](../../tema3/html/contenido-caracteres.html)._
+   > ⚠️ **Importante**: _Utilizar la propiedad `innerHTML` con **textos introducidos por usuarios**, abre la puerta a ataques de [inyección de HTML](../../tema3/html/vulnerabilidades.html)<a name="innerHTML"></a>. En esos casos es mejor usar `textContent` que automáticamente convierte los caracteres reservados en [entidades HTML](../../tema3/html/contenido-caracteres.html)._
 
 1. Utilizando los métodos del API del DOM:
 

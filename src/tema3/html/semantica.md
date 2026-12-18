@@ -56,7 +56,35 @@ A continuación, se muestra un ejemplo de organización de una web usando los co
 </body>
 ```
 
-> **❓ Ejercicio:** _Entra en [esta página web](https://developer.mozilla.org/en-US/docs/Learn/HTML/Introduction_to_HTML/Document_and_website_structure) e identifica cada sección con alguno de los bloques semánticos anteriores._
+> **❓ Ejercicio:** _Entra en [esta página web](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents) e identifica cada sección con alguno de los bloques semánticos anteriores._
+
+### Elementos interactivos sin JavaScript
+
+HTML incluye componentes interactivos que antes había que programar:
+- `<details>` y `<summary>`: un bloque desplegable (acordeón).
+- `<dialog>`: una ventana de diálogo; si es **modal**, bloquea el resto de la página hasta cerrarla.
+- El atributo `popover`: convierte cualquier elemento en una capa emergente que se cierra al pulsar fuera o con Escape.
+
+Los botones abren el diálogo y el _popover_ con los atributos `commandfor` (id del elemento) y `command`, o con `popovertarget`:
+
+<div class="codepen" data-prefill="{}" data-height="300" data-theme-id="light" data-default-tab="html,result" data-editable="true" style="opacity:0">
+<pre data-lang="html">&lt;details>
+  &lt;summary>¿Cuánto tarda el envío?&lt;/summary>
+  &lt;p>Entre 24 y 48 horas.&lt;/p>
+&lt;/details>
+&lt;button commandfor="confirm" command="show-modal">Borrar cuenta&lt;/button>
+&lt;dialog id="confirm">
+  &lt;p>¿Seguro que quieres borrar tu cuenta?&lt;/p>
+  &lt;!-- method="dialog" cierra el diálogo al enviar, sin ir al servidor -->
+  &lt;form method="dialog">
+    &lt;button value="cancel">Cancelar&lt;/button>
+    &lt;button value="ok">Borrar&lt;/button>
+  &lt;/form>
+&lt;/dialog>
+&lt;button popovertarget="help">Ayuda&lt;/button>
+&lt;div id="help" popover>Pulsa fuera o Escape para cerrar.&lt;/div>
+</pre>
+</div>
 
 > **🧠 Autoevaluación:** ¿Qué etiqueta es la adecuada para el menú de navegación principal de una web?
 > - [ ] `<div class="menu">`

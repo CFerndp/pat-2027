@@ -18,7 +18,7 @@ public class CorsConfig implements WebMvcConfigurer {
   @Override public void addCorsMappings(CorsRegistry registry) {
     registry.addMapping("/api/**")
             .allowedOrigins("http://127.0.0.1:3000")
-            .allowedMethods("GET", "POST", "DELETE");
+            .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE");
   }
 }
 ```
@@ -34,4 +34,4 @@ Si el proyecto usa Spring Security, hay que activar también `.cors(Customizer.w
 
 > **❓ Ejercicio:** _Descomprime el [frontend de contadores](../../tema7/tests/files/frontend.zip) y, en su `index.js`, cambia las URLs `/api/...` (incluida la de login) por `http://localhost:8080/api/...`. Ábrelo con Live Preview de VS Code con el proyecto MVC arrancado. Inicia sesión desde el formulario de la página y observa el error en la consola del navegador. Añade la configuración CORS anterior al proyecto MVC, poniendo en `allowedOrigins` el origen exacto que aparece en la barra de direcciones (`localhost` y `127.0.0.1` son orígenes distintos), y comprueba en la pestaña "Red" la petición `OPTIONS` y sus cabeceras._
 
-[^1]: Es la [política del mismo origen](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy) que verás en detalle en el [tema de JavaScript](../../tema5/js/apis-http.md).
+[^1]: Es la [política del mismo origen](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy) que verás en detalle en el [tema de JavaScript](../../tema5/js/apis-http.md).

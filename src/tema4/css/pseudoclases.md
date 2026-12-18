@@ -1,7 +1,7 @@
 # CSS
 ## Pseudo-clases
 
-Hay selectores de elementos que solo aplicarán cuando el elemento se encuentre en un estado especial (por ejemplo, si el puntero del ratón está encima o si es un campo de formulario con un valor incorrecto). Esos estados se llaman [pseudo-clases](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes) y se utilizan así: `selector:pseudo-clase { ... }`.
+Hay selectores de elementos que solo aplicarán cuando el elemento se encuentre en un estado especial (por ejemplo, si el puntero del ratón está encima o si es un campo de formulario con un valor incorrecto). Esos estados se llaman [pseudo-clases](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes) y se utilizan así: `selector:pseudo-clase { ... }`.
 
 <div class="codepen" data-prefill="{}" data-height="450" data-default-tab="css,result" data-theme-id="light" data-editable="true" style="opacity:0">
   <pre data-lang="html">
@@ -43,12 +43,12 @@ Hay selectores de elementos que solo aplicarán cuando el elemento se encuentre 
 input:user-invalid {
   border: 2px solid red;
   box-shadow: 0 0 2px red;
-  outline: red;
+  outline: 2px solid red;
 }
 input[type="text"]:valid {
   border: 2px solid green;
   box-shadow: 0 0 2px green;
-  outline: green;
+  outline: 2px solid green;
 }
 nav {
   padding-top: 15px;
@@ -65,3 +65,5 @@ a {
 }</pre></div>
 
 > **❓ Ejercicio:** _Identifica todas las pseudo-clases, y explica su utilidad en el menú y formulario anterior._
+
+> 🔍 **Nota:** _Para resaltar el elemento que tiene el foco usa `:focus-visible` en vez de `:focus`: el navegador solo lo aplica cuando hace falta ver el foco (por ejemplo, al navegar con la tecla Tab) y no al hacer clic con el ratón en un enlace o botón._

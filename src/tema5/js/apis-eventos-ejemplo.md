@@ -53,7 +53,7 @@ El siguiente ejemplo necesita que se añadan eventos a los elementos del formula
       &lt;/div>
       &lt;div class="secondary">
         &lt;figure style="width: 11rem">
-          &lt;img id="image" style="max-width: 100%" alt="Sin imagen" onload="this.ok=true;" onerror="this.ok=false;">
+          &lt;img id="image" style="max-width: 100%" alt="Sin imagen">
         &lt;/figure>
       &lt;/div>
     &lt;/div>
@@ -77,6 +77,10 @@ const body = document.getElementById('body');
 const file = document.getElementById('file');
 const url = document.getElementById('url');
 const form = document.getElementById('form');
+const image = document.getElementById('image');
+// Para saber si la imagen ha cargado bien o ha fallado
+image.addEventListener('load', () => image.ok = true);
+image.addEventListener('error', () => image.ok = false);
 // Funciones a utilizar al capturar los eventos:
 // 1. Para presentar el número de caracteres restantes
 const remainingCharacters = () =>
@@ -85,19 +89,19 @@ const remainingCharacters = () =>
 // 2. Para presentar la imagen de URL
 const showImageFromUrl = () => updateImage(url.value);
 const updateImage = (src) => {
-  document.getElementById('image').src = src;
+  image.src = src;
   url.setCustomValidity('');
 }
 // 3. Para presentar la imagen de fichero
 const showImageFromFile = () => {
   const reader = new FileReader();
-  reader.onload = (event) => updateImage(event.target.result);
+  reader.addEventListener('load', (event) => updateImage(event.target.result));
   file.files &amp;&amp; file.files.length &amp;&amp; reader.readAsDataURL(file.files[0]);
 };
 // 4. Para saber si la imagen es correcta
 const validateImage = () => {
-  const image = document.getElementById('image');
-  const isValid = image.getAttribute('src') || image.ok || false;
+  // Válida si hay imagen Y además se ha cargado bien
+  const isValid = Boolean(image.getAttribute('src') &amp;&amp; image.ok);
   url.setCustomValidity(isValid ? '' : 'Imagen incorrecta');
   form.classList.add('validated');
   return isValid;
@@ -115,4 +119,4 @@ const validateImage = () => {
 
 > **❓ Ejercicio 4:** _Si el usuario rellenara los dos campos para proporcionar la imagen, ambos se enviarían al servidor. Para evitar eso, cuando se seleccione una imagen por uno de ellos habría que resetear el otro campo. Añade al código del ejercicio 2: `url.value = ''` o `file.value = ''`._
 
-[^1]: Si en lugar de `addEventListener` asignas la función a `form.onsubmit`, también puedes pararlo devolviendo `false`.
+[^1]: En código antiguo verás la forma `form.onsubmit = function() { ...; return false; }`: devolver `false` para el envío solo cuando se asigna así; con `addEventListener` no tiene efecto y hay que usar `event.preventDefault()`.

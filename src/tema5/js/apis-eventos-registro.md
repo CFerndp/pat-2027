@@ -7,13 +7,13 @@
 
 Hay 3 formas de escuchar eventos sobre un elemento HTML, todas ellas pasando una función JavaScript que recibirá los datos del evento cuando se produzca:
 
-1. Indicando dicha función en el HTML del elemento, en el atributo asociado al evento:
+1. (Forma antigua) Indicando dicha función en el HTML del elemento, en el atributo asociado al evento:
 
    ```html
    <button id="button" type="button" onclick="clickedMe()">Botón</button>
    ```
 
-1. O, asignándola a ese atributo pero utilizando el API del DOM:
+1. (Forma antigua) O, asignándola a ese atributo pero utilizando el API del DOM:
 
    ```js
    const button = document.getElementById('button');
@@ -26,6 +26,10 @@ Hay 3 formas de escuchar eventos sobre un elemento HTML, todas ellas pasando una
    ```js
    button.addEventListener('click', clickedMe);
    ```
+
+   Admite un tercer parámetro con opciones; por ejemplo, `{ once: true }` quita el _listener_ automáticamente tras la primera ejecución: `button.addEventListener('click', clickedMe, { once: true })`.
+
+> **💡 Concepto:** Usa siempre `addEventListener`. Permite registrar varios _listeners_ para el mismo evento (asignar `onclick` sustituye al anterior), separa el HTML del JavaScript y funciona con [módulos](apis.md#módulos), donde las funciones no son globales y el HTML no puede llamarlas desde `onclick="..."`. Las dos primeras formas las verás en código antiguo.
 
 > **❓ Ejercicio 1:** _Utilizando la consola JavaScript del navegador, haz que al pulsar sobre el título "Registro" de esta página, se ejecute la función `clickedMe` anterior._
 

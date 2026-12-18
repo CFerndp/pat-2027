@@ -6,19 +6,22 @@
 Para probar todas las capas de la aplicación levantando el servidor y configurando también una BD en memoria, se utilizan la siguientes anotaciones:
 
 ```java
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT)
-@DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_EACH_TEST_METHOD)
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@AutoConfigureRestTestClient
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.ANY)
 class CounterControllerTest {
-  private final TestRestTemplate restTemplate = new TestRestTemplate("admin@e.m", "admin");
+  @Autowired RestTestClient client;
 
-  @Test public void nonExistingCounterTest() {
+  @Test void nonExistingCounterTest() {
     // When ...
-    ResponseEntity<Void> response = restTemplate.exchange(
-      "http://localhost:8080/api/counters/does-not-exist",
-      HttpMethod.GET, HttpEntity.EMPTY, Void.class);
+    client.get().uri("/api/counters/does-not-exist")
+      .headers(headers -> headers.setBasicAuth("admin@e.m", "admin"))
+      .exchange()
     // Then ...
-    Assertions.assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
+      .expectStatus().isNotFound();
   }
 }
 ```
+
+- `RANDOM_PORT` arranca el servidor en un puerto libre, y `@AutoConfigureRestTestClient` prepara un `RestTestClient` que apunta a él (como en los [tests E2E del API](../../tema7/tests/herramientas-e2e-api.md)).
+- `@AutoConfigureTestDatabase` sustituye la BD del fichero `dbdata` por una BD en memoria nueva, que se rellena con `data.sql` al arrancar. Así los tests no dependen de los datos que haya en tu BD de desarrollo ni los modifican.

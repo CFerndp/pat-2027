@@ -15,7 +15,7 @@ Para configurar una tarea se usan las siguientes anotaciones:
 ```java
 @Component
 public class ScheduledTasks {
-    private Logger logger = LoggerFactory.getLogger(getClass());
+    private static final Logger logger = LoggerFactory.getLogger(ScheduledTasks.class);
 
     @Scheduled(fixedRate = 300000)
     public void fixedRate() {

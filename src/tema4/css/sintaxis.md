@@ -1,7 +1,7 @@
 # CSS
 ## Sintaxis
 
-CSS se basa en el uso de [selectores](https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/Selectors) de elementos HTML a los que se les aplicará un conjunto de estilos:
+CSS se basa en el uso de [selectores](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Basic_selectors) de elementos HTML a los que se les aplicará un conjunto de estilos:
 
 ```css
 selector-1 {

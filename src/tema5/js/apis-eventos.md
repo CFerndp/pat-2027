@@ -10,6 +10,10 @@ Siempre que el usuario interactúa con los elementos HTML de la página, se disp
 - `input` y `keyup`
 - `submit`
 
-Hay muchas más clases de eventos, no todos relacionados con la interacción del usuario. Cada API tiene sus propios [eventos](https://developer.mozilla.org/en-US/docs/Web/Events). Por ejemplo, el evento `load` se dispara cuando la página se ha cargado completamente (y todos los elementos están disponibles en el DOM), el `unload` antes de abandonar la página, etc.
+Hay muchas más clases de eventos, no todos relacionados con la interacción del usuario. Cada API tiene sus propios [eventos](https://developer.mozilla.org/en-US/docs/Web/Events). Por ejemplo, en la carga y salida de la página:
+
+- `DOMContentLoaded` (en `document`): el HTML ya está leído y el DOM completo, aunque falten imágenes u hojas de estilo. Es el momento habitual para empezar a manipular el DOM.
+- `load` (en `window`): se dispara después, cuando además han terminado de cargar todos los recursos (imágenes, CSS, iframes...).
+- `pagehide` y `visibilitychange`: cuando el usuario abandona la página o cambia de pestaña. Sirven, por ejemplo, para guardar datos pendientes. El antiguo `unload` está obsoleto: no es fiable (sobre todo en móviles) y los navegadores lo están retirando.
 
 Además, un evento no se queda en el elemento donde ocurre: sube por todos sus antepasados. Esta [propagación en burbuja](apis-eventos-propagacion.md) es clave para entender qué listeners se ejecutan.

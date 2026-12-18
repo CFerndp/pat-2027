@@ -21,21 +21,21 @@ console.log('Obtiene todos los elementos que satisfacen el selector CSS pasado:'
             document.querySelectorAll('.header'));
 ```
 
-> **❓ Ejercicio:** _En el siguiente Codepen, obtén el elemento con id "pie", los elementos `li`, los enlaces cuya URL sea "#" y los elementos que tenga la clase "prueba"._
+> **❓ Ejercicio:** _En el siguiente Codepen, obtén el elemento con id "footer", los elementos `li`, los enlaces cuya URL sea "#" y los elementos que tengan la clase "menu-item"._
 
 <div class="codepen" data-prefill="{}" data-height="300" data-theme-id="light" data-default-tab="js,html" data-editable="true" style="opacity:0">
   <pre data-lang="html">&lt;body>
 &lt;header>&lt;h1>Cabecera&lt;/h1>&lt;/header>
 &lt;nav>
   &lt;ul>
-    &lt;li>&lt;a href="#">Menú 1&lt;/a>&lt;/li>
-    &lt;li>&lt;a href="#">Menú 2&lt;/a>&lt;/li>
+    &lt;li class="menu-item">&lt;a href="#">Menú 1&lt;/a>&lt;/li>
+    &lt;li class="menu-item">&lt;a href="#">Menú 2&lt;/a>&lt;/li>
   &lt;/ul>
 &lt;/nav>
 &lt;footer>&lt;p id="footer">Pie de página&lt;/p>&lt;/footer>
 &lt;/body></pre>
-  <pre data-lang="js">// Elemento id "pie"
+  <pre data-lang="js">// Elemento id "footer"
 // Elementos "li"
 // Enlaces a "#"
-// Elementos con clase "prueba"
+// Elementos con clase "menu-item"
 </pre></div>

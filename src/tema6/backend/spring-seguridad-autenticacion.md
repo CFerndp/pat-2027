@@ -88,17 +88,25 @@ En Spring, el módulo _OAuth2 Resource Server_ de Spring Security valida los JWT
      @Bean public JwtEncoder jwtEncoder() { return NimbusJwtEncoder.withSecretKey(key()).build(); }
      @Bean public JwtDecoder jwtDecoder() { return NimbusJwtDecoder.withSecretKey(key()).build(); }
 
-     @Bean public AuthenticationManager authenticationManager(UserDetailsService users) {
-       return new ProviderManager(new DaoAuthenticationProvider(users));
+     @Bean public PasswordEncoder passwordEncoder() {
+       return PasswordEncoderFactories.createDelegatingPasswordEncoder();
      }
 
-     @Bean public UserDetailsService users() {
-       UserDetails user = User.withDefaultPasswordEncoder()
-           .username("user").password("password").roles("USER").build();
+     @Bean public AuthenticationManager authenticationManager(UserDetailsService users, PasswordEncoder encoder) {
+       DaoAuthenticationProvider provider = new DaoAuthenticationProvider(users);
+       provider.setPasswordEncoder(encoder);
+       return new ProviderManager(provider);
+     }
+
+     @Bean public UserDetailsService users(PasswordEncoder encoder) {
+       UserDetails user = User.withUsername("user")
+           .password(encoder.encode("password")).roles("USER").build();
        return new InMemoryUserDetailsManager(user);
      }
    }
    ```
+
+   Las contraseñas nunca se guardan tal cual: el `PasswordEncoder` guarda un _hash_ (por defecto, bcrypt) precedido del algoritmo usado, por ejemplo `{bcrypt}$2a$10$...`. Al hacer login, se calcula el hash de la contraseña recibida y se compara con el guardado.
 
    ```properties
    jwt.secret=change-this-secret-to-a-random-one-of-32-bytes-or-more
@@ -113,9 +121,17 @@ En Spring, el módulo _OAuth2 Resource Server_ de Spring Security valida los JWT
      public record Credentials(String username, String password) { }
      public record Token(String token) { }
 
-     @Autowired AuthenticationManager authenticationManager;
-     @Autowired JwtEncoder jwtEncoder;
-     @Value("${jwt.minutes}") long minutes;
+     private final AuthenticationManager authenticationManager;
+     private final JwtEncoder jwtEncoder;
+     private final long minutes;
+
+     // Inyección por constructor: las dependencias son final y la clase se puede crear en un test sin Spring
+     public LoginController(AuthenticationManager authenticationManager, JwtEncoder jwtEncoder,
+                            @Value("${jwt.minutes}") long minutes) {
+       this.authenticationManager = authenticationManager;
+       this.jwtEncoder = jwtEncoder;
+       this.minutes = minutes;
+     }
 
      @PostMapping("/api/login")
      public Token login(@RequestBody Credentials credentials) {

@@ -19,4 +19,4 @@ Estas son algunas de las formas de clasificarlos:
 > - [ ] De integración
 > - [ ] E2E
 
-[^1]: En general, los proyectos suelen tener esta relación de número de tests, llamada [pirámide de testing](https://en.m.wikipedia.org/wiki/Test_automation#Unit,_integration,_and_end-to-end_levels): **unitarios** (más rápidos y fáciles de hacer/mantener) **`>`** **integración** **`>`** **E2E** (más lentos y difíciles de hacer/mantener).
+[^1]: En general, los proyectos suelen tener esta relación de número de tests, llamada [pirámide de testing](https://martinfowler.com/articles/practical-test-pyramid.html): **unitarios** (más rápidos y fáciles de hacer/mantener) **`>`** **integración** **`>`** **E2E** (más lentos y difíciles de hacer/mantener).

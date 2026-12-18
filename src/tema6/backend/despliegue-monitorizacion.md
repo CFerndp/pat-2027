@@ -44,6 +44,17 @@ Una **traza** es el recorrido completo de una petición, y se compone de **spans
 
 El flujo habitual es: la aplicación se instrumenta con una librería o un agente de OpenTelemetry (en Java, sin cambiar el código), envía sus datos a un **collector**, y este los reparte a las herramientas de almacenamiento y visualización (Jaeger para trazas, Prometheus para métricas, ELK para logs, o servicios en la nube).
 
+En Spring Boot, las métricas y trazas se generan con [Micrometer](https://micrometer.io/), que ya está incluido en [Actuator](despliegue-monitorizacion-actuator.md), y se envían en formato OpenTelemetry añadiendo una dependencia:
+
+```xml
+<dependency>
+  <groupId>org.springframework.boot</groupId>
+  <artifactId>spring-boot-starter-opentelemetry</artifactId>
+</dependency>
+```
+
+Por defecto envía los datos a un collector en `http://localhost:4318`. Si en lugar de eso se quiere que Prometheus lea directamente las métricas de la aplicación, se añade la dependencia `io.micrometer:micrometer-registry-prometheus` y Actuator publica el endpoint `/actuator/prometheus` con todas las métricas en el formato de texto de Prometheus (por ejemplo, `http_server_requests_seconds_count{method="POST",status="200",uri="/api/login"} 1`).
+
 > **🧠 Autoevaluación:** Un usuario se queja de que una petición tarda 3 segundos. La petición pasa por tres microservicios y una BD. ¿Qué señal te ayuda a encontrar dónde se pierde el tiempo?
 > - [ ] Las métricas, porque miden el uso de CPU.
 > - [x] Las trazas, porque muestran cuánto tarda cada paso de esa petición concreta.
@@ -56,7 +67,7 @@ El flujo habitual es: la aplicación se instrumenta con una librería o un agent
 > - [ ] OpenTelemetry incluye su propia interfaz para ver las trazas.
 > - [x] Se puede cambiar la herramienta que almacena y muestra los datos sin modificar la aplicación.
 
-[^1]: Por ejemplo, mediante el uso de [ELK](https://www.elastic.co/es/what-is/elk-stack).
+[^1]: Por ejemplo, mediante el uso de [ELK](https://www.elastic.co/es/elastic-stack/).
 
 [^2]: Por ejemplo, mediante el uso de [Prometheus](https://prometheus.io/).
 

@@ -14,7 +14,7 @@ Los textos no pueden contener directamente los caracteres `<` y `>` porque podr�
 </pre>
 </div>
 
-Además, HTML ignora los retornos de carro introducidos en el código con la tecla <kbd>↲</kbd>. También ignora varios espacios consecutivos e interpreta uno solo. En su lugar se usa [`<br>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/br) y `&nbsp;` respectivamente.
+Además, HTML ignora los retornos de carro introducidos en el código con la tecla <kbd>↲</kbd>. También ignora varios espacios consecutivos e interpreta uno solo. En su lugar se usa [`<br>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/br) y `&nbsp;` respectivamente.
 
 > 🔍 **Nota:** _Ni `<br>` ni `&nbsp;` deben usarse para crear márgenes, ya que eso es estilo/maquetación, y debe realizarse con CSS como veremos en el siguiente tema._
 

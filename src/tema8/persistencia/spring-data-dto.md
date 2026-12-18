@@ -8,7 +8,7 @@ En el endpoint de operaciones del [apartado de relaciones](spring-data-relacione
 
 - **Fuga de datos:** se serializan todos los campos de la entidad y de sus relaciones.
 - **Acoplamiento:** al renombrar una columna o añadir una relación cambia el JSON y se rompen los clientes.
-- **Serialización de relaciones:** con relaciones bidireccionales (`@OneToMany` + `@ManyToOne`) la serialización entra en un bucle infinito, y con relaciones perezosas (`LAZY`) lanza excepciones o hace consultas a la BD sin que se note[^1].
+- **Serialización de relaciones:** con relaciones bidireccionales (`@OneToMany` + `@ManyToOne`) la serialización entra en un bucle infinito, y con relaciones perezosas (`LAZY`) hace consultas a la BD sin que se note o, si la sesión de JPA ya está cerrada, lanza excepciones[^1].
 
 La solución es que el controlador **solo conozca DTO**, y que el servicio haga el mapeo entidad ➜ DTO **dentro de la transacción**:
 
@@ -19,8 +19,8 @@ CounterController ⇄ (DTO) ⇄ CounterService ⇄ (entidades) ⇄ Repositorios
 1. Crea el DTO de salida de las operaciones en un paquete llamado "dto":
 
    ```java
-   public record OperationDto(String type, Timestamp date, String user, String counter) {
-     public static OperationDto de(Operation operation) {
+   public record OperationDto(String type, Instant date, String user, String counter) {
+     public static OperationDto from(Operation operation) {
        return new OperationDto(operation.type, operation.date,
                                operation.user.email, operation.counter.name);
      }
@@ -39,7 +39,7 @@ CounterController ⇄ (DTO) ⇄ CounterService ⇄ (entidades) ⇄ Repositorios
    @Transactional(readOnly = true)
    public List<OperationDto> operations(String name, User user) {
      return operationRepository.findByCounterName(name).stream()
-                         .map(OperationDto::de)
+                         .map(OperationDto::from)
                          .toList();
    }
    ```
@@ -49,7 +49,7 @@ CounterController ⇄ (DTO) ⇄ CounterService ⇄ (entidades) ⇄ Repositorios
 > - [ ] Porque los `record` no pueden usarse en los controladores.
 > - [ ] Porque es obligatorio en Spring Data.
 >
-> _Fuera de la transacción, acceder a una relación perezosa puede fallar. Además, con el mapeo en el servicio, un cambio en las entidades no afecta a la capa web._
+> _Con `spring.jpa.open-in-view=false` (como en el proyecto JPA), fuera de la transacción la sesión de JPA ya está cerrada y acceder a una relación perezosa lanza `LazyInitializationException`. Con el valor por defecto (`true`) funcionaría, pero con consultas ocultas durante la generación del JSON. Además, con el mapeo en el servicio, un cambio en las entidades no afecta a la capa web._
 
 > **🧠 Autoevaluación:** ¿Qué SQL genera Spring Data para `findByCounterName`?
 > - [ ] Una `SELECT` sobre `operation` con `WHERE name = ?`.

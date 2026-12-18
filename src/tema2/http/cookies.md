@@ -38,7 +38,7 @@ Set-Cookie: my-secure-cookie=value; Secure
 Set-Cookie: mi-cookie-solo-http=value; HttpOnly
 Connection: keep-alive
 Content-Type: text/html; charset=utf-8
-Content-Length: 293
+Content-Length: 295
 
 <!DOCTYPE html><html><head></head><body><p>Cookies leídas por JS: <code></code></p><form action="/path"><input type="submit" value="Envía a /path"></form><script>document.getElementsByTagName("code")[0].textContent=document.cookie;document.cookie="mi-cookie-de-js=value"</script></body></html>
 

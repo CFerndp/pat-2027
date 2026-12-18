@@ -24,8 +24,8 @@ Para el caso del API de contadores, si quisiéramos registrar las operaciones re
 
 ```java
 public Counter reset(String name, User user) {    // ❶ el usuario ya viene autenticado
-  Counter counter = counterRepository.findByName(name);       // ❷ leer el contador...
-  if (counter == null) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+  Counter counter = counterRepository.findByName(name)        // ❷ leer el contador...
+      .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
   counter.total = 0L;
   counterRepository.save(counter);                                 //    ...y guardarlo modificado
 
@@ -33,7 +33,7 @@ public Counter reset(String name, User user) {    // ❶ el usuario ya viene aut
   operation.counterId = counter.id;
   operation.userId = user.id;
   operation.type = "RESET";
-  operation.date = Timestamp.from(Instant.now());
+  operation.date = Instant.now();
   operationRepository.save(operation);
   return counter;
 }

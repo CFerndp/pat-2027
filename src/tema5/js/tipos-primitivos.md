@@ -3,7 +3,7 @@
 
 ### Primitivos
 
-Los tipos primitivos básicos son `boolean`, `number` y `string`.
+Los tipos primitivos básicos son `boolean`, `number` y `string`. Completan la lista `null` (sin valor, a propósito), `undefined` (sin valor asignado), `bigint` (enteros de tamaño arbitrario, `10n`) y `symbol` (identificadores únicos).
 
 ```js
 const myBoolean = true && !false || true;

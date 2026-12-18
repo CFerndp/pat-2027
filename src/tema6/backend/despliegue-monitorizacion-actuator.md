@@ -6,7 +6,7 @@
 
 #### Spring Actuator
 
-[Spring Actuator](https://docs.spring.io/spring-boot/reference/actuator/index.html) es una dependencia que añade a la aplicación endpoints para monitorizarla. Es todo lo que necesita un monolito como el proyecto MVC: la aplicación informa ella misma de su estado, sin herramientas externas.
+[Spring Actuator](https://docs.spring.io/spring-boot/reference/actuator/index.html) es una dependencia que añade a la aplicación endpoints para monitorizarla. Es todo lo que necesita un monolito como el proyecto MVC: la aplicación informa ella misma de su estado, sin herramientas externas. Se añade al `pom.xml` como cualquier otra dependencia (ver [Maven](maven.md)):
 
 ```xml
 <dependency>
@@ -19,7 +19,6 @@ Para habilitarla es necesaria esta configuración:
 
 ```properties
 management.endpoints.web.exposure.include=*
-management.endpoint.health.show-components=always
 management.endpoint.health.show-details=always
 management.endpoint.health.probes.enabled=true
 ```

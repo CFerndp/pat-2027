@@ -1,6 +1,6 @@
 # Tests de frontend
 
-En el [tema de tests](tests.md) viste los tipos de tests, la pirámide de testing y cómo probar el backend con JUnit, MockMvc y `TestRestTemplate`. Ahora que ya conoces HTML, CSS y JavaScript, toca probar el frontend con los mismos niveles:
+En el [tema de tests](tests.md) viste los tipos de tests, la pirámide de testing y cómo probar el backend con JUnit, MockMvc y `RestTestClient`. Ahora que ya conoces HTML, CSS y JavaScript, toca probar el frontend con los mismos niveles:
 
 - **Unitarios:** prueban funciones de JavaScript aisladas, sin navegador ni servidor. Usaremos [Vitest](https://vitest.dev/).
 - **E2E de interfaz (UI):** abren un navegador real, interactúan con la página como lo haría un usuario (escribir, pulsar botones) y comprueban lo que se muestra. Usaremos [Playwright](https://playwright.dev/). Necesitan el backend arrancado, así que prueban la aplicación completa.
@@ -10,7 +10,7 @@ Las dos herramientas se ejecutan desde la terminal con **Node.js** y se instalan
 | Nivel | Backend (ya visto) | Frontend |
 |-------|--------------------|----------|
 | Unitarios | JUnit + Mockito | Vitest |
-| E2E | `TestRestTemplate` (API) | Playwright (interfaz en un navegador real) |
+| E2E | `RestTestClient` (API) | Playwright (interfaz en un navegador real) |
 | Se ejecutan con | `./mvnw test` | `npm test` / `npx playwright test` |
 
 <object type="image/svg+xml" data="./files/img/piramide-testing.svg" width="100%" style="max-width:760px"></object>

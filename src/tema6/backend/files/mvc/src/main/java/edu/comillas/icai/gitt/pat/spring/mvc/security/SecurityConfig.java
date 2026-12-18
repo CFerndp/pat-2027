@@ -16,6 +16,8 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.User;
+import org.springframework.security.crypto.factory.PasswordEncoderFactories;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
@@ -84,15 +86,24 @@ public class SecurityConfig {
     }
 
     @Bean
-    public AuthenticationManager authenticationManager(UserDetailsService users) {
-        return new ProviderManager(new DaoAuthenticationProvider(users));
+    public PasswordEncoder passwordEncoder() {
+        // Guarda las contraseñas con hash (bcrypt por defecto) y un prefijo con el algoritmo: {bcrypt}$2a$10$...
+        return PasswordEncoderFactories.createDelegatingPasswordEncoder();
     }
 
     @Bean
-    public UserDetailsService users() {
-        User.UserBuilder builder = User.withDefaultPasswordEncoder();
-        UserDetails user = builder.username(userName).password(userPassword).roles("USER").build();
-        UserDetails admin = builder.username(adminName).password(adminPassword).roles("USER", "ADMIN").build();
+    public AuthenticationManager authenticationManager(UserDetailsService users, PasswordEncoder encoder) {
+        DaoAuthenticationProvider provider = new DaoAuthenticationProvider(users);
+        provider.setPasswordEncoder(encoder);
+        return new ProviderManager(provider);
+    }
+
+    @Bean
+    public UserDetailsService users(PasswordEncoder encoder) {
+        UserDetails user = User.withUsername(userName)
+            .password(encoder.encode(userPassword)).roles("USER").build();
+        UserDetails admin = User.withUsername(adminName)
+            .password(encoder.encode(adminPassword)).roles("USER", "ADMIN").build();
         return new InMemoryUserDetailsManager(user, admin);
     }
 }

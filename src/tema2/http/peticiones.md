@@ -9,15 +9,17 @@ La petición HTTP más sencilla se compone de `{MÉTODO} /{recurso} HTTP/{versio
    ```
    ```http
    GET /anything?param1=?&#=&param2=value2 HTTP/1.0
+   Host: httpbin.org
 
    ```
-   > **❓ Pregunta:** _¿Qué problema puede causar el valor del primer parámetro? ¿qué ocurre cuando mandas `GET /anything?param1=%3F%26%23%3D&param2=value2 HTTP/1.0`?_
+   > **❓ Pregunta:** _¿Qué problema puede causar el valor del primer parámetro? ¿qué ocurre cuando mandas `GET /anything?param1=%3F%26%23%3D&param2=value2 HTTP/1.0` (manteniendo la línea `Host`)?_
 
    > 🔍 **Nota:** _[httpbin.org](https://httpbin.org) es un servicio para jugar con diversas funcionalidades de HTTP. La petición a `/anything`, por ejemplo, nos responde con lo que le ha llegado en la petición._
 
 1.  `POST` permite enviar datos al servidor. Vuelve a hacer el **paso 1** con este otro contenido:
     ```http
     POST /anything HTTP/1.0
+    Host: httpbin.org
     Content-Length: 5
 
     12345
@@ -25,9 +27,11 @@ La petición HTTP más sencilla se compone de `{MÉTODO} /{recurso} HTTP/{versio
     ```
     > **❓ Pregunta:** _¿Qué ocurre si indicamos un tamaño del contenido inferior a lo que realmente mandamos?_
 
-1. Si no sabemos el tamaño de los datos que queremos mandar, se puede enviar la información por partes de tamaño conocido[^3]. Prueba esta otra petición:
+1. Si no sabemos el tamaño de los datos que queremos mandar, se puede enviar la información por partes de tamaño conocido[^3]. Esto solo existe a partir de HTTP/1.1. Prueba esta otra petición:
    ```http
-   POST /anything HTTP/1.0
+   POST /anything HTTP/1.1
+   Host: httpbin.org
+   Connection: close
    Transfer-Encoding: chunked
 
    9
@@ -46,11 +50,8 @@ La petición HTTP más sencilla se compone de `{MÉTODO} /{recurso} HTTP/{versio
    
    > 🔍 **Nota:** _Aparte de los navegadores web y sus herramientas para desarrolladores, existen muchas aplicaciones para hacer peticiones HTTP. La más popular es [Postman](https://www.postman.com/), aunque hay muchas más con interfaz gráfica. También hay clientes por línea de comandos como [Curl](https://curl.se/) y [Wget](https://en.wikipedia.org/wiki/Wget). [Httpie](https://httpie.io/) tiene versión gráfica y por línea de comandos._
 
-1. Hasta ahora, hemos usado HTTP 1.0 y 1.1. HTTP 2 y 3 son protocolos binarios y HTTP/3 no usa TCP por lo que no podemos probarlo con `telnet`. Además, no todos los clientes y servidores los implementan por lo que para usarlos se necesita negociar el protocolo previamente mediante HTTP o TLS. Ejecuta los siguientes comandos:
+1. Hasta ahora, hemos usado HTTP 1.0 y 1.1. HTTP 2 y 3 son protocolos binarios y HTTP/3 no usa TCP por lo que no podemos probarlo con `telnet`. Además, no todos los clientes y servidores los implementan por lo que para usarlos se necesita negociar el protocolo previamente. En la práctica, HTTP/2 se usa sobre conexiones seguras y se negocia durante el saludo TLS (ALPN). Ejecuta el siguiente comando y busca en la salida las líneas que contienen `ALPN` y `HTTP/2`:
    ```bash
-   # Negociación vía HTTP/1.1:
-   curl http://httpbin.org/anything -d "12345" -v --http2
-   # Negociación vía TLS/ALPN:
    curl https://httpbin.org/anything -d "12345" -v --http2
    ```
 
@@ -65,4 +66,4 @@ La petición HTTP más sencilla se compone de `{MÉTODO} /{recurso} HTTP/{versio
 
 [^3]: Cada "chunk" se envía indicando primero su longitud en hexadecimal y después su contenido en una nueva línea. Para finalizar se envía un "chunk" vacío: `0\r\n\r\n`.
 
-[^4]: `Content-Type` es la cabecera que indica el tipo de datos que se envían. Se utilizan [MIME types](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types#important_mime_types_for_web_developers) para identificarlos. Además, puede venir acompañada de la codificación de caracteres utilizada en los datos. Por ejemplo, para las peticiones que hemos hecho usaríamos `Content-Type: text/plain; charset=utf-8`.
+[^4]: `Content-Type` es la cabecera que indica el tipo de datos que se envían. Se utilizan [MIME types](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/MIME_types#important_mime_types_for_web_developers) para identificarlos. Además, puede venir acompañada de la codificación de caracteres utilizada en los datos. Por ejemplo, para las peticiones que hemos hecho usaríamos `Content-Type: text/plain; charset=utf-8`.

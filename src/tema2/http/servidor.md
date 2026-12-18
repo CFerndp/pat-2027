@@ -43,7 +43,7 @@ En una comunicación HTTP, los servidores permanecen a la escucha de peticiones 
 
 1. Vamos a simular una autenticación básica. Repite los **pasos 1, 2 y 3**, y usa esta otra respuesta:
    ```http
-   HTTP/1.1 401 UNAUTHORIZED
+   HTTP/1.1 401 Unauthorized
    Content-Length: 0
    WWW-Authenticate: Basic realm="Mi servidor netcat"
 

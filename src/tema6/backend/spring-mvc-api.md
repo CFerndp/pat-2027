@@ -32,7 +32,7 @@ Vamos a crear un API REST que registra contadores para analítica de uso:
 
    ```java
    @RestController public class CounterRestController {
-     private final Map<String, CounterDto> counters = new HashMap<>();
+     private final Map<String, CounterDto> counters = new ConcurrentHashMap<>();
 
      @PostMapping("/api/counters")
      @ResponseStatus(HttpStatus.CREATED)
@@ -73,10 +73,10 @@ Así queda cada parte del [patrón MVC](mvc.md) en este API:
 > - [x] Un `CounterDto` con `name` a `null` y `total` a `0`, porque el campo `nombre` no existe en el DTO y se ignora.
 > - [ ] Un `CounterDto` con `name` igual a `"visits"`, porque Spring adivina el campo.
 >
-> _El DTO es el contrato: si el JSON no usa sus nombres, el dato no llega. En [Validaciones](spring-validaciones-api.md) verás cómo rechazar estas peticiones con un `400`._
+> _El DTO es el contrato: si el JSON no usa sus nombres, el dato no llega. Aquí, además, el `ConcurrentHashMap` no admite claves `null`, así que la petición acaba en un `500`. En [Validaciones](spring-validaciones-api.md) verás cómo rechazar estas peticiones con un `400`._
 
 > **❓ Ejercicio 1:** _Compila y ejecuta el proyecto desde el IDE. Utilizando [Postman](https://www.postman.com/) u otra aplicación para hacer peticiones HTTP, prueba el API llamando a `http://localhost:8080/api/counters*` con el método, path y cuerpo correctos._
 
 > **❓ Ejercicio 2:** _Crea un nuevo endpoint/recurso para que se pueda eliminar un contador dado utilizando la anotacion `@DeleteMapping`._
 
-> **❓ Ejercicio 3:** _¿Qué problema de concurrencia tiene el código anterior? ¿Cómo lo arreglarías?_
+> **❓ Ejercicio 3:** _Spring atiende cada petición en un hilo distinto, por eso el `Map` es un `ConcurrentHashMap` (un `HashMap` se puede corromper con escrituras simultáneas). Aun así, ¿qué problema de concurrencia sigue teniendo `increment` si llegan dos incrementos a la vez? ¿Cómo lo arreglarías? (pista: `computeIfPresent`)_

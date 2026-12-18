@@ -9,7 +9,9 @@ Hay tres tipos principales de comportamiento visual del cuadro de un elemento HT
 
 1. Los de tipo **inline** no empiezan una nueva línea y crecen a lo ancho en función de su contenido (las propiedades `width` y `height` no funcionan en ellos). Ejemplos de elementos que por defecto usan este tipo: `a`, `strong`, `span`, etc.
 
-1. Los de tipo **inline-block** son como los anteriores pero las propiedades `width` y `height` sí funcionan. El elemento `img` tiene por defecto este comportamiento.
+1. Los de tipo **inline-block** son como los anteriores pero las propiedades `width` y `height` sí funcionan. Por ejemplo, el elemento `button` usa por defecto este comportamiento.
+
+> 🔍 **Nota:** _El elemento `img` es `inline` y aun así acepta `width` y `height`. Es porque es un **elemento reemplazado**: su contenido (la imagen) viene de fuera del documento y tiene dimensiones propias. Lo mismo ocurre con `video` o `iframe`._
 
 El comportamiento por defecto de cada elemento se puede cambiar con la propiedad CSS `display`.
 

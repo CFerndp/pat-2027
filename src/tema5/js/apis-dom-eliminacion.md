@@ -5,7 +5,7 @@
 
 #### Eliminación
 
-Los elementos del DOM se puede eliminar de varias formas:
+Los elementos del DOM se pueden eliminar de varias formas:
 
 ```js
 // Eliminar un solo elemento:
@@ -24,10 +24,10 @@ const webApisTitle = document.getElementById('web-apis');
 webApisTitle.hidden = true;
 
 // Mismo comportamiento que el anterior:
-// tituloWebApis.style = 'display:none';
+// webApisTitle.style.display = 'none';
 
 // El elemento se hace invisible y sigue ocupando su espacio:
-// tituloWebApis.style = 'visibility:hidden';
+// webApisTitle.style.visibility = 'hidden';
 ```
 
 > **🧠 Autoevaluación:** ¿Qué diferencia hay entre `element.remove()` y `element.hidden = true`?

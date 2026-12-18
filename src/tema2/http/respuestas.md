@@ -3,13 +3,13 @@
 
 Las respuestas HTTP tienen un formato similar al de las peticiones, y están compuestas por: línea de estado (`HTTP/{version} {código} {descripción}`), cabeceras y cuerpo. Los códigos de estado se agrupan en 5 categorías: `1xx` informativo, `2xx` éxito, `3xx` redirección, `4xx` error del cliente y `5xx` error del servidor.
 
-1. Un ejemplo de respuesta `1xx` se produce cuando se negocia el protocolo de comunicación con el servidor (como vimos en HTTP/2 o en el caso de WebSockets[^1]). Usa este `telnet` para hacer la siguiente petición:
+1. Un ejemplo de respuesta `1xx` se produce cuando se cambia de protocolo de comunicación con el servidor, como en el caso de WebSockets[^1]. Este servidor solo acepta conexiones seguras, así que usa `openssl` (como en el último paso de [Conexiones](conexiones.md)) para hacer la siguiente petición:
    ```bash
-   telnet demo.piesocket.com 80
+   openssl s_client -quiet -connect echo.websocket.org:443
    ```
    ```http
-   GET /v3/channel_123 HTTP/1.1
-   Host: demo.piesocket.com
+   GET / HTTP/1.1
+   Host: echo.websocket.org
    Upgrade: websocket
    Connection: Upgrade
    Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==
@@ -23,10 +23,12 @@ Las respuestas HTTP tienen un formato similar al de las peticiones, y están com
    ```
    ```http
    GET /image/png HTTP/1.0
+   Host: httpbin.org
 
    ```
    ```http
    GET /gzip HTTP/1.0
+   Host: httpbin.org
 
    ```
    > **❓ Pregunta:** _Si tuvieras que implementar un navegador web ¿qué cabeceras HTTP de la respuesta mirarías para saber interpretar y procesar cada uno de los cuerpos de las respuestas anteriores?_
@@ -48,10 +50,12 @@ Las respuestas HTTP tienen un formato similar al de las peticiones, y están com
    ```
    ```http
    GET /basic-auth/user/pass HTTP/1.0
+   Host: httpbin.org
 
    ```
    ```http
    GET /basic-auth/user/pass HTTP/1.0
+   Host: httpbin.org
    Authorization: Basic dXNlcjpwYXNz
 
    ```
@@ -63,6 +67,7 @@ Las respuestas HTTP tienen un formato similar al de las peticiones, y están com
    ```
    ```http
    GET /status/503 HTTP/1.0
+   Host: httpbin.org
 
    ```
 

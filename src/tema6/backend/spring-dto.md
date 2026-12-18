@@ -24,7 +24,7 @@ Hasta ahora, el [API de contadores](spring-mvc-api.md) utilizaba `CounterDto` pa
    ```java
    // Salida: lo que el cliente PUEDE ver
    public record CounterResponse(String name, Long total) {
-     public static CounterResponse de(Counter counter) {
+     public static CounterResponse from(Counter counter) {
        return new CounterResponse(counter.name(), counter.total());
      }
    }
@@ -44,17 +44,17 @@ Hasta ahora, el [API de contadores](spring-mvc-api.md) utilizaba `CounterDto` pa
          "anonymous",          // lo decide el servidor, no el cliente
          Instant.now());
        counters.put(counter.name(), counter);
-       return CounterResponse.de(counter);
+       return CounterResponse.from(counter);
      }
 
      @GetMapping("/api/v2/counters/{name}")
      public CounterResponse read(@PathVariable String name) {
-       return CounterResponse.de(counters.get(name));
+       return CounterResponse.from(counters.get(name));
      }
    }
    ```
 
-El mapeo se ha puesto en un método estático del DTO de salida (`CounterResponse.de`), así queda en un único sitio y es fácil de encontrar.
+El mapeo se ha puesto en un método estático del DTO de salida (`CounterResponse.from`), así queda en un único sitio y es fácil de encontrar.
 
 > 🔍 **Nota:** _Como el DTO de entrada define qué acepta el API, también es donde se declara **qué valores son válidos** (nombre obligatorio, total no negativo...). Lo verás en [Validaciones](spring-validaciones-api.md)._
 

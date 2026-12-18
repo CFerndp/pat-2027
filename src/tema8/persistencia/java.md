@@ -56,7 +56,7 @@ El ORM cubre la mayoría de casos, pero a veces conviene escribir el SQL a mano:
    @Query(value = "SELECT * FROM counter WHERE total > :min ORDER BY total DESC", nativeQuery = true)
    List<Counter> greaterThan(@Param("min") Long min);
    ```
-3. **`JdbcTemplate`**: sin ORM. Se escribe el SQL y se decide cómo convertir cada fila, por ejemplo a un [DTO](spring-data-dto.md) que no es ninguna entidad:
+3. **`JdbcTemplate`** (o su versión más moderna y fluida, `JdbcClient`): sin ORM. Se escribe el SQL y se decide cómo convertir cada fila, por ejemplo a un [DTO](spring-data-dto.md) que no es ninguna entidad:
    ```java
    public record RankingDto(String counter, long operations) {}
 
@@ -87,6 +87,6 @@ El precio de saltarse el ORM es que el SQL nativo queda atado al dialecto de un 
 
 [^1]: Dado que JDBC es un interfaz/contrato, una aplicación Java podría funcionar con diferentes BD relacionales (Oracle, PostgreSQL, etc.) con solo cambiar su "driver" JDBC. En la práctica, cada motor de BD usa un dialecto de SQL diferente que hace que sean necesarios cambios en el código de la aplicación.
 
-[^2]: Antes se llamaba _Java Persistence API_; desde 2019 es _Jakarta Persistence_, y por eso sus anotaciones están en el paquete `jakarta.persistence`.
+[^2]: Antes se llamaba _Java Persistence API_. Al pasar Java EE a la Fundación Eclipse (Jakarta EE) se renombró a _Jakarta Persistence_, y desde su versión 3.0 (2020) sus anotaciones están en el paquete `jakarta.persistence` en lugar de `javax.persistence`.
 
-[^3]: [EclipseLink](https://en.wikipedia.org/wiki/EclipseLink) es la implementación de referencia, aunque la más popular es [Hibernate](https://hibernate.org/orm/).
+[^3]: La más popular es [Hibernate](https://hibernate.org/orm/), que es la que usa Spring Boot por defecto. Otra conocida es [EclipseLink](https://eclipse.dev/eclipselink/).

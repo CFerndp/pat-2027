@@ -1,33 +1,34 @@
 package edu.comillas.icai.gitt.pat.spring.jpa.controller;
 
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
+import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.resttestclient.TestRestTemplate;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
-import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.web.servlet.client.RestTestClient;
 
-import static org.junit.jupiter.api.Assertions.*;
-
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT)
-@DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_EACH_TEST_METHOD)
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@AutoConfigureRestTestClient
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.ANY)
 class CounterControllerTest {
-    private final TestRestTemplate restTemplate = new TestRestTemplate("admin@e.m", "admin");
+    @Autowired
+    RestTestClient client;
 
     @Test
-    public void nonExistingCounterTest() {
+    void nonExistingCounterTest() {
         // When ...
-        ResponseEntity<Void> response = restTemplate.exchange(
-                "http://localhost:8080/api/counters/does-not-exist",
-                HttpMethod.GET, HttpEntity.EMPTY, Void.class);
+        client.get().uri("/api/counters/does-not-exist")
+                .headers(headers -> headers.setBasicAuth("admin@e.m", "admin"))
+                .exchange()
         // Then ...
-        Assertions.assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
+                .expectStatus().isNotFound();
+    }
+
+    @Test
+    void wrongCredentialsTest() {
+        client.get().uri("/api/counters/does-not-exist")
+                .headers(headers -> headers.setBasicAuth("admin@e.m", "wrong"))
+                .exchange()
+                .expectStatus().isUnauthorized();
     }
 }

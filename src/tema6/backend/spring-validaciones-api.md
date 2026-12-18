@@ -65,7 +65,7 @@ public CounterResponse create(@Valid @RequestBody CreateCounterRequest request) 
     throw new ResponseStatusException(HttpStatus.CONFLICT);
   Counter counter = new Counter(request.name(), request.total(), "anonymous", Instant.now());
   counters.put(counter.name(), counter);
-  return CounterResponse.de(counter);
+  return CounterResponse.from(counter);
 }
 ```
 

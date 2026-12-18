@@ -27,4 +27,4 @@ Los cambios en Git se realizan utilizando ramas. Las ramas representan una líne
 > **❓ Pregunta:** _¿Para qué han valido cada uno de los comandos `git` anteriores?_
 
 
-[^1]: Antes se llamaba `master` y hay algunos repos que conservan ese nombre.
+[^1]: Antes se llamaba `master` y hay algunos repos que conservan ese nombre. Github crea los repos con `main`; en local, Git 3.0 usa `main` por defecto, pero Git 2.x sigue creando `master` en `git init` salvo que configures `git config --global init.defaultBranch main`.

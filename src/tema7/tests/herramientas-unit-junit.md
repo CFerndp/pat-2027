@@ -6,11 +6,13 @@
 
 Los tests unitarios, además de avisar rápidamente de que los cambios están rompiendo el comportamiento requerido, también sirven para documentar los requisitos: cada test describe un caso que el código debe cumplir.
 
-En Java, la librería estándar es [JUnit](https://junit.org/). Viene incluida en los proyectos de Spring Boot (con la dependencia `spring-boot-starter-test` o `spring-boot-starter-webmvc-test`), y los tests se guardan en `src/test/java`, en el mismo paquete que la clase que prueban.
+En Java, la librería estándar es [JUnit](https://junit.org/). Viene incluida en los proyectos de Spring Boot (con la dependencia `spring-boot-starter-test` o `spring-boot-starter-webmvc-test`; ver [Maven](../../tema6/backend/maven.md)), y los tests se guardan en `src/test/java`, en el mismo paquete que la clase que prueban.
 
 Por ejemplo, este test define los requisitos del juego [FizzBuzz](https://es.wikipedia.org/wiki/Fizz_buzz): para cada número se devuelve `"Fizz"` si es múltiplo de 3, `"Buzz"` si es múltiplo de 5, `"FizzBuzz"` si lo es de ambos y, si no, el propio número:
 
 ```java
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 class FizzBuzzTest {
 
   @Test
@@ -37,7 +39,7 @@ class FizzBuzzTest {
 ```
 
 - `@Test` marca cada método como un test independiente, y su nombre explica el requisito que comprueba.
-- `assertEquals(expected, actual)` hace que el test falle si los dos valores no coinciden.
+- `assertEquals(expected, actual)` hace que el test falle si los dos valores no coinciden. Es un método estático de la clase `Assertions` de JUnit; el `import static` permite escribirlo sin el prefijo `Assertions.`.
 - `@ParameterizedTest` ejecuta el mismo test con varios datos de entrada: aquí, cada línea de `@CsvSource` es un caso distinto.
 
 > **🧠 Autoevaluación:** ¿Por qué el test anterior es unitario y no de integración?

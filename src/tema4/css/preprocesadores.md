@@ -1,7 +1,9 @@
 # CSS
 ## Pre-procesadores
 
-Una web puede tener muchos estilos, que deberán ser consistentes cuando cambien. Para facilitar su mantenimiento, se han creado herramientas que permiten escribir las reglas de forma más modular o programática. La más usada es [Sass](https://sass-lang.com/) que utiliza la sintaxis SCSS (`.scss`) para extender el lenguaje CSS. Los navegadores solo entienden CSS, por lo que para usar estas extensiones es necesario pre-procesar (o compilar) sus ficheros y convertirlos a CSS antes de desplegar la web[^1].
+Una web puede tener muchos estilos, que deberán ser consistentes cuando cambien. Para facilitar su mantenimiento, se crearon herramientas que permiten escribir las reglas de forma más modular o programática. La más usada es [Sass](https://sass-lang.com/), que utiliza la sintaxis SCSS (`.scss`) para extender el lenguaje CSS. Los navegadores solo entienden CSS, por lo que para usar estas extensiones es necesario pre-procesar (o compilar) sus ficheros y convertirlos a CSS antes de desplegar la web[^1].
+
+> **💡 Concepto:** **Sass hoy.** Durante años Sass fue casi imprescindible, pero CSS ha incorporado lo que más se usaba de él: **variables** (_custom properties_), **anidamiento**, operaciones con `calc()` y mezcla de colores con `color-mix()`. Por eso hoy es **opcional**: sigue presente en muchos proyectos (y lo encontrarás en el trabajo), pero en uno nuevo puedes empezar con CSS puro y añadir Sass solo si necesitas lo que únicamente él ofrece (mixins, funciones, bucles…).
 
 Algunas de las características de Sass son **similares** a otras de CSS:
 
@@ -17,7 +19,8 @@ p { font: 100% $main-font; }
 
 ```css
 /* CSS */
-html { --main-font: Helvetica, sans-serif; }
+/* :root es el elemento raíz (html); sus variables están disponibles en toda la página */
+:root { --main-font: Helvetica, sans-serif; }
 p { font: 100% var(--main-font); }
 ```
 </details>
@@ -42,7 +45,7 @@ nav {
 }
 ```
 
-> 🔍 **Nota:** _CSS ya soporta el [anidamiento](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting) de forma nativa, que era uno de los principales motivos para usar Sass._
+> 🔍 **Nota:** _CSS ya soporta el [anidamiento](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Nesting) de forma nativa, que era uno de los principales motivos para usar Sass._
 </details>
 
 <details><summary>Módulos SCSS</summary>
@@ -111,8 +114,26 @@ div { width: $initial-width + 2em; }
 
 ```css
 /* CSS */
-html { --initial-width: 30em; }
+:root { --initial-width: 30em; }
 div { width: calc(var(--initial-width) + 2em); }
+```
+</details>
+
+<details><summary>Colores SCSS</summary>
+
+```scss
+/* SCSS */
+@use 'sass:color';
+$brand: darkgreen;
+.button:hover { background: color.mix($brand, white, 80%); }
+```
+</details>
+<details><summary>Colores CSS</summary>
+
+```css
+/* CSS */
+:root { --brand: darkgreen; }
+.button:hover { background: color-mix(in srgb, var(--brand) 80%, white); }
 ```
 </details>
 

@@ -7,6 +7,6 @@ Por seguridad, el código JavaScript de una página siempre se ejecuta aisladame
 - Cross-site scripting ([XSS](https://developer.mozilla.org/en-US/docs/Web/Security/Types_of_attacks#cross-site_scripting_xss)).
 - Cross-site request forgery ([CSRF](https://developer.mozilla.org/en-US/docs/Web/Security/Types_of_attacks#cross-site_request_forgery_csrf)).
 
-[^1]: Al entorno de ejecucion aislado se le suele llamar "sandbox".
+[^1]: Al entorno de ejecución aislado se le suele llamar "sandbox".
 
-[^2]: En el caso de una página embebida con un [`iframe`](../../tema3/html/multimedia-iframe.html), puede interaccionar con la página padre si ambas están en el mismo dominio.
+[^2]: En el caso de una página embebida con un [`iframe`](../../tema3/html/multimedia-iframe.html), puede interaccionar con la página padre si ambas tienen el mismo origen (esquema, host y puerto). Es la política del mismo origen, la misma que limita las [peticiones HTTP desde JS](apis-http.md).

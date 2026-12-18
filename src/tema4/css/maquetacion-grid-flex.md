@@ -53,7 +53,7 @@ body {
     "footer footer";
   grid-template-columns: 160px 1fr;
   grid-template-rows: auto 1fr auto;
-  min-height: 100vh;
+  min-height: 100dvh; /* toda la altura visible de la pantalla */
   margin: 0;
   font: 14px sans-serif;
 }

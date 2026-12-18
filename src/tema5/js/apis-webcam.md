@@ -5,6 +5,8 @@
 
 Por explorar otras de las muchas [APIs Web](https://developer.mozilla.org/en-US/docs/Web/API) disponibles, vamos a utilizar las de la [Webcam](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia) y [Canvas](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D) para hacernos una foto.
 
+> 🔍 **Nota:** _Por privacidad, `getUserMedia` solo está disponible en un [contexto seguro](https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts): páginas servidas por HTTPS (o desde `localhost`), y siempre pide permiso al usuario. Además, dentro de un `iframe` (como este CodePen embebido) solo funciona si la página que lo contiene le concede ese permiso; si falla, ábrelo en CodePen._
+
 <div class="codepen" data-height="460" data-theme-id="light" data-default-tab="js,result" data-editable="true" style="opacity:0" data-prefill='{}' data-allow="camera; display-capture; geolocation; microphone">
   <pre data-lang="html">&lt;body>
 &lt;div class="card">
@@ -57,7 +59,7 @@ const download = function() {
   link.click();
 }
 // Para alternar el botón entre foto y descarga
-photo.onclick = function() {
+photo.addEventListener('click', function() {
   const photoMode = photo.textContent.indexOf('Foto') > -1;
   photoMode ? takePhoto() : download();
   video.hidden = photoMode;
@@ -65,4 +67,4 @@ photo.onclick = function() {
   photo.innerHTML = photoMode ? 
     '💾 Descargar' : 
     '📷 Foto';
-};</pre></div>
+});</pre></div>

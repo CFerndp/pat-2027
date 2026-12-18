@@ -4,7 +4,7 @@
 
 > **💡 Concepto:** Hasta ahora, Hibernate creaba las tablas a partir de las entidades (`spring.jpa.generate-ddl=true`). Eso no sirve en producción: no sabe renombrar una columna sin perder datos, y no deja constancia de qué cambios se han aplicado a cada BD. Las **migraciones** son ficheros SQL numerados que describen cada cambio del esquema. Una herramienta como [Flyway](https://documentation.red-gate.com/flyway) aplica, en orden, los que faltan en cada BD, y guarda en ella cuáles ya se aplicaron.
 
-1. Añade la dependencia al proyecto JPA:
+1. Añade la dependencia al proyecto JPA (ver [Maven](../../tema6/backend/maven.md)):
    ```xml
    <dependency>
      <groupId>org.springframework.boot</groupId>

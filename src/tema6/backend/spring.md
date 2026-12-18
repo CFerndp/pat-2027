@@ -2,7 +2,7 @@
 
 ## Spring
 
-[Spring](https://docs.spring.io/spring-framework/docs/current/reference/html/overview.html) es un framework de desarrollo que implementa muchas de las especificaciones de Jakarta EE, y añade características que han sido ampliamente adoptadas por la industria.
+[Spring](https://docs.spring.io/spring-framework/reference/overview.html) es un framework de desarrollo que implementa muchas de las especificaciones de Jakarta EE, y añade características que han sido ampliamente adoptadas por la industria.
 
 [Spring Boot](https://spring.io/projects/spring-boot) es una distribución de Spring pre-configurada para desarrollar fácilmente aplicaciones que se ejecutan en su servidor embebido.
 

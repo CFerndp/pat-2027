@@ -1,7 +1,7 @@
 # HTML
 ## Navegación
 
-La etiqueta [`<a href="{URL}">texto o bloque</a>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a) permite navegar a: 
+La etiqueta [`<a href="{URL}">texto o bloque</a>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a) permite navegar a: 
 - Otra web, con una **URL absoluta**
 - Otra página dentro de la web actual, con una **URL relativa**
 - Un elemento de la página actual, indicando el `#fragmento`
@@ -14,14 +14,14 @@ La etiqueta [`<a href="{URL}">texto o bloque</a>`](https://developer.mozilla.org
 > <pre data-lang="html">
 > &lt;body>
 > &lt;h1>Navegación&lt;/h1>
-> &lt;!-- 1. Enlace al elemento cuyo id es "contenido" -->
+> &lt;!-- 1. Enlace al elemento cuyo id es "content" -->
 > &lt;a>Contenido&lt;/a>
 > &lt;!-- 2. Enlace absoluto a https://en.wikipedia.org/wiki/Hyperlink -->
 > &lt;a>Externo&lt;/a>
 > &lt;!-- 3. Enlace relativo a ./dir/file.html -->
 > &lt;a>Interno&lt;/a>
 > 
-> &lt;p id="content">Este elemento puede enlazarse utilizando su id en el fragmento de la URL: #contenido&lt;/p>
+> &lt;p id="content">Este elemento puede enlazarse utilizando su id en el fragmento de la URL: #content&lt;/p>
 > &lt;a href="#">Volver arriba&lt;/a>
 > &lt;/body>
 > </pre>

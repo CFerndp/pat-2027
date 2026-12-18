@@ -46,3 +46,31 @@ p {
 > <details><summary><em>Esquema...</em></summary><br>
 > <object type="image/svg+xml" data="./img/css.position.svg" width="100%"></object>
 > </details>
+
+Existe un último valor, `position: sticky`, que mezcla `relative` y `fixed`: el elemento se queda en su sitio normal hasta que, al hacer scroll, llega a la distancia indicada (por ejemplo `top: 0`) y a partir de ahí se queda "pegado" mientras su contenedor siga visible. Es lo habitual para cabeceras de tablas o menús:
+
+<div class="codepen" data-prefill="{}" data-height="300" data-theme-id="light" data-default-tab="css,result" data-editable="true" style="opacity:0">
+<pre data-lang="html">&lt;section class="list">
+  &lt;h3 class="sticky">Cabecera pegajosa&lt;/h3>
+  &lt;p>Haz scroll dentro de este recuadro.&lt;/p>
+  &lt;p>La cabecera se queda arriba...&lt;/p>
+  &lt;p>...mientras el resto del contenido se desplaza.&lt;/p>
+  &lt;p>Párrafo 4&lt;/p>
+  &lt;p>Párrafo 5&lt;/p>
+  &lt;p>Párrafo 6&lt;/p>
+  &lt;p>Párrafo 7&lt;/p>
+&lt;/section></pre>
+<pre data-lang="css">.sticky {
+  position: sticky;
+  top: 0;
+  margin: 0;
+  padding: 8px;
+  background-color: green;
+  color: white;
+}
+.list {
+  height: 200px;
+  overflow: auto;
+  border: 5px dashed gray;
+  font: 15px sans-serif;
+}</pre></div>
