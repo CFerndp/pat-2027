@@ -181,37 +181,167 @@
                         <h1 id="tests"><a class="header" href="#tests">Tests</a></h1>
 <h2 id="herramientas"><a class="header" href="#herramientas">Herramientas</a></h2>
 <h3 id="para-unitarios"><a class="header" href="#para-unitarios">Para unitarios</a></h3>
-<p>Igual que hiciste con <a href="herramientas-unit-junit.html">JUnit en el backend</a>, los tests unitarios de frontend prueban funciones de JavaScript aisladas y documentan sus requisitos. El siguiente ejemplo utiliza <a href="https://jasmine.github.io/index.html">Jasmine</a> para especificar, implementar y ejecutar los tests unitarios de una función JavaScript.</p>
-<div class="codepen" data-height="600" data-theme-id="light" data-default-tab="result" data-editable="true" style="opacity:0" data-prefill='{"title":"Jasmine Test Runner","scripts":["https://cdnjs.cloudflare.com/ajax/libs/jasmine/4.6.0/jasmine.min.js","https://cdnjs.cloudflare.com/ajax/libs/jasmine/4.6.0/jasmine-html.min.js","https://cdnjs.cloudflare.com/ajax/libs/jasmine/4.6.0/boot0.min.js","https://cdnjs.cloudflare.com/ajax/libs/jasmine/4.6.0/boot1.min.js"],"stylesheets":["https://cdnjs.cloudflare.com/ajax/libs/jasmine/4.6.0/jasmine.min.css"]}'>
-  <pre data-lang="js">// TESTS
-describe('La función "fizzBuzz" debe retornar', () => {
-  it('el número pasado si no es múltiplo de 3, 5 o de ambos', () => {
-    expect(fizzBuzz(1)).toEqual(1);
+<p>Igual que hiciste con <a href="herramientas-unit-junit.html">JUnit en el backend</a>, los tests unitarios de frontend prueban funciones de JavaScript aisladas y documentan sus requisitos. Usaremos <a href="https://vitest.dev/">Vitest</a>, que se ejecuta con <a href="node-npm.html">Node.js</a> desde la terminal: no hace falta navegador ni servidor.</p>
+<blockquote>
+<p><strong>💡 Concepto:</strong> Vitest busca los ficheros <code>*.test.js</code> del proyecto, ejecuta sus tests y muestra cuáles pasan y cuáles fallan. La sintaxis es la misma que en casi todas las librerías de JavaScript: <code>describe</code> agrupa, <code>it</code> define un caso y <code>expect</code> comprueba un resultado, igual que <code>@Test</code> y <code>assertEquals</code> en JUnit.</p>
+</blockquote>
+<div class="table-wrapper"><table><thead><tr><th>JUnit (Java)</th><th>Vitest (JavaScript)</th></tr></thead><tbody>
+<tr><td>Clase de test</td><td><code>describe('...', () =&gt; { ... })</code></td></tr>
+<tr><td><code>@Test void ...()</code></td><td><code>it('...', () =&gt; { ... })</code></td></tr>
+<tr><td><code>assertEquals(esperado, real)</code></td><td><code>expect(real).toBe(esperado)</code></td></tr>
+<tr><td><code>@ParameterizedTest</code></td><td><code>it.each([...])</code></td></tr>
+<tr><td><code>@BeforeEach</code> / <code>@AfterEach</code></td><td><code>beforeEach</code> / <code>afterEach</code></td></tr>
+<tr><td>Mockito: <code>mock()</code>, <code>when()</code></td><td><code>vi.fn()</code>, <code>mockResolvedValue()</code></td></tr>
+</tbody></table>
+</div>
+<h4 id="un-primer-proyecto"><a class="header" href="#un-primer-proyecto">Un primer proyecto</a></h4>
+<p><a href="./files/frontend-unit.zip">Descarga este proyecto</a>, descomprímelo y ábrelo en tu editor. Tiene esta estructura:</p>
+<pre><code class="language-text">frontend-unit/
+├── package.json          ← dependencias (vitest) y scripts (npm test)
+├── package-lock.json
+└── src/
+    ├── fizzBuzz.js       ← la función a implementar
+    ├── fizzBuzz.test.js  ← sus requisitos, en forma de tests
+    ├── counters.js
+    └── counters.test.js
+</code></pre>
+<p>Los tests de <code>fizzBuzz</code> especifican lo que debe hacer la función:</p>
+<pre><code class="language-js">import { describe, it, expect } from 'vitest';
+import { fizzBuzz } from './fizzBuzz.js';
+
+describe('La función "fizzBuzz" debe retornar', () =&gt; {
+  it('el número pasado si no es múltiplo de 3, 5 o de ambos', () =&gt; {
+    expect(fizzBuzz(1)).toBe(1);
   });
-  it('"Fizz" si el número pasado es múltiplo de 3', () => {
-    expect(fizzBuzz(3)).toEqual('Fizz');
+  it('"Fizz" si el número pasado es múltiplo de 3', () =&gt; {
+    expect(fizzBuzz(3)).toBe('Fizz');
   });
-  it('"Buzz" si el número pasado es múltiplo de 5', () => {
-    expect(fizzBuzz(5)).toEqual('Buzz');
+  it('"Buzz" si el número pasado es múltiplo de 5', () =&gt; {
+    expect(fizzBuzz(5)).toBe('Buzz');
   });
-  it('"FizzBuzz" si el número pasado es múltiplo de 3 y 5', () => {
-    expect(fizzBuzz(15)).toEqual('FizzBuzz');
+  it('"FizzBuzz" si el número pasado es múltiplo de 3 y 5', () =&gt; {
+    expect(fizzBuzz(15)).toBe('FizzBuzz');
+  });
+  // El mismo test con varios datos, como @ParameterizedTest en JUnit
+  it.each([
+    [2, 2], [6, 'Fizz'], [10, 'Buzz'], [30, 'FizzBuzz'],
+  ])('fizzBuzz(%i) devuelve %s', (number, expected) =&gt; {
+    expect(fizzBuzz(number)).toBe(expected);
   });
 });
-// LÓGICA
-const fizzBuzz = function fizzBuzz(number) {
+</code></pre>
+<p>Pero la función todavía no hace nada:</p>
+<pre><code class="language-js">export function fizzBuzz(number) {
   return;
-}</pre></div>
-<script async src="https://cpwebassets.codepen.io/assets/embed/ei.js"></script>
+}
+</code></pre>
+<p>Instala las dependencias y ejecuta los tests:</p>
+<pre><code class="language-bash">npm install
+npm test
+</code></pre>
+<p>Vitest muestra qué falla, qué esperaba y qué recibió, señalando la línea:</p>
+<pre><code class="language-text"> ❯ src/fizzBuzz.test.js (8 tests | 8 failed)
+     × el número pasado si no es múltiplo de 3, 5 o de ambos
+     × "Fizz" si el número pasado es múltiplo de 3
+     ...
+
+ FAIL  src/fizzBuzz.test.js &gt; La función "fizzBuzz" debe retornar &gt; el número pasado si no es múltiplo de 3, 5 o de ambos
+AssertionError: expected undefined to be 1 // Object.is equality
+- Expected: 1
++ Received: undefined
+
+ ❯ src/fizzBuzz.test.js:6:25
+      6|     expect(fizzBuzz(1)).toBe(1);
+       |                         ^
+</code></pre>
+<p><code>npm test</code> se queda <strong>vigilando</strong> los ficheros: cada vez que guardas un cambio, vuelve a ejecutar los tests afectados. Sal con <code>q</code>. Para una sola ejecución (por ejemplo, en la <a href="../../intro/git/ci.html">CI</a>) usa <code>npm run test:run</code>.</p>
 <blockquote>
 <p><strong>❓ Ejercicio:</strong> <em>Completa la función del ejemplo para que cumpla los requisitos. ¿Qué metodología de desarrollo+pruebas se ha utilizado?</em></p>
+</blockquote>
+<h4 id="aislar-el-código-que-llama-al-api"><a class="header" href="#aislar-el-código-que-llama-al-api">Aislar el código que llama al API</a></h4>
+<p>Las funciones del frontend suelen llamar al backend con <code>fetch</code>. En un test unitario no hay backend arrancado, así que se sustituye <code>fetch</code> por un <strong>doble</strong> (<em>mock</em>) que devuelve la respuesta que necesitemos, igual que hacías con Mockito. La función de <code>counters.js</code> construye el mensaje que se muestra al consultar un contador:</p>
+<pre><code class="language-js">export async function counterMessage(name) {
+  const response = await fetch(`/api/counters/${name}`);
+  if (response.status === 404) return `El contador "${name}" no existe.`;
+  if (!response.ok) throw new Error(`Error ${response.status} al leer "${name}"`);
+  const counter = await response.json();
+  return `El valor de "${counter.name}" es: ${counter.total}.`;
+}
+</code></pre>
+<p>Y sus tests prueban los tres casos sin servidor:</p>
+<pre><code class="language-js">import { describe, it, expect, vi, afterEach } from 'vitest';
+import { counterMessage } from './counters.js';
+
+describe('counterMessage', () =&gt; {
+  afterEach(() =&gt; vi.unstubAllGlobals());  // restaura el fetch real
+
+  it('muestra el valor del contador que devuelve el API', async () =&gt; {
+    // Given: un fetch falso que responde como el API
+    const fakeFetch = vi.fn().mockResolvedValue({
+      ok: true, status: 200,
+      json: async () =&gt; ({ name: 'visits', total: 3 }),
+    });
+    vi.stubGlobal('fetch', fakeFetch);
+    // When
+    const message = await counterMessage('visits');
+    // Then
+    expect(message).toBe('El valor de "visits" es: 3.');
+    expect(fakeFetch).toHaveBeenCalledWith('/api/counters/visits');
+  });
+
+  it('avisa si el contador no existe', async () =&gt; {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 404 }));
+    expect(await counterMessage('nope')).toBe('El contador "nope" no existe.');
+  });
+
+  it('lanza un error si el servidor falla', async () =&gt; {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 500 }));
+    await expect(counterMessage('visits')).rejects.toThrow('Error 500');
+  });
+});
+</code></pre>
+<ul>
+<li><strong><code>vi.fn()</code></strong> crea una función falsa que recuerda cómo se la llamó (<code>toHaveBeenCalledWith</code>).</li>
+<li><strong><code>mockResolvedValue(...)</code></strong> hace que devuelva una promesa resuelta con ese valor, como haría <code>fetch</code>.</li>
+<li><strong><code>vi.stubGlobal('fetch', ...)</code></strong> sustituye el <code>fetch</code> global durante el test.</li>
+<li>Con funciones <code>async</code>, el test también es <code>async</code> y usa <code>await</code>; para comprobar errores, <code>await expect(...).rejects.toThrow(...)</code>.</li>
+</ul>
+<blockquote>
+<p>🔍 <strong>Nota:</strong> <em>Para que una función se pueda probar así, conviene separar la <strong>lógica</strong> (decidir qué mensaje mostrar) de la <strong>manipulación del DOM</strong> (escribirlo en <code>#stats-result</code>). La lógica se prueba con tests unitarios rápidos; que el mensaje aparezca en la página lo comprueban los <a href="herramientas-e2e-ui.html">tests E2E</a>.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>🧠 Autoevaluación:</strong> ¿Qué hace <code>npm test</code> en un proyecto con Vitest?</p>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Abre un navegador y ejecuta la página.</li>
+<li><input disabled="" type="checkbox" checked=""/>
+Ejecuta los ficheros <code>*.test.js</code> con Node y se queda vigilando cambios para repetirlos.</li>
+<li><input disabled="" type="checkbox"/>
+Sube los tests a npmjs.com.</li>
+</ul>
+<p><em>Para una única ejecución, por ejemplo en la CI, se usa <code>vitest run</code>.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>🧠 Autoevaluación:</strong> ¿Por qué el test de <code>counterMessage</code> sustituye <code>fetch</code> por <code>vi.fn()</code>?</p>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Porque <code>fetch</code> no existe en Node.</li>
+<li><input disabled="" type="checkbox" checked=""/>
+Para probar la función aislada, sin depender de que el backend esté arrancado ni de sus datos.</li>
+<li><input disabled="" type="checkbox"/>
+Porque Vitest no permite peticiones HTTP.</li>
+</ul>
+<p><em>Node sí tiene <code>fetch</code>, pero un test unitario no debe depender de la red: sería lento y fallaría por motivos ajenos a la función.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>❓ Ejercicio 2:</strong> <em>Añade a <code>counters.test.js</code> un caso que compruebe que, si el API devuelve un contador con <code>total: 0</code>, el mensaje es <code>El valor de "visits" es: 0.</code>. Después, escribe en <code>src/cart.js</code> una función <code>cartTotal(items)</code> que reciba una lista de <code>{ price, quantity }</code> y devuelva el total, aplicando un 10 % de descuento si supera los 100 €. Escribe primero sus tests (carrito vacío, sin descuento, con descuento) y después la función.</em></p>
 </blockquote>
 
                     </main>
 
                     <nav class="nav-wrapper" aria-label="Page navigation">
                         <!-- Mobile navigation buttons -->
-                            <a rel="prev" href="../../tema7/tests/frontend.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                            <a rel="prev" href="../../tema7/tests/node-npm.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                                 <i class="fa fa-angle-left"></i>
                             </a>
 
@@ -225,7 +355,7 @@ const fizzBuzz = function fizzBuzz(number) {
             </div>
 
             <nav class="nav-wide-wrapper" aria-label="Page navigation">
-                    <a rel="prev" href="../../tema7/tests/frontend.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                    <a rel="prev" href="../../tema7/tests/node-npm.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                         <i class="fa fa-angle-left"></i>
                     </a>
 

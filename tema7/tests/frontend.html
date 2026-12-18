@@ -181,9 +181,16 @@
                         <h1 id="tests-de-frontend"><a class="header" href="#tests-de-frontend">Tests de frontend</a></h1>
 <p>En el <a href="tests.html">tema de tests</a> viste los tipos de tests, la pirámide de testing y cómo probar el backend con JUnit, MockMvc y <code>TestRestTemplate</code>. Ahora que ya conoces HTML, CSS y JavaScript, toca probar el frontend con los mismos niveles:</p>
 <ul>
-<li><strong>Unitarios:</strong> prueban funciones de JavaScript aisladas, sin navegador ni servidor. Por ejemplo, con <a href="https://jasmine.github.io/">Jasmine</a> o <a href="https://vitest.dev/">Vitest</a>.</li>
-<li><strong>E2E de interfaz (UI):</strong> abren un navegador real, interactúan con la página como lo haría un usuario (escribir, pulsar botones) y comprueban lo que se muestra. Por ejemplo, con <a href="https://www.cypress.io/">Cypress</a> o <a href="https://playwright.dev/">Playwright</a>. Necesitan el backend arrancado, así que prueban la aplicación completa.</li>
+<li><strong>Unitarios:</strong> prueban funciones de JavaScript aisladas, sin navegador ni servidor. Usaremos <a href="https://vitest.dev/">Vitest</a>.</li>
+<li><strong>E2E de interfaz (UI):</strong> abren un navegador real, interactúan con la página como lo haría un usuario (escribir, pulsar botones) y comprueban lo que se muestra. Usaremos <a href="https://playwright.dev/">Playwright</a>. Necesitan el backend arrancado, así que prueban la aplicación completa.</li>
 </ul>
+<p>Las dos herramientas se ejecutan desde la terminal con <strong>Node.js</strong> y se instalan con <strong>npm</strong>, el equivalente a Maven en JavaScript. Si no los conoces, empieza por el apartado <a href="node-npm.html">Node.js y npm</a>.</p>
+<div class="table-wrapper"><table><thead><tr><th>Nivel</th><th>Backend (ya visto)</th><th>Frontend</th></tr></thead><tbody>
+<tr><td>Unitarios</td><td>JUnit + Mockito</td><td>Vitest</td></tr>
+<tr><td>E2E</td><td><code>TestRestTemplate</code> (API)</td><td>Playwright (interfaz en un navegador real)</td></tr>
+<tr><td>Se ejecutan con</td><td><code>./mvnw test</code></td><td><code>npm test</code> / <code>npx playwright test</code></td></tr>
+</tbody></table>
+</div>
 <p><object type="image/svg+xml" data="./files/img/piramide-testing.svg" width="100%" style="max-width:760px"></object></p>
 <blockquote>
 <p><strong>🧠 Autoevaluación:</strong> Una función JavaScript calcula el precio total de un carrito. ¿Qué tipo de test es el más adecuado para comprobar sus casos (carrito vacío, descuentos, etc.)?</p>
@@ -206,7 +213,7 @@ Ninguno: el frontend no se testea.</li>
                                 <i class="fa fa-angle-left"></i>
                             </a>
 
-                            <a rel="next prefetch" href="../../tema7/tests/herramientas-unit.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                            <a rel="next prefetch" href="../../tema7/tests/node-npm.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                                 <i class="fa fa-angle-right"></i>
                             </a>
 
@@ -220,7 +227,7 @@ Ninguno: el frontend no se testea.</li>
                         <i class="fa fa-angle-left"></i>
                     </a>
 
-                    <a rel="next prefetch" href="../../tema7/tests/herramientas-unit.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                    <a rel="next prefetch" href="../../tema7/tests/node-npm.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                         <i class="fa fa-angle-right"></i>
                     </a>
             </nav>

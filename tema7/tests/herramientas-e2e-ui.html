@@ -182,40 +182,150 @@
 <h2 id="herramientas"><a class="header" href="#herramientas">Herramientas</a></h2>
 <h3 id="para-e2e"><a class="header" href="#para-e2e">Para E2E</a></h3>
 <h4 id="ui"><a class="header" href="#ui">UI</a></h4>
-<p>Para probar interfaces web, existen herramientas como <a href="https://www.cypress.io/">Cypress</a> que automatizan interacciones sobre la página a testear. El siguiente código prueba el envío y respuesta de un formulario:</p>
-<pre><code class="language-js">describe('Formulario de contacto', () =&gt; {
-  it('al enviar datos correctos muestra feedback positivo', () =&gt; {
-    // Given ...
-    cy.visit('http://localhost:8080/contact');
-    // When ...
-    cy.get('#email').type('user@email.com');
-    cy.get('#message').type('Probando Cypress.io');
-    cy.get('input[value="Enviar"]').click();
-    // Then ...
-    cy.contains('p', 'Gracias usuario@email.com, tu mensaje ha sido recibido.');
-  });
-});
-</code></pre>
+<p>Un test E2E de interfaz abre un <strong>navegador real</strong>, interactúa con la página como lo haría un usuario (escribir, pulsar botones, seguir enlaces) y comprueba lo que se muestra. Usaremos <a href="https://playwright.dev/">Playwright</a>, que se instala con <a href="node-npm.html">npm</a>, se ejecuta desde la terminal y prueba en Chromium (Chrome, Edge), Firefox y WebKit (Safari).</p>
 <blockquote>
-<p><strong>❓ Ejercicio 1:</strong> <em><a href="https://download.cypress.io/app">Descarga Cypress</a> y añade el proyecto MVC para hacer "E2E Testing". Elige un navegador para ejecutarlo y crea una nueva "spec". Ábrela con un editor y copia el contenido JavaScript anterior. Arranca el proyecto MVC en IntelliJ. Y ejecuta la "spec" anterior. Implementa un test adicional que valide el comportamiento cuando se introduce un email incorrecto.</em></p>
+<p><strong>💡 Concepto:</strong> Un test de Playwright sigue el mismo esquema <em>Given-When-Then</em> que en el backend: ❶ abrir una página, ❷ <strong>localizar</strong> elementos y actuar sobre ellos, ❸ <strong>comprobar</strong> lo que se ve. Playwright <strong>espera solo</strong> a que cada elemento aparezca y a que cada comprobación se cumpla (hasta 5 s por defecto), así que no hacen falta pausas a mano.</p>
 </blockquote>
-<blockquote>
-<p><strong>❓ Ejercicio 2:</strong> <em><a href="./files/frontend.zip">Descarga este frontend</a> que utiliza el API de contadores. Para desplegarlo junto al API, copia su contenido en el directorio de recursos estáticos del proyecto MVC. Arranca el proyecto MVC en IntelliJ, <a href="http://localhost:8080/index.html">abre</a> dicha web en el navegador, inicia sesión con uno de los usuarios del API e interacciona con ella. Implementa una "spec" de Cypress para probar alguna de sus funcionalidades.</em>
-<a href="https://playwright.dev/">Playwright</a> es otra herramienta muy extendida que sigue la misma idea, pero se usa desde la línea de comandos y permite probar con varios navegadores (Chromium, Firefox y WebKit). El mismo test anterior con Playwright:</p>
-</blockquote>
-<pre><code class="language-js">const { test, expect } = require('@playwright/test');
+<p>El siguiente test prueba el formulario de contacto del proyecto MVC:</p>
+<pre><code class="language-js">import { test, expect } from '@playwright/test';
 
 test('al enviar datos correctos muestra feedback positivo', async ({ page }) =&gt; {
   // Given ...
-  await page.goto('http://localhost:8080/contact');
+  await page.goto('/contact');
   // When ...
-  await page.locator('#email').fill('user@email.com');
-  await page.locator('#message').fill('Probando Playwright');
+  await page.getByLabel('Email').fill('user@email.com');
+  await page.getByLabel('Mensaje').fill('Probando Playwright');
   await page.getByRole('button', { name: 'Enviar' }).click();
   // Then ...
-  await expect(page.locator('p', { hasText: 'Gracias usuario@email.com, tu mensaje ha sido recibido.' })).toBeVisible();
+  await expect(page.getByText('Gracias user@email.com, tu mensaje ha sido recibido.')).toBeVisible();
 });
 </code></pre>
+<h4 id="localizar-elementos"><a class="header" href="#localizar-elementos">Localizar elementos</a></h4>
+<p>Playwright recomienda localizar los elementos <strong>como los ve el usuario</strong> (por su texto, su etiqueta o su papel) y no por detalles internos del HTML. Así el test sigue funcionando aunque cambien las clases o la estructura, y de paso obliga a que la página sea <a href="../../tema3/html/semantica.html">accesible</a>:</p>
+<div class="table-wrapper"><table><thead><tr><th>Localizador</th><th>Encuentra</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td><code>getByRole(rol, { name })</code></td><td>Un elemento por su papel y su nombre accesible.</td><td><code>getByRole('button', { name: 'Enviar' })</code></td></tr>
+<tr><td><code>getByLabel(texto)</code></td><td>Un campo de formulario por su <code>&lt;label&gt;</code>.</td><td><code>getByLabel('Email')</code></td></tr>
+<tr><td><code>getByText(texto)</code></td><td>Un elemento por su texto visible.</td><td><code>getByText('Sesión iniciada.')</code></td></tr>
+<tr><td><code>locator(css)</code></td><td>Por selector CSS, cuando no hay otra opción.</td><td><code>locator('#stats-result')</code></td></tr>
+</tbody></table>
+</div>
+<p>Y las comprobaciones más habituales, todas con <code>await expect(...)</code>:</p>
+<div class="table-wrapper"><table><thead><tr><th>Comprobación</th><th>Se cumple si...</th></tr></thead><tbody>
+<tr><td><code>toBeVisible()</code></td><td>El elemento se ve en la página.</td></tr>
+<tr><td><code>toHaveText(texto)</code> / <code>toContainText(texto)</code></td><td>Su texto es (o contiene) el indicado.</td></tr>
+<tr><td><code>toHaveURL(regex)</code></td><td>La URL de la página coincide.</td></tr>
+<tr><td><code>toHaveValue(valor)</code></td><td>Un campo tiene ese valor.</td></tr>
+</tbody></table>
+</div>
+<h4 id="el-proyecto-de-tests"><a class="header" href="#el-proyecto-de-tests">El proyecto de tests</a></h4>
+<p>Los tests E2E del proyecto MVC viven en <code>src/test/e2e</code>, que es un pequeño proyecto de npm:</p>
+<pre><code class="language-text">src/test/e2e/
+├── package.json          ← dependencia @playwright/test y scripts
+├── package-lock.json
+├── playwright.config.js  ← URL de la aplicación, navegadores...
+├── .gitignore            ← node_modules/, test-results/, playwright-report/
+└── tests/
+    ├── contact.spec.js
+    └── stats.spec.js
+</code></pre>
+<pre><code class="language-json">{
+  "name": "mvc-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}
+</code></pre>
+<p>La configuración indica dónde está la aplicación, así los tests usan rutas relativas como <code>page.goto('/contact')</code>:</p>
+<pre><code class="language-js">import { defineConfig, devices } from '@playwright/test';
+
+export default defineConfig({
+  testDir: './tests',
+  // Los tests comparten los datos del servidor (los contadores): se ejecutan de uno en uno
+  // para que un test no borre lo que otro está consultando
+  workers: 1,
+  // En la CI se reintenta una vez para distinguir fallos reales de fallos puntuales
+  retries: process.env.CI ? 1 : 0,
+  reporter: 'html',
+  use: {
+    // La aplicación MVC tiene que estar arrancada antes de lanzar los tests
+    baseURL: process.env.BASE_URL ?? 'http://localhost:8080',
+    // Guarda una traza (capturas, red, consola) cuando un test falla y se reintenta
+    trace: 'on-first-retry',
+  },
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+  ],
+});
+</code></pre>
+<p>Para ejecutarlos, arranca el proyecto MVC y, en otra terminal:</p>
+<pre><code class="language-bash">cd src/test/e2e
+npm install                          # descarga @playwright/test
+npx playwright install --with-deps   # descarga los navegadores (solo la primera vez)
+npx playwright test                  # ejecuta todos los tests en los 3 navegadores
+npx playwright test --project=chromium   # solo en Chromium, más rápido
+npx playwright test --ui             # interfaz gráfica: ver cada paso y repetir tests
+npx playwright show-report           # informe HTML del último resultado
+</code></pre>
+<pre><code class="language-text">$ npx playwright test --project=chromium --reporter=list
+Running 4 tests using 1 worker
+
+  ✓  1 [chromium] › tests/contact.spec.js:8:3 › Formulario de contacto › al enviar datos correctos muestra feedback positivo
+  ✓  2 [chromium] › tests/contact.spec.js:17:3 › Formulario de contacto › al enviar un email incorrecto da feedback sobre el mismo
+  ✓  3 [chromium] › tests/stats.spec.js:12:3 › Web de estadísticas › navegación por secciones
+  ✓  4 [chromium] › tests/stats.spec.js:19:3 › Web de estadísticas › consultar y borrar un contador
+
+  4 passed
+</code></pre>
+<blockquote>
+<p><strong>❓ Ejercicio 1:</strong> <em>Instala el proyecto <code>src/test/e2e</code> del proyecto MVC como se indica arriba. Crea en <code>tests/contact.spec.js</code> el test anterior, arranca el proyecto MVC en IntelliJ y ejecútalo con <code>npx playwright test --project=chromium</code>. Implementa un test adicional que valide el comportamiento cuando se introduce un email incorrecto.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>❓ Ejercicio 2:</strong> <em><a href="./files/frontend.zip">Descarga este frontend</a> que utiliza el API de contadores. Para desplegarlo junto al API, copia su contenido en el directorio de recursos estáticos del proyecto MVC. Arranca el proyecto MVC en IntelliJ, <a href="http://localhost:8080/index.html">abre</a> dicha web en el navegador, inicia sesión con uno de los usuarios del API e interacciona con ella. Implementa un test de Playwright para probar alguna de sus funcionalidades.</em></p>
+</blockquote>
+<h4 id="flujos-con-sesión-y-esperas"><a class="header" href="#flujos-con-sesión-y-esperas">Flujos con sesión y esperas</a></h4>
+<p>Este test de la web de estadísticas inicia sesión antes de cada caso (<code>beforeEach</code>, como en JUnit) y consulta un contador:</p>
+<pre><code class="language-js">import { test, expect } from '@playwright/test';
+
+test.describe('Web de estadísticas', () =&gt; {
+  test.beforeEach(async ({ page }) =&gt; {
+    await page.goto('/index.html');
+    await page.getByLabel('Usuario').fill('admin');
+    await page.getByLabel('Clave').fill('password');
+    await page.getByRole('button', { name: 'Entrar' }).click();
+    await expect(page.getByText('Sesión iniciada.')).toBeVisible();
+  });
+
+  test('consultar y borrar un contador', async ({ page }) =&gt; {
+    await page.getByRole('link', { name: 'Nosotros' }).click();      // crea o incrementa "about"
+    await page.getByRole('link', { name: 'Estadísticas' }).click();
+    await page.getByLabel('Contador').fill('about');
+    // La página crea el contador en segundo plano: se reintenta hasta que el API lo devuelve
+    await expect(async () =&gt; {
+      await page.getByRole('button', { name: 'Valor' }).click();
+      await expect(page.locator('#stats-result')).toContainText('El valor de "about" es: ', { timeout: 1000 });
+    }).toPass();
+    await page.getByRole('button', { name: 'Borrar' }).click();
+    await expect(page.locator('#stats-result')).toHaveText('Contador "about" borrado.');
+  });
+});
+</code></pre>
+<p>Dos detalles que hacen a un test E2E <strong>fiable</strong> y no aleatorio:</p>
+<ul>
+<li><strong>Las peticiones en segundo plano.</strong> Al pulsar "Nosotros", la página llama al API para crear el contador, pero no muestra nada al terminar. Si el test pulsa "Valor" demasiado pronto, el contador aún no existe. <code>expect(...).toPass()</code> repite el bloque hasta que se cumple, en lugar de esperar un tiempo fijo.</li>
+<li><strong>Los datos compartidos.</strong> Todos los tests usan el mismo servidor y la misma base de datos. Si dos tests se ejecutan a la vez y uno borra <code>about</code> mientras el otro lo consulta, fallará de vez en cuando. Por eso la configuración usa <code>workers: 1</code>.</li>
+</ul>
+<blockquote>
+<p>🔍 <strong>Nota:</strong> <em>Para escribir un test sin teclear los localizadores, <code>npx playwright codegen http://localhost:8080/index.html</code> abre un navegador que <strong>graba</strong> lo que haces y genera el código. Es un buen punto de partida, aunque luego conviene revisarlo.</em></p>
+</blockquote>
 <blockquote>
 <p><strong>🧠 Autoevaluación:</strong> ¿Por qué un test E2E de interfaz es más frágil que uno de integración?</p>
 <ul>
@@ -228,7 +338,31 @@ Porque no se puede automatizar.</li>
 </ul>
 </blockquote>
 <blockquote>
-<p><strong>❓ Ejercicio 3:</strong> <em>Crea un proyecto Playwright (<code>npm init playwright@latest</code>), sustituye el test de ejemplo por el anterior y ejecútalo con <code>npx playwright test</code> con el proyecto MVC arrancado. Compara la experiencia con Cypress.</em></p>
+<p><strong>🧠 Autoevaluación:</strong> ¿Qué localizador es más robusto para pulsar el botón "Enviar" de un formulario?</p>
+<ul>
+<li><input disabled="" type="checkbox"/>
+<code>locator('form &gt; p:nth-child(3) &gt; input')</code></li>
+<li><input disabled="" type="checkbox"/>
+<code>locator('.btn-primary')</code></li>
+<li><input disabled="" type="checkbox" checked=""/>
+<code>getByRole('button', { name: 'Enviar' })</code></li>
+</ul>
+<p><em>Localiza el botón como lo percibe el usuario: sigue funcionando aunque cambie la estructura o las clases CSS.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>🧠 Autoevaluación:</strong> Un test falla una de cada diez veces porque comprueba un resultado antes de que el API responda. ¿Cuál es la mejor solución?</p>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Añadir <code>await page.waitForTimeout(3000)</code> antes de comprobar.</li>
+<li><input disabled="" type="checkbox" checked=""/>
+Usar comprobaciones que esperan solas (<code>await expect(...)</code>) o <code>toPass()</code> para reintentar la acción.</li>
+<li><input disabled="" type="checkbox"/>
+Ejecutar el test varias veces hasta que pase.</li>
+</ul>
+<p><em>Una pausa fija hace el test lento y sigue fallando si el servidor tarda más de lo previsto.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>❓ Ejercicio 3:</strong> <em>Ejecuta los tests con <code>npx playwright test --ui</code>, recorre paso a paso el de estadísticas y observa las capturas de cada acción. Después, usa <code>npx playwright codegen</code> para grabar un test que inicie sesión con un usuario sin permiso de borrado y compruebe que al pulsar "Borrar" aparece un error. ¿Qué localizadores ha elegido Playwright?</em></p>
 </blockquote>
 
                     </main>
