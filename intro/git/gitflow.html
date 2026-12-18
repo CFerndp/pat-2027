@@ -180,7 +180,14 @@
                     <main>
                         <h1 id="git"><a class="header" href="#git">Git</a></h1>
 <h2 id="git-flow"><a class="header" href="#git-flow">Git flow</a></h2>
-<p>Es el convenio que elige cada equipo de desarrollo para organizar el uso de las ramas del repo. Github-Flow es uno de ellos, y propone: ❶ la rama <code>main</code> siempre tiene el código válido y desplegable, ❷ los cambios se hacen en ramas nuevas desde <code>main</code>, ❸ las Pull Requests (PR) permiten solicitar la incorporación de los cambios en <code>main</code>, ❹ tras la revisión de la PR, los cambios se mezclan en <code>main</code>.</p>
+<blockquote>
+<p><strong>💡 Concepto:</strong> Un <strong>flujo de trabajo con ramas</strong> (<em>branching strategy</em>) es el convenio que elige cada equipo para organizar las ramas del repo: qué ramas existen, para qué sirve cada una, desde dónde se crean y a dónde se mezclan. Sin él, con varias personas trabajando a la vez, nadie sabría qué versión del código está en producción ni dónde hay que hacer cada cambio.</p>
+</blockquote>
+<p>Hay dos flujos muy extendidos: <strong>GitHub Flow</strong>, sencillo y pensado para desplegar continuamente, y <strong>Git Flow</strong>, más estructurado y habitual en empresas con varios entornos y versiones planificadas.</p>
+<h3 id="github-flow"><a class="header" href="#github-flow">GitHub Flow</a></h3>
+<p>Propone: ❶ la rama <code>main</code> siempre tiene el código válido y desplegable, ❷ los cambios se hacen en ramas nuevas desde <code>main</code>, ❸ las Pull Requests (PR) permiten solicitar la incorporación de los cambios en <code>main</code>, ❹ tras la revisión de la PR, los cambios se mezclan en <code>main</code>.</p>
+<p><object type="image/svg+xml" data="./files/github-flow.svg" width="100%"></object></p>
+<p>Practícalo con el repo de los apartados anteriores:</p>
 <ol>
 <li>
 <p>Desde el terminal del Codespace anterior teclea:</p>
@@ -225,6 +232,94 @@ En un repositorio distinto que luego se copia sobre el original.</li>
 <li><input disabled="" type="checkbox" checked=""/>
 En una rama nueva creada desde <code>main</code>, que se integra mediante una Pull Request revisada.</li>
 </ul>
+</blockquote>
+<h3 id="git-flow-en-una-empresa"><a class="header" href="#git-flow-en-una-empresa">Git Flow en una empresa</a></h3>
+<p>GitHub Flow funciona muy bien cuando cada cambio aprobado puede ir a producción en minutos. Pero en muchas empresas, antes de llegar a los clientes, el código pasa por varios <strong>entornos</strong>, que son copias de la aplicación, cada una con su servidor y su base de datos:</p>
+<div class="table-wrapper"><table><thead><tr><th>Entorno</th><th>Para qué sirve</th><th>Quién lo usa</th><th>Datos</th></tr></thead><tbody>
+<tr><td>💻 <strong>Local</strong></td><td>Programar y probar cada cambio.</td><td>Cada desarrollador.</td><td>De prueba, en su ordenador.</td></tr>
+<tr><td>🔵 <strong>Desarrollo (DEV)</strong></td><td>Ver todos los cambios del equipo juntos y detectar pronto si chocan.</td><td>El equipo de desarrollo.</td><td>De prueba, compartidos.</td></tr>
+<tr><td>🟡 <strong>Staging o preproducción (PRE)</strong></td><td>Probar la siguiente versión en un entorno idéntico a producción antes de publicarla.</td><td>QA, producto, a veces el cliente.</td><td>Parecidos a los reales, anonimizados.</td></tr>
+<tr><td>🟢 <strong>Producción (PRO)</strong></td><td>Dar servicio a los clientes.</td><td>Los usuarios reales.</td><td>Reales.</td></tr>
+</tbody></table>
+</div>
+<p><strong>Git Flow</strong> asigna una rama a cada entorno, de modo que mirando una rama se sabe qué hay desplegado en él:</p>
+<p><object type="image/svg+xml" data="./files/gitflow-empresa.svg" width="100%"></object></p>
+<div class="table-wrapper"><table><thead><tr><th>Rama</th><th>Vive...</th><th>Se crea desde</th><th>Se mezcla en</th><th>Se despliega en</th></tr></thead><tbody>
+<tr><td><code>main</code></td><td>Siempre</td><td>—</td><td>—</td><td>🟢 Producción. Cada mezcla lleva una etiqueta de versión (<code>v1.1.0</code>).</td></tr>
+<tr><td><code>develop</code></td><td>Siempre</td><td><code>main</code>, al empezar</td><td>—</td><td>🔵 Desarrollo, en cada mezcla.</td></tr>
+<tr><td><code>feature/*</code></td><td>Lo que dure la tarea</td><td><code>develop</code></td><td><code>develop</code>, con una PR</td><td>Solo local; la CI pasa los tests en la PR.</td></tr>
+<tr><td><code>release/*</code></td><td>Unos días</td><td><code>develop</code>, cuando se decide cerrar versión</td><td><code>main</code> <strong>y</strong> <code>develop</code></td><td>🟡 Staging, para que QA la pruebe.</td></tr>
+<tr><td><code>hotfix/*</code></td><td>Horas</td><td><code>main</code></td><td><code>main</code> <strong>y</strong> <code>develop</code></td><td>Directo a producción, tras probarse.</td></tr>
+</tbody></table>
+</div>
+<blockquote>
+<p>🔍 <strong>Nota:</strong> <em>Los nombres cambian de una empresa a otra (<code>dev</code> en lugar de <code>develop</code>, <code>master</code> en lugar de <code>main</code>, una rama <code>staging</code> permanente en lugar de ramas <code>release/*</code>...), pero la idea es la misma: <strong>cuanto más arriba en el diagrama, más estable</strong> es el código.</em></p>
+</blockquote>
+<h4 id="un-día-en-el-equipo"><a class="header" href="#un-día-en-el-equipo">Un día en el equipo</a></h4>
+<p>Así viaja un cambio desde que se pide hasta que llega a los clientes:</p>
+<ol>
+<li><strong>La tarea.</strong> En el gestor de tareas (Jira, GitHub Issues...) hay una tarea <code>PAT-12: añadir login</code>. La desarrolladora crea una rama con ese identificador desde <code>develop</code>:
+<pre><code class="language-bash">git checkout develop
+git pull origin develop
+git checkout -b feature/PAT-12-login
+</code></pre>
+</li>
+<li><strong>El trabajo.</strong> Hace commits pequeños con mensajes claros (<code>feat: add login form</code>) y los sube con <code>git push</code>.</li>
+<li><strong>La revisión.</strong> Abre una PR <code>feature/PAT-12-login ➜ develop</code>. La <a href="ci.html">CI</a> ejecuta los tests y otra persona revisa el código. Las reglas de <a href="cicd.html">protección de ramas</a> impiden mezclar si los tests fallan o falta la aprobación.</li>
+<li><strong>La integración.</strong> Al mezclar la PR, <code>develop</code> se despliega solo en el entorno de <strong>desarrollo</strong>, donde se prueba junto al resto de cambios del equipo.</li>
+<li><strong>La versión.</strong> Al final del <em>sprint</em> se decide publicar. Se crea <code>release/1.1.0</code> desde <code>develop</code>, que se despliega en <strong>staging</strong>. Ahí QA prueba la versión completa. En esa rama solo entran correcciones, nunca funcionalidades nuevas, que siguen llegando a <code>develop</code> para la versión siguiente.</li>
+<li><strong>La publicación.</strong> Con el visto bueno, <code>release/1.1.0</code> se mezcla en <code>main</code>, se etiqueta <code>v1.1.0</code> y el <a href="cd.html">CD</a> la despliega en <strong>producción</strong>. También se mezcla en <code>develop</code>, para no perder las correcciones hechas en staging.</li>
+<li><strong>La urgencia.</strong> Si aparece un error grave en producción, no se puede esperar a la siguiente versión. Se crea <code>hotfix/1.0.1</code> desde <code>main</code>, se corrige, se prueba y se mezcla en <code>main</code> (etiqueta <code>v1.0.1</code>) y en <code>develop</code>.</li>
+</ol>
+<p>Las versiones suelen seguir <a href="https://semver.org/lang/es/">versionado semántico</a> (<code>MAYOR.MENOR.PARCHE</code>): un <em>hotfix</em> sube el parche (<code>1.0.0 ➜ 1.0.1</code>), una versión con funcionalidades nuevas sube el menor (<code>1.0.1 ➜ 1.1.0</code>), y un cambio que rompe la compatibilidad sube el mayor (<code>2.0.0</code>).</p>
+<h4 id="qué-flujo-elegir"><a class="header" href="#qué-flujo-elegir">¿Qué flujo elegir?</a></h4>
+<div class="table-wrapper"><table><thead><tr><th></th><th>GitHub Flow</th><th>Git Flow</th></tr></thead><tbody>
+<tr><td><strong>Ramas permanentes</strong></td><td><code>main</code></td><td><code>main</code> y <code>develop</code></td></tr>
+<tr><td><strong>Cuándo se publica</strong></td><td>En cada PR mezclada, varias veces al día.</td><td>En versiones planificadas, cada pocas semanas.</td></tr>
+<tr><td><strong>Entornos intermedios</strong></td><td>Pocos o ninguno; se confía en los tests automáticos.</td><td>Desarrollo y staging antes de producción.</td></tr>
+<tr><td><strong>Encaja con</strong></td><td>Aplicaciones web con buena CI/CD y equipos pequeños.</td><td>Equipos grandes, clientes que validan cada versión, sectores regulados (banca, salud) o apps móviles que pasan revisión.</td></tr>
+<tr><td><strong>Inconveniente</strong></td><td>Exige tests muy fiables: lo que se mezcla llega a producción.</td><td>Más ramas y más mezclas; las ramas largas dan más conflictos.</td></tr>
+</tbody></table>
+</div>
+<p>Muchos equipos usan una mezcla de los dos, como GitHub Flow con un entorno de staging que se despliega desde <code>main</code> antes de producción. Lo importante es que todo el equipo siga el mismo convenio y que esté automatizado con <a href="cicd.html">CI/CD</a>.</p>
+<blockquote>
+<p><strong>🧠 Autoevaluación:</strong> En Git Flow, QA encuentra un error en <code>release/1.1.0</code> mientras está en staging. ¿Dónde se corrige?</p>
+<ul>
+<li><input disabled="" type="checkbox"/>
+En <code>main</code>, porque es donde acabará la versión.</li>
+<li><input disabled="" type="checkbox" checked=""/>
+En la propia <code>release/1.1.0</code>; al publicarla se mezclará en <code>main</code> y en <code>develop</code>.</li>
+<li><input disabled="" type="checkbox"/>
+En una <code>feature/*</code> nueva desde <code>develop</code>, y se espera a la siguiente versión.</li>
+</ul>
+<p><em>La rama de release existe para estabilizar la versión: admite correcciones, pero no funcionalidades nuevas. Al mezclarla también en <code>develop</code>, la corrección no se pierde.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>🧠 Autoevaluación:</strong> Producción tiene un fallo grave en el cobro y <code>develop</code> contiene funcionalidades a medio probar. ¿Qué haces?</p>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Mezclar <code>develop</code> en <code>main</code> para publicar cuanto antes.</li>
+<li><input disabled="" type="checkbox"/>
+Corregirlo en <code>develop</code> y esperar a la siguiente versión.</li>
+<li><input disabled="" type="checkbox" checked=""/>
+Crear <code>hotfix/*</code> desde <code>main</code>, corregir, y mezclarla en <code>main</code> y en <code>develop</code>.</li>
+</ul>
+<p><em>Partir de <code>main</code> garantiza que solo se publica la corrección, sin arrastrar el trabajo sin terminar de <code>develop</code>.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>🧠 Autoevaluación:</strong> ¿Qué entorno debe parecerse lo más posible a producción?</p>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Desarrollo, porque es donde se integra todo.</li>
+<li><input disabled="" type="checkbox" checked=""/>
+Staging, porque es la última prueba antes de llegar a los clientes.</li>
+<li><input disabled="" type="checkbox"/>
+Local, porque es donde se programa.</li>
+</ul>
+<p><em>Si staging no se parece a producción (otra versión de base de datos, otra configuración...), los errores aparecerán por primera vez delante de los clientes.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>❓ Ejercicio:</strong> <em>Aplica Git Flow en el repo <code>ci-cd</code>: ❶ crea la rama <code>develop</code> desde <code>main</code> y súbela; ❷ crea <code>feature/add-footer</code> desde <code>develop</code>, añade un <code>&lt;footer&gt;</code> a <code>src/index.html</code> y mézclala en <code>develop</code> con una PR; ❸ crea <code>release/1.0.0</code> desde <code>develop</code> y mézclala en <code>main</code> con otra PR; ❹ etiqueta la versión con <code>git tag -a v1.0.0 -m "v1.0.0"</code> y <code>git push origin v1.0.0</code>; ❺ comprueba que <code>develop</code> y <code>main</code> tienen el mismo código. ¿Qué cambiarías en el workflow de <a href="cd.html">CD</a> para que <code>develop</code> se desplegase en otro entorno distinto de producción?</em></p>
 </blockquote>
 
                     </main>

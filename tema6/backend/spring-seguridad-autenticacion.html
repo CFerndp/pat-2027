@@ -192,9 +192,35 @@
 <tr><td><strong>Riesgo típico</strong></td><td><a href="../../tema5/js/vulnerabilidades-csrf.html">CSRF</a></td><td>Exponer la contraseña</td><td>Robo del token (<a href="../../tema5/js/vulnerabilidades-xss.html">XSS</a>)</td></tr>
 </tbody></table>
 </div>
-<p>Un JWT son tres partes en Base64 separadas por puntos: <code>header.claims.signature</code>. Por ejemplo, este es el contenido de un token del API de contadores:</p>
+<h5 id="anatomía-de-un-jwt"><a class="header" href="#anatomía-de-un-jwt">Anatomía de un JWT</a></h5>
+<p>Un JWT son tres partes en Base64 separadas por puntos: <code>header.claims.signature</code>.</p>
+<p><object type="image/svg+xml" data="./files/img/jwt-partes.svg" width="100%"></object></p>
+<ol>
+<li><strong>Header:</strong> indica el algoritmo con el que se ha firmado (<code>HS256</code>, HMAC con SHA-256).</li>
+<li><strong>Payload:</strong> los datos del token, llamados <strong>claims</strong> (afirmaciones). Es la parte que decide qué sabe el servidor de quien hace la petición.</li>
+<li><strong>Firma:</strong> se calcula con el header, el payload y un secreto que solo conoce el servidor. Al recibir un token, el servidor vuelve a calcularla y la compara: si alguien ha tocado un solo carácter, no coincide.</li>
+</ol>
+<p>El estándar (<a href="https://www.rfc-editor.org/rfc/rfc7519">RFC 7519</a>) define unos <strong>claims registrados</strong>, con nombres cortos porque el token viaja en cada petición:</p>
+<div class="table-wrapper"><table><thead><tr><th>Claim</th><th>Significado</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td><code>sub</code></td><td><em>Subject</em>: a quién identifica el token.</td><td><code>"admin"</code></td></tr>
+<tr><td><code>iss</code></td><td><em>Issuer</em>: quién lo ha emitido.</td><td><code>"pat-counters"</code></td></tr>
+<tr><td><code>aud</code></td><td><em>Audience</em>: para qué API es válido.</td><td><code>"counters-api"</code></td></tr>
+<tr><td><code>iat</code></td><td><em>Issued at</em>: cuándo se emitió (segundos desde 1970).</td><td><code>1796829371</code></td></tr>
+<tr><td><code>exp</code></td><td><em>Expiration</em>: a partir de cuándo deja de valer.</td><td><code>1796832971</code></td></tr>
+<tr><td><code>nbf</code></td><td><em>Not before</em>: antes de cuándo todavía no vale.</td><td><code>1796829371</code></td></tr>
+<tr><td><code>jti</code></td><td><em>JWT ID</em>: identificador único del token.</td><td><code>"7f3a…"</code></td></tr>
+</tbody></table>
+</div>
+<p>Además, cada aplicación puede añadir sus propios claims, como <code>roles</code>. Este es el payload de un token del API de contadores:</p>
 <pre><code class="language-json">{ "sub": "admin", "roles": ["USER", "ADMIN"], "iat": 1796829371, "exp": 1796832971 }
 </code></pre>
+<p>El flujo completo es siempre el mismo:</p>
+<ol>
+<li>El cliente envía usuario y contraseña <strong>una sola vez</strong> a <code>POST /api/login</code>.</li>
+<li>El servidor las comprueba y devuelve un token firmado con los claims que decida.</li>
+<li>El cliente guarda el token y lo envía en cada petición: <code>Authorization: Bearer &lt;token&gt;</code>.</li>
+<li>En cada petición, el servidor comprueba la firma y la caducidad, y usa los claims sin consultar ninguna base de datos.</li>
+</ol>
 <blockquote>
 <p><strong>🧠 Autoevaluación:</strong> El contenido de un JWT está codificado en Base64, no cifrado. ¿Qué impide entonces que un usuario edite su token para darse el rol <code>ADMIN</code>?</p>
 <ul>
@@ -217,6 +243,7 @@ Porque el algoritmo de firma solo es seguro durante un tiempo.</li>
 Porque el servidor no guarda estado y no puede "cerrar la sesión" de un token robado: solo deja de valer cuando caduca.</li>
 </ul>
 </blockquote>
+<h5 id="emitir-y-validar-tokens-en-spring"><a class="header" href="#emitir-y-validar-tokens-en-spring">Emitir y validar tokens en Spring</a></h5>
 <p>En Spring, el módulo <em>OAuth2 Resource Server</em> de Spring Security valida los JWT de cada petición. En el proyecto MVC, el propio servidor también los emite cuando recibe unas credenciales correctas:</p>
 <ol>
 <li>
@@ -306,6 +333,152 @@ public class LoginController {
 </blockquote>
 <blockquote>
 <p><strong>❓ Ejercicio 3:</strong> <em>Pon <code>jwt.minutes=1</code>, reinicia la aplicación y obtén un token nuevo. Comprueba cuánto tiempo sigue siendo válido. ¿Es exactamente un minuto?</em><sup class="footnote-reference" id="fr-1-1"><a href="#footnote-1">2</a></sup></p>
+</blockquote>
+<h5 id="claims-a-medida-más-allá-de-los-roles"><a class="header" href="#claims-a-medida-más-allá-de-los-roles">Claims a medida: más allá de los roles</a></h5>
+<p>Lo que va en el token lo decide el servidor al emitirlo. Como el servidor lo recibe en cada petición, todo lo que guardes en él estará disponible sin consultar nada más. Es útil para tres tipos de información:</p>
+<div class="table-wrapper"><table><thead><tr><th>Tipo</th><th>Ejemplo de claim</th><th>Para qué sirve</th></tr></thead><tbody>
+<tr><td><strong>Identidad</strong></td><td><code>"name": "Ana Pérez"</code>, <code>"email": "ana@pat.icai"</code></td><td>Mostrar quién está conectado, registrar quién hizo cada cambio.</td></tr>
+<tr><td><strong>Permisos finos</strong></td><td><code>"scope": "counters:read counters:write"</code></td><td>Autorizar acciones concretas, no solo perfiles completos como <code>ADMIN</code>.</td></tr>
+<tr><td><strong>Contexto</strong></td><td><code>"department": "marketing"</code></td><td>Decidir según atributos del usuario: su departamento, empresa, plan contratado...</td></tr>
+</tbody></table>
+</div>
+<p>Un rol agrupa muchos permisos (un <code>ADMIN</code> puede hacer de todo), mientras que los permisos indican acciones sueltas (<code>counters:delete</code>). Así se puede dar a alguien permiso para borrar contadores sin hacerlo administrador.</p>
+<h6 id="①-añadir-los-claims-al-emitir-el-token"><a class="header" href="#①-añadir-los-claims-al-emitir-el-token">① Añadir los claims al emitir el token</a></h6>
+<p>En <code>LoginController</code>, los datos de cada usuario salen de un perfil. Aquí es un <code>Map</code> para simplificar; en una aplicación real vendría de la <a href="../../tema8/persistencia/persistencia.html">base de datos</a>:</p>
+<pre><code class="language-java">public record UserProfile(String name, String email, String department, List&lt;String&gt; permissions) { }
+
+private final Map&lt;String, UserProfile&gt; profiles = Map.of(
+  "user",  new UserProfile("Ana Pérez",  "ana@pat.icai",  "marketing", List.of("counters:read")),
+  "admin", new UserProfile("Luis Gómez", "luis@pat.icai", "it",
+                           List.of("counters:read", "counters:write", "counters:delete")));
+</code></pre>
+<pre><code class="language-java">UserProfile profile = profiles.get(authentication.getName());
+JwtClaimsSet claims = JwtClaimsSet.builder()
+  .issuer("pat-counters")                                    // claim registrado: quién lo emite
+  .subject(authentication.getName())
+  .issuedAt(now)
+  .expiresAt(now.plus(minutes, ChronoUnit.MINUTES))
+  .claim("roles", roles)                                     // como antes
+  .claim("name", profile.name())                             // identidad
+  .claim("email", profile.email())
+  .claim("department", profile.department())                 // contexto
+  .claim("scope", String.join(" ", profile.permissions()))   // permisos finos
+  .build();
+</code></pre>
+<p>El token del administrador contiene ahora:</p>
+<pre><code class="language-json">{
+  "iss": "pat-counters", "sub": "admin", "iat": 1797591634, "exp": 1797595234,
+  "roles": ["ADMIN", "USER"],
+  "name": "Luis Gómez", "email": "luis@pat.icai", "department": "it",
+  "scope": "counters:read counters:write counters:delete"
+}
+</code></pre>
+<h6 id="②-leer-los-claims-en-un-controlador"><a class="header" href="#②-leer-los-claims-en-un-controlador">② Leer los claims en un controlador</a></h6>
+<p>Con <code>@AuthenticationPrincipal</code>, Spring inyecta el token ya validado (<code>Jwt</code>) en el método. El endpoint <code>/api/me</code> devuelve los datos del usuario conectado en un <a href="spring-dto.html">DTO de salida</a>:</p>
+<pre><code class="language-java">@RestController
+public class MeController {
+  public record MeResponse(String username, String name, String email,
+                           String department, List&lt;String&gt; roles) { }
+
+  @GetMapping("/api/me")
+  public MeResponse me(@AuthenticationPrincipal Jwt jwt) {
+    return new MeResponse(jwt.getSubject(), jwt.getClaimAsString("name"),
+      jwt.getClaimAsString("email"), jwt.getClaimAsString("department"),
+      jwt.getClaimAsStringList("roles"));
+  }
+}
+</code></pre>
+<pre><code class="language-json">{"username": "user", "name": "Ana Pérez", "email": "ana@pat.icai", "department": "marketing", "roles": ["USER"]}
+</code></pre>
+<p>De la misma forma, al crear un contador se puede guardar como <code>owner</code> el <code>jwt.getSubject()</code>, en lugar del <code>"anonymous"</code> del <a href="spring-dto.html">ejemplo de DTO</a>.</p>
+<h6 id="③-autorizar-con-los-claims"><a class="header" href="#③-autorizar-con-los-claims">③ Autorizar con los claims</a></h6>
+<p>El claim <code>scope</code> es el nombre estándar para los permisos. Spring lo entiende por defecto y convierte cada permiso en una autoridad con el prefijo <code>SCOPE_</code>. Para tener a la vez los roles y los permisos, el conversor de <a href="spring-seguridad-autorizacion.html">autorización</a> combina los dos:</p>
+<pre><code class="language-java">@Bean public JwtAuthenticationConverter jwtAuthenticationConverter() {
+  JwtGrantedAuthoritiesConverter roles = new JwtGrantedAuthoritiesConverter();
+  roles.setAuthoritiesClaimName("roles");                  // ["ADMIN"] ➜ ROLE_ADMIN
+  roles.setAuthorityPrefix("ROLE_");
+  JwtGrantedAuthoritiesConverter scopes = new JwtGrantedAuthoritiesConverter();
+                                                           // "counters:delete" ➜ SCOPE_counters:delete
+  JwtAuthenticationConverter converter = new JwtAuthenticationConverter();
+  converter.setJwtGrantedAuthoritiesConverter(jwt -&gt; {
+    List&lt;GrantedAuthority&gt; authorities = new ArrayList&lt;&gt;(roles.convert(jwt));
+    authorities.addAll(scopes.convert(jwt));
+    return authorities;
+  });
+  return converter;
+}
+</code></pre>
+<p>Así se puede exigir un permiso concreto, o incluso cualquier otro claim, porque el <code>principal</code> es el propio <code>Jwt</code>:</p>
+<pre><code class="language-java">@DeleteMapping("/api/v2/counters/{name}")
+@PreAuthorize("hasAuthority('SCOPE_counters:delete')")            // un permiso
+public void delete(@PathVariable String name) { ... }
+
+@GetMapping("/api/v2/stats")
+@PreAuthorize("principal.getClaimAsString('department') == 'marketing'")   // un atributo
+public Map&lt;String, Integer&gt; stats() { ... }
+</code></pre>
+<div class="table-wrapper"><table><thead><tr><th>Petición</th><th><code>user</code> (marketing, <code>counters:read</code>)</th><th><code>admin</code> (it, todos los permisos)</th></tr></thead><tbody>
+<tr><td><code>DELETE /api/v2/counters/visits</code></td><td><code>403</code></td><td><code>200</code></td></tr>
+<tr><td><code>GET /api/v2/stats</code></td><td><code>200</code></td><td><code>403</code></td></tr>
+</tbody></table>
+</div>
+<h6 id="④-validar-quién-emitió-el-token"><a class="header" href="#④-validar-quién-emitió-el-token">④ Validar quién emitió el token</a></h6>
+<p>Si el servidor añade <code>iss</code>, también debe exigirlo al validar. Así rechaza tokens emitidos por otro sistema, aunque compartieran el secreto por error:</p>
+<pre><code class="language-java">@Bean public JwtDecoder jwtDecoder() {
+  NimbusJwtDecoder decoder = NimbusJwtDecoder.withSecretKey(key()).build();
+  decoder.setJwtValidator(JwtValidators.createDefaultWithIssuer("pat-counters"));  // firma, exp e iss
+  return decoder;
+}
+</code></pre>
+<p>Un token con otro emisor recibe <code>401</code> con <code>WWW-Authenticate: Bearer error="invalid_token", error_description="… The iss claim is not valid"</code>.</p>
+<h5 id="qué-no-meter-en-un-token"><a class="header" href="#qué-no-meter-en-un-token">Qué no meter en un token</a></h5>
+<p>Un claim se lee sin la clave y viaja en cada petición, así que no todo debe ir en el token:</p>
+<div class="table-wrapper"><table><thead><tr><th>¿Va en el token?</th><th>Ejemplo</th><th>Por qué</th></tr></thead><tbody>
+<tr><td>✅ Sí</td><td>Identificador, nombre, roles, permisos, departamento</td><td>Pocos datos, cambian poco y se usan en casi todas las peticiones.</td></tr>
+<tr><td>❌ No</td><td>Contraseñas, DNI, datos de salud o bancarios</td><td>Cualquiera que vea el token puede leerlos.</td></tr>
+<tr><td>❌ No</td><td>Listas grandes, como todos los contadores del usuario</td><td>El token viaja en cada petición, y los servidores limitan el tamaño de las cabeceras (unos 8 KB).</td></tr>
+<tr><td>⚠️ Con cuidado</td><td>Datos que cambian a menudo, como el <code>total</code> de un contador</td><td>El token es una foto del momento en que se emitió: hasta que caduca, sigue diciendo lo mismo.</td></tr>
+</tbody></table>
+</div>
+<blockquote>
+<p><strong>🧠 Autoevaluación:</strong> A un usuario le quitan el permiso <code>counters:delete</code> mientras tiene un token válido durante 60 minutos más. ¿Qué ocurre?</p>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Pierde el permiso al instante, porque Spring consulta los perfiles en cada petición.</li>
+<li><input disabled="" type="checkbox" checked=""/>
+Puede seguir borrando contadores hasta que caduque su token, porque el permiso va dentro del token firmado.</li>
+<li><input disabled="" type="checkbox"/>
+El token deja de ser válido porque su contenido ya no coincide con el perfil.</li>
+</ul>
+<p><em>Es el precio de no guardar estado: el servidor confía en lo que dice el token. Por eso conviene que caduque pronto, y en las aplicaciones reales se combina con un token de refresco que se renueva consultando los datos actuales.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>🧠 Autoevaluación:</strong> ¿Qué diferencia hay entre <code>hasRole('ADMIN')</code> y <code>hasAuthority('SCOPE_counters:delete')</code>?</p>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Ninguna, son dos formas de escribir lo mismo.</li>
+<li><input disabled="" type="checkbox" checked=""/>
+La primera exige un perfil completo; la segunda, solo el permiso para esa acción concreta.</li>
+<li><input disabled="" type="checkbox"/>
+<code>hasRole</code> solo funciona con sesiones y <code>hasAuthority</code> solo con JWT.</li>
+</ul>
+</blockquote>
+<blockquote>
+<p><strong>🧠 Autoevaluación:</strong> Un compañero propone guardar en el token la lista de todos los contadores que ha creado el usuario, para no consultarlos. ¿Qué le dirías?</p>
+<ul>
+<li><input disabled="" type="checkbox"/>
+Que es buena idea, porque evita consultas.</li>
+<li><input disabled="" type="checkbox" checked=""/>
+Que no: el token crecería sin límite, viajaría en cada petición y no se enteraría de los contadores nuevos hasta renovarse.</li>
+<li><input disabled="" type="checkbox"/>
+Que solo es buena idea si se cifra el token.</li>
+</ul>
+</blockquote>
+<blockquote>
+<p><strong>❓ Ejercicio 4:</strong> <em>Añade los claims <code>name</code>, <code>email</code>, <code>department</code> y <code>scope</code> al token, el conversor que combina roles y permisos, y el endpoint <code>/api/me</code>. Obtén un token para cada usuario, decodifícalo y comprueba la respuesta de <code>/api/me</code>. Protege <code>DELETE /api/counters/{name}</code> con <code>hasAuthority('SCOPE_counters:delete')</code> en lugar de <code>hasRole('ADMIN')</code> y comprueba que ahora puedes darle ese permiso a <code>user</code> sin hacerlo administrador.</em></p>
+</blockquote>
+<blockquote>
+<p><strong>❓ Ejercicio 5:</strong> <em>Añade el <code>iss</code> al token y su validación al <code>JwtDecoder</code>. Después, cambia el emisor en <code>LoginController</code> a <code>"otro"</code> sin cambiar el decoder: ¿qué responde el API con los tokens nuevos? ¿Y con los que obtuviste antes del cambio? Explica por qué.</em></p>
 </blockquote>
 <hr>
 <ol class="footnote-definition"><li id="footnote-2">
