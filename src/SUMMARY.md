@@ -191,5 +191,6 @@
 # Tema 9
 
 - [Tests de frontend](tema7/tests/frontend.md)
+  - [Node.js y npm](tema7/tests/node-npm.md)
   - [Para unitarios](tema7/tests/herramientas-unit.md)
   - [Para E2E de interfaz](tema7/tests/herramientas-e2e-ui.md)

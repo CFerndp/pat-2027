@@ -3,7 +3,7 @@
 
 Los ejercicios se realizarán usando [IntelliJ IDEA](https://www.jetbrains.com/es-es/idea/). Dentro de él, será necesario descargar y/o configurar una SDK versión 25 o superior: _"File" `➜` "Project settings" `➜` "Project" `➜` "SDK" `➜` "Download JDK"_.
 
-Adicionalmente, será necesario [Postman](https://www.postman.com/) para probar[^1] las APIs REST que se desarrollarán. Por último, para los tests de interfaz de usuario se utilizará [Cypress](https://www.cypress.io/).
+Adicionalmente, será necesario [Postman](https://www.postman.com/) para probar[^1] las APIs REST que se desarrollarán. Por último, para los tests de frontend (Vitest y Playwright) será necesario [Node.js](https://nodejs.org/es) en su versión LTS, que incluye npm; se explica en [Node.js y npm](../../tema7/tests/node-npm.md).
 
 > 🔍 **Nota:** _Estos mismos prerrequisitos aplican a los temas de Tests y Persistencia._
 

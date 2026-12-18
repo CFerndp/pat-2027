@@ -114,7 +114,7 @@ Hay dos tipos de ejemplos de código:
 
 - Un navegador moderno (Chrome, Edge o Firefox) y saber abrir sus **herramientas de desarrollo** (tecla <kbd>F12</kbd>). Las usarás en casi todos los temas.
 - Una cuenta gratuita de [GitHub](https://github.com), para usar Git y Codespaces. Lo verás en el siguiente apartado, [Git](intro/git/git.md).
-- Si prefieres trabajar en tu ordenador: [Git](https://git-scm.com/), Java 25 y un editor como IntelliJ IDEA o VS Code. Los proyectos usan Spring Boot 4.2 y traen todo lo demás.
+- Si prefieres trabajar en tu ordenador: [Git](https://git-scm.com/), Java 25, [Node.js](https://nodejs.org/es) LTS (para los tests de frontend del Tema 9) y un editor como IntelliJ IDEA o VS Code. Los proyectos usan Spring Boot 4.2 y traen todo lo demás.
 
 > **🧠 Autoevaluación:** En la aplicación de contadores, ¿dónde debe comprobarse que solo un administrador puede borrar un contador?
 > - [ ] En el JavaScript del navegador, ocultando el botón de borrar.
