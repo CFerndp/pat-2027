@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 520" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="1010" height="520" fill="#fff"/>
+  <text x="440" y="22" text-anchor="middle" font-size="13" fill="#666">Ramas (el tiempo avanza hacia la derecha)</text>
+  <text x="920" y="22" text-anchor="middle" font-size="13" fill="#666">Entorno donde se despliega</text>
+
+  <!-- nombres de rama -->
+  <g font-size="14" font-weight="700">
+    <text x="15" y="75" fill="#2e7d32">main</text>
+    <text x="15" y="145" fill="#c62828">hotfix/*</text>
+    <text x="15" y="215" fill="#ef6c00">release/*</text>
+    <text x="15" y="295" fill="#1565c0">develop</text>
+    <text x="15" y="365" fill="#6a1b9a">feature/*</text>
+    <text x="15" y="425" fill="#6a1b9a">feature/*</text>
+  </g>
+
+  <!-- líneas permanentes -->
+  <line x1="150" y1="70" x2="840" y2="70" stroke="#2e7d32" stroke-width="5"/>
+  <line x1="220" y1="290" x2="840" y2="290" stroke="#1565c0" stroke-width="5"/>
+  <path d="M180,70 L220,290" stroke="#1565c0" stroke-width="3" fill="none"/>
+
+  <!-- hotfix -->
+  <path d="M180,70 L300,140 L330,140 L420,70" stroke="#c62828" stroke-width="3" fill="none"/>
+  <path d="M330,140 L440,290" stroke="#c62828" stroke-width="3" fill="none" stroke-dasharray="6 4"/>
+
+  <!-- feature/login -->
+  <path d="M240,290 L300,360 L380,360 L470,290" stroke="#6a1b9a" stroke-width="3" fill="none"/>
+  <!-- feature/stats -->
+  <path d="M480,290 L520,420 L580,420 L620,290" stroke="#6a1b9a" stroke-width="3" fill="none"/>
+
+  <!-- release -->
+  <path d="M640,290 L680,210 L730,210 L790,70" stroke="#ef6c00" stroke-width="3" fill="none"/>
+  <path d="M730,210 L800,290" stroke="#ef6c00" stroke-width="3" fill="none" stroke-dasharray="6 4"/>
+
+  <!-- commits -->
+  <g stroke="#fff" stroke-width="3">
+    <circle cx="180" cy="70" r="11" fill="#2e7d32"/>
+    <circle cx="420" cy="70" r="11" fill="#2e7d32"/>
+    <circle cx="790" cy="70" r="11" fill="#2e7d32"/>
+    <circle cx="315" cy="140" r="9" fill="#c62828"/>
+    <circle cx="685" cy="210" r="9" fill="#ef6c00"/>
+    <circle cx="725" cy="210" r="9" fill="#ef6c00"/>
+    <circle cx="220" cy="290" r="9" fill="#1565c0"/>
+    <circle cx="440" cy="290" r="9" fill="#1565c0"/>
+    <circle cx="470" cy="290" r="9" fill="#1565c0"/>
+    <circle cx="620" cy="290" r="9" fill="#1565c0"/>
+    <circle cx="800" cy="290" r="9" fill="#1565c0"/>
+    <circle cx="310" cy="360" r="9" fill="#6a1b9a"/>
+    <circle cx="370" cy="360" r="9" fill="#6a1b9a"/>
+    <circle cx="530" cy="420" r="9" fill="#6a1b9a"/>
+    <circle cx="575" cy="420" r="9" fill="#6a1b9a"/>
+  </g>
+
+  <!-- etiquetas -->
+  <g font-size="12" font-weight="700" fill="#1b5e20" text-anchor="middle">
+    <rect x="152" y="38" width="56" height="18" rx="9" fill="#e8f5e9" stroke="#2e7d32"/><text x="180" y="51">v1.0.0</text>
+    <rect x="392" y="38" width="56" height="18" rx="9" fill="#e8f5e9" stroke="#2e7d32"/><text x="420" y="51">v1.0.1</text>
+    <rect x="762" y="38" width="56" height="18" rx="9" fill="#e8f5e9" stroke="#2e7d32"/><text x="790" y="51">v1.1.0</text>
+  </g>
+  <g font-size="11" fill="#444">
+    <text x="245" y="165">hotfix/1.0.1: error urgente</text>
+    <text x="610" y="240">release/1.1.0: solo correcciones</text>
+    <text x="300" y="385">feature/PAT-12-login</text>
+    <text x="500" y="445">feature/PAT-15-stats</text>
+    <text x="455" y="278" text-anchor="middle">merge (PR)</text>
+  </g>
+
+  <!-- entornos -->
+  <g font-size="12">
+    <rect x="850" y="50" width="150" height="42" rx="8" fill="#e8f5e9" stroke="#2e7d32"/>
+    <text x="925" y="68" text-anchor="middle" font-weight="700" fill="#1b5e20">🟢 Producción</text>
+    <text x="925" y="84" text-anchor="middle" font-size="11" fill="#1b5e20">clientes reales</text>
+    <rect x="850" y="120" width="150" height="42" rx="8" fill="#ffebee" stroke="#c62828"/>
+    <text x="925" y="138" text-anchor="middle" font-weight="700" fill="#b71c1c">⚡ Urgencias</text>
+    <text x="925" y="154" text-anchor="middle" font-size="11" fill="#b71c1c">se prueba y va a prod</text>
+    <rect x="850" y="190" width="150" height="42" rx="8" fill="#fff3e0" stroke="#ef6c00"/>
+    <text x="925" y="208" text-anchor="middle" font-weight="700" fill="#e65100">🟡 Staging (PRE)</text>
+    <text x="925" y="224" text-anchor="middle" font-size="11" fill="#e65100">copia de prod para QA</text>
+    <rect x="850" y="270" width="150" height="42" rx="8" fill="#e3f2fd" stroke="#1565c0"/>
+    <text x="925" y="288" text-anchor="middle" font-weight="700" fill="#0d47a1">🔵 Desarrollo (DEV)</text>
+    <text x="925" y="304" text-anchor="middle" font-size="11" fill="#0d47a1">integración diaria</text>
+    <rect x="850" y="370" width="150" height="42" rx="8" fill="#f3e5f5" stroke="#6a1b9a"/>
+    <text x="925" y="388" text-anchor="middle" font-weight="700" fill="#4a148c">💻 Local + CI</text>
+    <text x="925" y="404" text-anchor="middle" font-size="11" fill="#4a148c">tests en cada PR</text>
+  </g>
+
+  <!-- leyenda -->
+  <line x1="20" y1="478" x2="60" y2="478" stroke="#555" stroke-width="3"/>
+  <text x="68" y="482" font-size="12" fill="#444">merge principal</text>
+  <line x1="190" y1="478" x2="230" y2="478" stroke="#555" stroke-width="3" stroke-dasharray="6 4"/>
+  <text x="238" y="482" font-size="12" fill="#444">merge de vuelta a develop, para no perder la corrección</text>
+  <text x="20" y="505" font-size="12" fill="#444">Ramas permanentes: <tspan font-weight="700">main</tspan> y <tspan font-weight="700">develop</tspan>. Las demás se crean para un trabajo concreto y se borran al mezclarse.</text>
+</svg>

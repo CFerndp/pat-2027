@@ -1,5 +1,7 @@
 package edu.comillas.icai.gitt.pat.spring.mvc.security;
 
+import java.util.Map;
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
@@ -26,6 +28,10 @@ public class LoginController {
 
     public record Credentials(String username, String password) { }
     public record Token(String token) { }
+    public record UserProfile(String name, String email, String department, List<String> permissions) { }
+    private final Map<String, UserProfile> profiles = Map.of(
+        "user", new UserProfile("Ana Pérez", "ana@pat.icai", "marketing", List.of("counters:read")),
+        "admin", new UserProfile("Luis Gómez", "luis@pat.icai", "it", List.of("counters:read", "counters:write", "counters:delete")));
 
     @Autowired AuthenticationManager authenticationManager;
     @Autowired JwtEncoder jwtEncoder;
@@ -41,8 +47,14 @@ public class LoginController {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
         }
         Instant now = Instant.now();
+        UserProfile profile = profiles.get(authentication.getName());
         JwtClaimsSet claims = JwtClaimsSet.builder()
+            .issuer("pat-counters")
             .subject(authentication.getName())
+            .claim("name", profile.name())
+            .claim("email", profile.email())
+            .claim("department", profile.department())
+            .claim("scope", String.join(" ", profile.permissions()))
             .issuedAt(now)
             .expiresAt(now.plus(minutes, ChronoUnit.MINUTES))
             .claim("roles", authentication.getAuthorities().stream()
